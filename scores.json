@@ -1,1 +1,51 @@
-{"exams":[{"comment":"","date":null,"id":"exam-01","scope":"第 11 單元 圓與扇形、第 12 單元 立體圖形的特性","score":null,"status":"unknown","title":"第 1 份：圓與扇形・立體圖形","url":"exam-01-circle-solid.html","wrongQuestions":[]},{"comment":"","date":null,"id":"exam-02","scope":"第 13 單元 體積與容積、第 14 單元 比和比值、速率","score":null,"status":"unknown","title":"第 2 份：體積與容積・比和比值・速率","url":"exam-02-volume-ratio.html","wrongQuestions":[]},{"comment":"","date":null,"id":"exam-03","scope":"第 14 單元 比和比值、第 15 單元 速率(一)、第 16 單元 速率(二)","score":null,"status":"unknown","title":"第 3 份：比和比值・速率","url":"exam-03-ratio-speed.html","wrongQuestions":[]},{"comment":"","date":null,"id":"exam-04","scope":"五、六年級綜合：基準量、速率、工程、濃度、幾何與素養長題幹，19 題・60 分鐘","score":null,"status":"pending","title":"第 4 份：私中數學綜合模擬考","url":"exam-04-comprehensive.html","wrongQuestions":[]}],"note":"分數由老師收到妞妞回報後更新；status: submitted=已交, pending=待完成, unknown=尚無回報紀錄","student":"妞妞","updatedAt":"2026-12-16"}
+{
+ "exams": [
+  {
+   "comment": "Baseline recorded. 已記錄基準成績，之後看進步幅度。",
+   "date": null,
+   "id": "exam-01",
+   "scope": "第 11 單元 圓與扇形、第 12 單元 立體圖形的特性",
+   "score": 64,
+   "status": "submitted",
+   "title": "第 1 份：圓與扇形・立體圖形",
+   "url": "exam-01-circle-solid.html",
+   "wrongQuestions": []
+  },
+  {
+   "comment": "Up 11 points from Exam 1. 比第 1 份進步 11 分，方向很好。",
+   "date": null,
+   "id": "exam-02",
+   "scope": "第 13 單元 體積與容積、第 14 單元 比和比值、速率",
+   "score": 75,
+   "status": "submitted",
+   "title": "第 2 份：體積與容積・比和比值・速率",
+   "url": "exam-02-volume-ratio.html",
+   "wrongQuestions": []
+  },
+  {
+   "comment": "Scheduled next. 即將進行。",
+   "date": null,
+   "id": "exam-03",
+   "scope": "第 14 單元 比和比值、第 15 單元 速率(一)、第 16 單元 速率(二)",
+   "score": null,
+   "status": "pending",
+   "title": "第 3 份：比和比值・速率",
+   "url": "exam-03-ratio-speed.html",
+   "wrongQuestions": []
+  },
+  {
+   "comment": "",
+   "date": null,
+   "id": "exam-04",
+   "scope": "五、六年級綜合：基準量、速率、工程、濃度、幾何與素養長題幹，19 題・60 分鐘",
+   "score": null,
+   "status": "pending",
+   "title": "第 4 份：私中數學綜合模擬考",
+   "url": "exam-04-comprehensive.html",
+   "wrongQuestions": []
+  }
+ ],
+ "note": "分數由老師收到妞妞回報後更新；status: submitted=已交, pending=待完成, unknown=尚無回報紀錄",
+ "student": "妞妞",
+ "updatedAt": "2026-12-16"
+}

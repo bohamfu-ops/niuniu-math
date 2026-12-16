@@ -41,6 +41,21 @@ a{color:var(--navy2)}
 .empty{color:var(--muted);background:#fbf8ef;border:1px dashed var(--gold);border-radius:10px;padding:16px}
 .motto{text-align:center;font-style:italic;color:var(--navy);font-size:19px;padding:6px 0 2px}
 footer{color:var(--muted);font-size:14px;text-align:center;padding-bottom:36px}
+
+.journey{position:relative;height:190px;background:linear-gradient(#fdfaf1,#f6efdb);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.journey .sym{position:absolute;color:var(--gold);font-weight:700;opacity:.75;animation:floaty 3.2s ease-in-out infinite}
+@keyframes floaty{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-12px) rotate(5deg)}}
+.track{position:absolute;left:4%;right:4%;bottom:44px;border-top:4px dashed var(--gold)}
+.milestone{position:absolute;bottom:30px;transform:translateX(-50%);text-align:center;font-size:13px;color:var(--muted)}
+.milestone .dot{display:grid;place-items:center;width:30px;height:30px;margin:0 auto 2px;border-radius:50%;background:#fff;border:2px solid var(--gold);color:var(--navy);font-weight:700}
+.milestone.done .dot{background:var(--navy);color:var(--gold2)}
+.walker{position:absolute;bottom:52px;width:74px;height:82px;transform:translateX(-50%);transition:left 1.2s ease;animation:bob .45s steps(2) infinite}
+@keyframes bob{0%,100%{margin-bottom:0}50%{margin-bottom:5px}}
+.walker svg{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated}
+.walker .frameB{animation:blink .9s steps(1) infinite}
+@keyframes blink{0%,49%{opacity:0}50%,100%{opacity:1}}
+.school{position:absolute;right:10px;bottom:52px;font-size:34px}
+.journey-cap{margin-top:10px;color:var(--muted)}
 @media(max-width:640px){.head{grid-template-columns:1fr;text-align:center}.portrait{margin:0 auto}.crest{justify-content:center}.meta{justify-content:center}th:nth-child(3),td:nth-child(3){display:none}}
 </style>
 </head>
@@ -66,6 +81,26 @@ footer{color:var(--muted);font-size:14px;text-align:center;padding-bottom:36px}
     <div class="stat"><div class="label">Latest Result 最近一次</div><div class="value" id="lastScore">–</div><div class="hint" id="lastHint"></div></div>
     <div class="stat"><div class="label">Still To Do 還沒完成</div><div class="value" id="pendingCount">–</div><div class="hint" id="pendingHint"></div></div>
   </div>
+
+
+  <section>
+    <h2>Niuniu's Journey <span class="scope">妞妞的學習旅程</span></h2><div class="rule"></div>
+    <div class="journey" aria-label="Pixel student walking toward her goal">
+      <span class="sym" style="left:8%;top:18px;font-size:26px">π</span>
+      <span class="sym" style="left:30%;top:10px;font-size:20px;animation-delay:.6s">√x</span>
+      <span class="sym" style="left:55%;top:22px;font-size:24px;animation-delay:1.1s">∑</span>
+      <span class="sym" style="left:76%;top:12px;font-size:20px;animation-delay:1.6s">x²</span>
+      <span class="sym" style="left:90%;top:34px;font-size:22px;animation-delay:.3s">÷</span>
+      <div class="track"></div>
+      <div class="walker" id="walker" style="left:8%"></div>
+      <div class="school" title="Goal 目標">🏫</div>
+      <div class="milestone" id="ms-exam-01" style="left:12%"><span class="dot">1</span>Exam 1</div>
+      <div class="milestone" id="ms-exam-02" style="left:37%"><span class="dot">2</span>Exam 2</div>
+      <div class="milestone" id="ms-exam-03" style="left:62%"><span class="dot">3</span>Exam 3</div>
+      <div class="milestone" id="ms-exam-04" style="left:87%"><span class="dot">4</span>Exam 4</div>
+    </div>
+    <div class="journey-cap sans" id="journeyCap"></div>
+  </section>
 
   <section>
     <h2>Score Trend <span class="scope">成績走勢</span></h2><div class="rule"></div>
@@ -97,6 +132,22 @@ const EN={
  "exam-03":["Exam 3 · Ratio & Speed","Unit 14 Ratio · Units 15–16 Speed I & II"],
  "exam-04":["Exam 4 · Comprehensive Mock Exam","Grades 5–6 comprehensive: base & comparison, speed, work, concentration, geometry, word problems · 19 questions · 60 min"]
 };
+
+// pixel-art student (two-frame walk cycle)
+const PAL={H:"#2b2118",S:"#f2c9a0",G:"#141414",N:"#16345e",W:"#ffffff",Y:"#c9a227",B:"#2f5d8a",P:"#b45309",K:"#1c2430"};
+const BODY=[
+"....HHHHHHHH....","...HHHHHHHHHH...","...HHSSSSSSHH...","...HSSSSSSSSH...",
+"...HSGGSSGGSH...","...HSSSSSSSSH...","...HHSSSSSSHH...","..HHHWWYYWWHHH..",
+"..HHNNWYYWNNHH..",".PPNNNWWNNNNPP..",".PPNNNWWNNNNPP..","...NNNNNNNNNN...",
+"...BBBBBBBBBB...","..BBBBBBBBBBBB.."];
+const LEGS_A=["....SS....SS....","....SS....SS....","...KKK....KKK..."];
+const LEGS_B=["......SSSS......",".....SS..SS.....","....KKK...KKK..."];
+function pixelSVG(legs,cls){
+  let r="";
+  BODY.concat(legs).forEach((row,y)=>{[...row].forEach((c,x)=>{if(PAL[c])r+=`<rect x="${x}" y="${y}" width="1.02" height="1.02" fill="${PAL[c]}"/>`;});});
+  return `<svg class="${cls}" viewBox="0 0 16 17" shape-rendering="crispEdges" aria-hidden="true">${r}</svg>`;
+}
+document.getElementById("walker").innerHTML=pixelSVG(LEGS_A,"frameA")+pixelSVG(LEGS_B,"frameB");
 async function load(){
   let data;
   try{const r=await fetch("scores.json?v="+Date.now());data=await r.json();}
@@ -115,6 +166,10 @@ async function load(){
   document.getElementById("lastHint").textContent=last?(en(last)[0]+(last.date?" · "+last.date:"")):"Awaiting the first reported score 等妞妞回報第一份成績";
   document.getElementById("pendingCount").textContent=pending.length;
   document.getElementById("pendingHint").textContent=pending.length?pending.map(e=>en(e)[0].split(" ·")[0]).join(", "):"All done — excellent! 全部完成了，很棒！";
+  const prog=exams.length?done.length/exams.length:0;
+  document.getElementById("walker").style.left=(8+prog*79)+"%";
+  exams.forEach(e=>{const m=document.getElementById("ms-"+e.id);if(m&&e.status==="submitted"){m.classList.add("done");m.querySelector(".dot").textContent="✓";}});
+  document.getElementById("journeyCap").textContent=done.length?("Niuniu has passed "+done.length+" of "+exams.length+" milestones — keep walking! 妞妞已經通過 "+done.length+" / "+exams.length+" 個里程碑，繼續向前走！"):"The journey begins with the first exam. 旅程從第一份考卷開始。";
 
   const chart=document.getElementById("chart");
   if(!scored.length){
