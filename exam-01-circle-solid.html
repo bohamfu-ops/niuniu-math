@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>圓與扇形・立體圖形 綜合測驗</title>
+<style>
+  :root{
+    --ink:#1f2328; --muted:#5b636e; --line:#d4d9e0; --accent:#2f5d8a;
+    --soft:#f4f7fa; --sol:#fbfaf3; --solline:#e3dcb8; --shade:#9fc3e6;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:#eef1f4;color:var(--ink);
+    font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;line-height:1.75;font-size:16px}
+  .paper{max-width:860px;margin:24px auto;background:#fff;padding:36px 40px;border-radius:6px;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+  h1{font-size:24px;text-align:center;margin:0 0 4px}
+  .sub{text-align:center;color:var(--muted);font-size:14px;margin-bottom:18px}
+  .info{display:flex;flex-wrap:wrap;gap:10px 28px;border:1px solid var(--line);padding:10px 16px;border-radius:4px;font-size:15px}
+  .info span{white-space:nowrap}
+  .info b{display:inline-block;min-width:90px;border-bottom:1px solid var(--ink)}
+  .toolbar{display:flex;gap:8px;justify-content:flex-end;margin:14px 0 0}
+  .toolbar button{font:inherit;font-size:14px;padding:5px 12px;border:1px solid var(--line);background:var(--soft);border-radius:4px;cursor:pointer}
+  h2{font-size:18px;margin:30px 0 10px;padding:6px 10px;background:var(--soft);border-left:4px solid var(--accent)}
+  .q{margin:0 0 18px;padding-bottom:14px;border-bottom:1px dashed var(--line)}
+  .q:last-child{border-bottom:none}
+  .stem{display:flex;gap:6px}
+  .num{flex:0 0 auto;font-weight:600}
+  .paren{display:inline-block;min-width:44px;text-align:center}
+  .opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 20px;margin:4px 0 0 34px}
+  .blank{display:inline-block;min-width:80px;border-bottom:1px solid var(--ink);margin:0 4px}
+  .fig{text-align:center;margin:8px 0}
+  .fig svg{max-width:100%;height:auto}
+  .work{height:150px}
+  .work.tall{height:200px}
+  details{margin-top:8px;background:var(--sol);border:1px solid var(--solline);border-radius:4px}
+  summary{cursor:pointer;padding:6px 12px;font-size:14px;color:#6b5d1e;font-weight:600}
+  .sol{padding:2px 16px 10px;font-size:15px}
+  .sol p{margin:6px 0}
+  .ans{font-weight:700;color:var(--accent)}
+  .eq{font-family:"Noto Sans TC",monospace;background:#fff;border:1px solid var(--solline);border-radius:3px;padding:4px 10px;margin:6px 0;display:block}
+  table.key{border-collapse:collapse;width:100%;font-size:14px}
+  table.key td,table.key th{border:1px solid var(--line);padding:4px 8px;text-align:left}
+  table.key th{background:var(--soft)}
+  .pts{color:var(--muted);font-size:14px;font-weight:400}
+  @media (max-width:600px){.paper{padding:20px 16px;margin:0}.opts{grid-template-columns:1fr}}
+  @media print{
+    body{background:#fff}
+    .paper{box-shadow:none;margin:0;max-width:none;padding:0}
+    .toolbar{display:none}
+    details:not([open]){display:none}
+    .q{break-inside:avoid}
+  }
+</style>
+</head>
+<body>
+<div class="paper">
+
+<h1>圓與扇形・立體圖形 綜合測驗</h1>
+<div class="sub">範圍：第 11 單元 圓與扇形、第 12 單元 立體圖形的特性　｜　滿分 100 分　｜　圓周率一律用 3.14</div>
+
+<div class="info">
+  <span>姓名：<b></b></span>
+  <span>日期：<b></b></span>
+  <span>得分：<b></b></span>
+</div>
+
+<div class="toolbar">
+  <button onclick="toggleAll(true)">展開全部詳解</button>
+  <button onclick="toggleAll(false)">收合全部詳解</button>
+</div>
+
+<!-- ================= 一、選擇題 ================= -->
+<h2>一、選擇題 <span class="pts">每題 4 分，共 24 分</span></h2>
+
+<div class="q">
+  <div class="stem"><span class="paren">(　　)</span><span class="num">1.</span>
+  <span>一個角柱的「頂點個數」加上「面的個數」等於 26，這個角柱是幾角柱？</span></div>
+  <div class="opts"><span>(A) 六角柱</span><span>(B) 七角柱</span><span>(C) 八角柱</span><span>(D) 九角柱</span></div>
+  <details><summary>詳解</summary><div class="sol">
+    <p>設它是 n 角柱：</p>
+    <span class="eq">頂點個數 = 上底 n 個 + 下底 n 個 = 2n<br>面的個數 = 2 個底面 + n 個側面 = n + 2</span>
+    <p>2n + (n + 2) = 3n + 2 = 26，所以 3n = 24，n = 8。</p>
+    <p>驗算：八角柱有 16 個頂點、10 個面，16 + 10 = 26。</p>
+    <p>答：<span class="ans">(C)</span></p>
+  </div></details>
+</div>
+
+<div class="q">
+  <div class="stem"><span class="paren">(　　)</span><span class="num">2.</span>
+  <span>一個圓的半徑增加 3 公分後，面積增加了 113.04 平方公分。原來的圓半徑是多少公分？</span></div>
+  <div class="opts"><span>(A) 3 公分</span><span>(B) 4.5 公分</span><span>(C) 6 公分</span><span>(D) 9 公分</span></div>
+  <details><summary>詳解</summary><div class="sol">
+    <p>增加的面積是一個圓環：</p>
+    <span class="eq">圓環面積 = 3.14 ×（新半徑 × 新半徑 − 原半徑 × 原半徑）<br>113.04 ÷ 3.14 = 36</span>
+    <p>所以「新半徑² − 原半徑² = 36」，且新半徑比原半徑多 3。把選項代進去檢查：</p>
+    <span class="eq">(A) 6×6 − 3×3 = 27　✗<br>(B) 7.5×7.5 − 4.5×4.5 = 56.25 − 20.25 = 36　✓<br>(C) 9×9 − 6×6 = 45　✗</span>
+    <p>另一種想法：(r+3)² − r² = 6r + 9 = 36，r = 4.5。</p>
+    <p>注意：面積增加量不是「3 × 3 × 3.14」，因為增加的部分是圓環，不是半徑 3 的小圓。</p>
+    <p>答：<span class="ans">(B)</span></p>
+  </div></details>
+</div>
+
+<div class="q">
+  <div class="stem"><span class="paren">(　　)</span><span class="num">3.</span>
+  <span>一個扇形的弧長是 6.28 公分，半徑是 6 公分，這個扇形的面積是多少平方公分？</span></div>
+  <div class="opts"><span>(A) 9.42</span><span>(B) 18.84</span><span>(C) 37.68</span><span>(D) 113.04</span></div>
+  <details><summary>詳解</summary><div class="sol">
+    <p>先求這個扇形占整個圓的幾分之幾：</p>
+    <span class="eq">整圓周長 = 6 × 2 × 3.14 = 37.68<br>6.28 ÷ 37.68 = 1/6</span>
+    <p>扇形面積 = 整圓面積的 1/6：</p>
+    <span class="eq">6 × 6 × 3.14 × 1/6 = 18.84（平方公分）</span>
+    <p>快速公式：扇形面積 = 弧長 × 半徑 ÷ 2 = 6.28 × 6 ÷ 2 = 18.84。這個公式和「三角形面積 = 底 × 高 ÷ 2」的形式相同，可以把扇形想成很多細長三角形拼成。</p>
+    <p>答：<span class="ans">(B)</span></p>
+  </div></details>
+</div>
+
+<div class="q">
+  <div class="stem"><span class="paren">(　　)</span><span class="num">4.</span>
+  <span>用 4 個邊長 1 公分的小正方體，面與面緊密相接排成下列形狀，哪一種的表面積最小？</span></div>
+  <div class="opts"><span>(A) 排成一直線</span><span>(B) 排成 2 × 2 的正方形</span><span>(C) 排成 L 字形</span><span>(D) 排成 T 字形</span></div>
+  <details><summary>詳解</summary><div class="sol">
+    <p>4 個小正方體分開時，共有 4 × 6 = 24 個面。每有「一組」兩個面貼在一起，就少掉 2 個露在外面的面。</p>
+    <span class="eq">(A) 一直線：接觸 3 組 → 24 − 6 = 18<br>(B) 2 × 2：接觸 4 組 → 24 − 8 = 16<br>(C) L 字形：接觸 3 組 → 18<br>(D) T 字形：接觸 3 組 → 18</span>
+    <p>接觸的組數越多，表面積越小。2 × 2 的排法每個小正方體都貼著另外兩個，接觸最多。</p>
+    <p>答：<span class="ans">(B)</span></p>
+  </div></details>
+</div>
+
+<div class="q">
+  <div class="stem"><span class="paren">(　　)</span><span class="num">5.</span>
+  <span>下列哪一個敘述是正確的？</span></div>
+  <div class="opts" style="grid-template-columns:1fr">
+    <span>(A) 圓柱的側面展開圖一定是正方形</span>
+    <span>(B) 角錐的側面都是三角形</span>
+    <span>(C) 五角柱共有 5 個面</span>
+    <span>(D) 角柱的側面一定是正方形</span>
+  </div>
+  <details><summary>詳解</summary><div class="sol">
+    <p>(A) 錯。圓柱側面展開是長方形，只有在「底面周長 = 高」時才是正方形。</p>
+    <p>(B) 對。角錐的每個側面都由底面的一條邊和頂點圍成，所以都是三角形。</p>
+    <p>(C) 錯。五角柱有 2 個底面 + 5 個側面 = 7 個面。</p>
+    <p>(D) 錯。角柱的側面是長方形，不一定是正方形。</p>
+    <p>答：<span class="ans">(B)</span></p>
+  </div></details>
+</div>
+
+<div class="q">
+  <div class="stem"><span class="paren">(　　)</span><span class="num">6.</span>
+  <span>有一個直徑 20 公尺的圓形水池。小明貼著水池邊走一圈；小華在距離水池邊 1 公尺的外圈走一圈。小華比小明多走了多少公尺？</span></div>
+  <div class="opts"><span>(A) 3.14 公尺</span><span>(B) 6.28 公尺</span><span>(C) 62.8 公尺</span><span>(D) 條件不足，無法計算</span></div>
+  <details><summary>詳解</summary><div class="sol">
+    <span class="eq">小明：半徑 10，走 10 × 2 × 3.14 = 62.8 公尺<br>小華：半徑 11，走 11 × 2 × 3.14 = 69.08 公尺<br>相差 69.08 − 62.8 = 6.28 公尺</span>
+    <p>觀念：半徑增加 1，周長就增加 1 × 2 × 3.14 = 6.28，和原本水池的大小無關。不管水池直徑是 20 公尺還是 2000 公尺，外圈都只多 6.28 公尺。</p>
+    <p>答：<span class="ans">(B)</span></p>
+  </div></details>
+</div>
+
+<!-- ================= 二、填充題 ================= -->
+<h2>二、填充題 <span class="pts">每格 3 分，共 30 分</span></h2>
+
+<div class="q">
+  <div class="stem"><span class="num">1.</span>
+  <span>一個骰子每兩個相對面的點數和是 7，下圖是它的展開圖。甲面是（<span class="blank"></span>）點，乙面是（<span class="blank"></span>）點，丙面是（<span class="blank"></span>）點。</span></div>
+  <div class="fig">
+    <svg viewBox="0 0 260 170" width="260">
+      <g font-size="18" text-anchor="middle" dominant-baseline="central" stroke="#1f2328" fill="none" stroke-width="1.5">
+        <rect x="10" y="10" width="50" height="50"/><rect x="60" y="10" width="50" height="50"/>
+        <rect x="60" y="60" width="50" height="50"/><rect x="110" y="60" width="50" height="50"/>
+        <rect x="110" y="110" width="50" height="50"/><rect x="160" y="110" width="50" height="50"/>
+      </g>
+      <g font-size="18" text-anchor="middle" dominant-baseline="central" fill="#1f2328">
+        <text x="35" y="35">2</text><text x="85" y="35">甲</text>
+        <text x="85" y="85">6</text><text x="135" y="85">乙</text>
+        <text x="135" y="135">3</text><text x="185" y="135">丙</text>
+      </g>
+    </svg>
+  </div>
+  <details><summary>詳解</summary><div class="sol">
+    <p>把寫「6」的那一格當成底面，向上折：</p>
+    <span class="eq">甲（在 6 的上方）→ 折成後面<br>乙（在 6 的右方）→ 折成右面<br>2（接在甲的左邊）→ 折成左面<br>3（接在乙的下方）→ 折成前面<br>丙 → 最後蓋上，成為上面</span>
+    <p>所以相對的面是：2 和乙（左右）、甲和 3（前後）、6 和丙（上下）。</p>
+    <span class="eq">乙 = 7 − 2 = 5<br>甲 = 7 − 3 = 4<br>丙 = 7 − 6 = 1</span>
+    <p>這種「階梯形」展開圖，可以記成：沿著階梯走，每隔兩格（中間夾兩格）的兩面相對。也可以剪一張紙實際折一次確認。</p>
+    <p>答：甲 <span class="ans">4</span> 點，乙 <span class="ans">5</span> 點，丙 <span class="ans">1</span> 點</p>
+  </div></details>
+</div>
+
+<div class="q">
+  <div class="stem"><span class="num">2.</span>
+  <span>鐘面上的分針長 12 公分。從 3 時整到 3 時 20 分，分針掃過的面積是（<span class="blank"></span>）平方公分，分針尖端走過的路徑長是（<span class="blank"></span>）公分。</span></div>
+  <details><summary>詳解</summary><div class="sol">
+    <p>分針 60 分鐘走一整圈（360°），20 分鐘走 20/60 = 1/3 圈，也就是 120°。</p>
+    <span class="eq">掃過面積 = 12 × 12 × 3.14 × 1/3 = 150.72（平方公分）<br>尖端路徑 = 12 × 2 × 3.14 × 1/3 = 25.12（公分）</span>
+    <p>注意：這題問的是分針，不是時針。時針 12 小時走一圈，分針 60 分鐘走一圈，兩者的轉動速度不同。</p>
+    <p>答：<span class="ans">150.72</span>；<span class="ans">25.12</span></p>
+  </div></details>
+</div>
+
+<div class="q">
+  <div class="stem"><span class="num">3.</span>
+  <span>在一個大圓內畫出最大的正方形，再在這個正方形內畫出最大的圓。大圓的面積是小圓面積的（<span class="blank"></span>）倍。</span></div>
+  <div class="fig">
+    <svg viewBox="0 0 160 160" width="150">
+      <circle cx="80" cy="80" r="70" fill="none" stroke="#1f2328" stroke-width="1.5"/>
+      <rect x="30.5" y="30.5" width="99" height="99" fill="none" stroke="#1f2328" stroke-width="1.5"/>
+      <circle cx="80" cy="80" r="49.5" fill="#9fc3e6" fill-opacity=".45" stroke="#1f2328" stroke-width="1.5"/>
+    </svg>
+  </div>
+  <details><summary>詳解</summary><div class="sol">
+    <p>設正方形邊長是 a。</p>
+    <span class="eq">小圓：直徑 = 正方形邊長 a，所以小圓半徑 × 半徑 = a × a ÷ 4<br>大圓：直徑 = 正方形對角線</span>
+    <p>正方形面積可以用「對角線 × 對角線 ÷ 2」計算，所以 對角線 × 對角線 = 2 × a × a。</p>
+    <span class="eq">大圓半徑 × 半徑 = 對角線 × 對角線 ÷ 4 = 2 × a × a ÷ 4</span>
+    <p>兩個圓的面積都要乘上 3.14，所以比較「半徑 × 半徑」即可：</p>
+    <span class="eq">(2 × a × a ÷ 4) ÷ (a × a ÷ 4) = 2</span>
+    <p>可以用數字驗算：取 a = 10，小圓半徑 5，面積 78.5；大圓半徑×半徑 = 200 ÷ 4 = 50，面積 157。157 ÷ 78.5 = 2。</p>
+    <p>答：<span class="ans">2</span></p>
+  </div></details>
+</div>
+
+<div class="q">
+  <div class="stem"><span class="num">4.</span>
+  <span>一個正方體的表面積是 150 平方公分。把它切成 8 個一樣大的小正方體後，所有小正方體的表面積總和比原來增加了（<span class="blank"></span>）平方公分。</span></div>
+  <details><summary>詳解</summary><div class="sol">
+    <span class="eq">每一面面積 = 150 ÷ 6 = 25，所以邊長 = 5 公分</span>
+    <p>切成 8 個一樣大的小正方體，需要「上下切 1 刀、左右切 1 刀、前後切 1 刀」，共 3 刀。</p>
+    <p>每切一刀，切口會多出 2 個新的面，每個面都是 5 × 5 = 25。</p>
+    <span class="eq">增加的面積 = 3 刀 × 2 面 × 25 = 150（平方公分）</span>
+    <p>驗算：每個小正方體邊長 2.5，表面積 2.5 × 2.5 × 6 = 37.5，8 個共 300，300 − 150 = 150。</p>
+    <p>答：<span class="ans">150</span></p>
+  </div></details>
+</div>
+
+<div class="q">
+  <div class="stem"><span class="num">5.</span>
+  <span>把一個邊長 4 公分的正方體六個面都塗上顏色，再切成邊長 1 公分的小正方體。兩面塗色的小正方體有（<span class="blank"></span>）個，完全沒有塗色的有（<span class="blank"></span>）個。</span></div>
+  <details><summary>詳解</summary><div class="sol">
+    <p>依照小正方體所在位置分類：</p>
+    <span class="eq">三面塗色：在頂點上，8 個<br>兩面塗色：在邊上（扣掉兩端頂點），每條邊 4 − 2 = 2 個，共 12 條邊 → 12 × 2 = 24 個<br>一面塗色：在面的中間，每面 2 × 2 = 4 個，6 面共 24 個<br>沒有塗色：藏在內部，(4 − 2) × (4 − 2) × (4 − 2) = 8 個</span>
+    <p>驗算：8 + 24 + 24 + 8 = 64 = 4 × 4 × 4。</p>
+    <p>答：<span class="ans">24</span>；<span class="ans">8</span></p>
+  </div></details>
+</div>
+
+<div class="q">
+  <div class="stem"><span class="num">6.</span>
+  <span>一個長 6 公分、寬 4 公分的長方形，以「長邊」為軸旋轉一圈，得到的立體圖形體積是（<span class="blank"></span>）立方公分。</span></div>
+  <details><summary>詳解</summary><div class="sol">
+    <p>以長邊（6 公分）為軸旋轉，長邊變成圓柱的高，寬（4 公分）變成底面的半徑。</p>
+    <span class="eq">體積 = 4 × 4 × 3.14 × 6 = 301.44（立方公分）</span>
+    <p>對照：如果改用寬邊為軸，高是 4、半徑是 6，體積 = 6 × 6 × 3.14 × 4 = 452.16。旋轉軸不同，結果也不同，先看清楚是哪一邊當軸。</p>
+    <p>答：<span class="ans">301.44</span></p>
+  </div></details>
+</div>
+
+<!-- ================= 三、應用題 ================= -->
+<h2>三、應用題 <span class="pts">每題 6 分，共 36 分（需寫出算式）</span></h2>
+
+<div class="q">
+  <div class="stem"><span class="num">1.</span>
+  <span>一個長方體的底面是正方形，高是 4 公分。已知它的「表面積數值」和「體積數值」相同，這個長方體的體積是多少立方公分？</span></div>
+  <div class="work"></div>
+  <details><summary>詳解</summary><div class="sol">
+    <p>設底面正方形邊長是 a 公分。</p>
+    <span class="eq">體積 = a × a × 4<br>表面積 = 2 個底面 + 4 個側面 = 2 × a × a + 4 × (a × 4) = 2 × a × a + 16 × a</span>
+    <p>兩者相等：</p>
+    <span class="eq">4 × a × a = 2 × a × a + 16 × a<br>2 × a × a = 16 × a<br>2 × a = 16，a = 8</span>
+    <p>也可以用列表試算：a = 6 時體積 144、表面積 168；a = 8 時體積 256、表面積 128 + 128 = 256，相等。</p>
+    <span class="eq">體積 = 8 × 8 × 4 = 256（立方公分）</span>
+    <p>答：<span class="ans">256 立方公分</span></p>
+  </div></details>
+</div>
+
+<div class="q">
+  <div class="stem"><span class="num">2.</span>
+  <span>有一張長 31.4 公分、寬 18.84 公分的長方形紙，可以用兩種方式捲成圓柱的側面（接縫不重疊）：<br>
+  方式一：以 31.4 公分的邊當作底面周長；方式二：以 18.84 公分的邊當作底面周長。<br>
+  哪一種方式做出來的圓柱體積比較大？大多少立方公分？</span></div>
+  <div class="work tall"></div>
+  <details><summary>詳解</summary><div class="sol">
+    <p>方式一：底面周長 31.4，高 18.84</p>
+    <span class="eq">直徑 = 31.4 ÷ 3.14 = 10，半徑 = 5<br>體積 = 5 × 5 × 3.14 × 18.84 = 78.5 × 18.84 = 1478.94</span>
+    <p>方式二：底面周長 18.84，高 31.4</p>
+    <span class="eq">直徑 = 18.84 ÷ 3.14 = 6，半徑 = 3<br>體積 = 3 × 3 × 3.14 × 31.4 = 28.26 × 31.4 = 887.364</span>
+    <span class="eq">相差 1478.94 − 887.364 = 591.576（立方公分）</span>
+    <p>觀念：側面積兩種都一樣（都是這張紙），但體積和「半徑 × 半徑」有關，把長邊當周長，半徑比較大，體積就比較大。</p>
+    <p>答：<span class="ans">方式一較大，大 591.576 立方公分</span></p>
+  </div></details>
+</div>
+
+<div class="q">
+  <div class="stem"><span class="num">3.</span>
+  <span>如下圖，正方形邊長 8 公分，以每一邊為直徑，向正方形內部各畫一個半圓，形成四片花瓣（塗色部分）。求花瓣的總面積大約是多少平方公分？</span></div>
+  <div class="fig">
+    <svg viewBox="0 0 240 240" width="210">
+      <defs><clipPath id="sq"><rect x="20" y="20" width="200" height="200"/></clipPath></defs>
+      <g fill="#9fc3e6" fill-opacity=".8" stroke="none">
+        <path d="M20 20 A100 100 0 0 0 120 120 A100 100 0 0 0 20 20 Z"/>
+        <path d="M220 20 A100 100 0 0 0 120 120 A100 100 0 0 0 220 20 Z"/>
+        <path d="M220 220 A100 100 0 0 0 120 120 A100 100 0 0 0 220 220 Z"/>
+        <path d="M20 220 A100 100 0 0 0 120 120 A100 100 0 0 0 20 220 Z"/>
+      </g>
+      <g clip-path="url(#sq)" fill="none" stroke="#1f2328" stroke-width="1.3">
+        <circle cx="120" cy="20" r="100"/><circle cx="220" cy="120" r="100"/>
+        <circle cx="120" cy="220" r="100"/><circle cx="20" cy="120" r="100"/>
+      </g>
+      <rect x="20" y="20" width="200" height="200" fill="none" stroke="#1f2328" stroke-width="1.8"/>
+      <text x="120" y="236" font-size="14" text-anchor="middle">8 cm</text>
+    </svg>
+  </div>
+  <div class="work"></div>
+  <details><summary>詳解</summary><div class="sol">
+    <p>4 個半圓都畫在正方形裡面，它們合起來把正方形全部蓋滿，而且花瓣的地方被蓋了兩次（每片花瓣是兩個半圓重疊的部分）。</p>
+    <span class="eq">4 個半圓面積和 = 正方形面積 + 花瓣面積（重疊部分多算一次）</span>
+    <span class="eq">半圓半徑 = 4，4 個半圓 = 2 個整圓 = 2 × 4 × 4 × 3.14 = 100.48<br>正方形面積 = 8 × 8 = 64<br>花瓣面積 = 100.48 − 64 = 36.48（平方公分）</span>
+    <p>另一種算法：一片花瓣 = 2 × (1/4 圓 − 三角形) = 2 × (4×4×3.14÷4 − 4×4÷2) = 2 × (12.56 − 8) = 9.12，四片共 36.48。</p>
+    <p>答：<span class="ans">約 36.48 平方公分</span></p>
+  </div></details>
+</div>
+
+<div class="q">
+  <div class="stem"><span class="num">4.</span>
+  <span>一隻羊被 10 公尺長的繩子綁在一間長方形倉庫的牆角，倉庫長 8 公尺、寬 6 公尺，羊不能進入倉庫。羊可以活動的範圍面積是多少平方公尺？</span></div>
+  <div class="fig">
+    <svg viewBox="0 0 300 270" width="270">
+      <g fill="#cfe6c4" stroke="#4d7a3c" stroke-width="1.2">
+        <path d="M150 150 L150 50 A100 100 0 1 0 250 150 Z"/>
+        <path d="M230 150 L250 150 A20 20 0 0 0 230 130 Z"/>
+        <path d="M150 90 L150 50 A40 40 0 0 1 190 90 Z"/>
+      </g>
+      <rect x="150" y="90" width="80" height="60" fill="#e9e2d0" stroke="#1f2328" stroke-width="1.8"/>
+      <text x="190" y="124" font-size="13" text-anchor="middle">倉庫</text>
+      <text x="190" y="166" font-size="12" text-anchor="middle">8 m</text>
+      <text x="254" y="124" font-size="12">6 m</text>
+      <circle cx="150" cy="150" r="4" fill="#1f2328"/>
+      <line x1="150" y1="150" x2="80" y2="221" stroke="#1f2328" stroke-dasharray="4 3"/>
+      <text x="98" y="196" font-size="12">10 m</text>
+      <text x="126" y="146" font-size="12">羊</text>
+    </svg>
+    <div style="font-size:13px;color:#5b636e">（圖形比例僅供參考）</div>
+  </div>
+  <div class="work"></div>
+  <details><summary>詳解</summary><div class="sol">
+    <p>分成三塊計算：</p>
+    <span class="eq">① 倉庫外的大扇形：半徑 10，圓心角 270°（整圓的 3/4）<br>　 10 × 10 × 3.14 × 3/4 = 235.5</span>
+    <span class="eq">② 繩子沿長邊（8 m）繞到另一個角，剩 10 − 8 = 2 公尺，可多走 1/4 圓<br>　 2 × 2 × 3.14 × 1/4 = 3.14</span>
+    <span class="eq">③ 繩子沿寬邊（6 m）繞到另一個角，剩 10 − 6 = 4 公尺，可多走 1/4 圓<br>　 4 × 4 × 3.14 × 1/4 = 12.56</span>
+    <p>②和③分別在倉庫的兩側，不會重疊。</p>
+    <span class="eq">總面積 = 235.5 + 3.14 + 12.56 = 251.2（平方公尺）</span>
+    <p>常見錯誤：只算 3/4 圓，忘了繩子還能繞過牆角繼續延伸。</p>
+    <p>答：<span class="ans">251.2 平方公尺</span></p>
+  </div></details>
+</div>
+
+<div class="q">
+  <div class="stem"><span class="num">5.</span>
+  <span>用 27 個邊長 1 公分的小正方體堆成一個 3 × 3 × 3 的大正方體。先「由前往後」把正中間的一排挖穿，再「由上往下」把正中間的一排挖穿（深色格為洞口）。剩下立體圖形的表面積是多少平方公分（洞內的面也要算）？</span></div>
+  <div class="fig">
+    <svg viewBox="0 0 240 230" width="220">
+      <g stroke="#1f2328" stroke-width="1.3" fill="none">
+        <!-- front face -->
+        <rect x="30" y="80" width="135" height="135" fill="#f4f7fa"/>
+        <line x1="75" y1="80" x2="75" y2="215"/><line x1="120" y1="80" x2="120" y2="215"/>
+        <line x1="30" y1="125" x2="165" y2="125"/><line x1="30" y1="170" x2="165" y2="170"/>
+        <!-- top face -->
+        <polygon points="30,80 165,80 225,20 90,20" fill="#e8eef4"/>
+        <line x1="50" y1="60" x2="185" y2="60"/><line x1="70" y1="40" x2="205" y2="40"/>
+        <line x1="75" y1="80" x2="135" y2="20"/><line x1="120" y1="80" x2="180" y2="20"/>
+        <!-- right face -->
+        <polygon points="165,80 225,20 225,155 165,215" fill="#dde5ee"/>
+        <line x1="185" y1="60" x2="185" y2="195"/><line x1="205" y1="40" x2="205" y2="175"/>
+        <line x1="165" y1="125" x2="225" y2="65"/><line x1="165" y1="170" x2="225" y2="110"/>
+      </g>
+      <!-- holes -->
+      <rect x="75" y="125" width="45" height="45" fill="#33475b"/>
+      <polygon points="95,60 140,60 160,40 115,40" fill="#33475b"/>
+    </svg>
+  </div>
+  <div class="work tall"></div>
+  <details><summary>詳解</summary><div class="sol">
+    <p>原本大正方體表面積 = 3 × 3 × 6 = 54。</p>
+    <p><b>第一步：由前往後挖穿（拿走 3 塊）</b></p>
+    <span class="eq">前面、後面各少 1 個面：−2<br>隧道內壁：上、下、左、右 4 片，每片長 3 → 4 × 3 = 12 個面：+12<br>表面積 = 54 − 2 + 12 = 64</span>
+    <p><b>第二步：由上往下挖穿</b></p>
+    <p>這一排有 3 塊，但正中心那塊在第一步已經拿走了，所以只再拿走「上中」和「下中」2 塊。</p>
+    <p>以「上中」這一塊來看：</p>
+    <span class="eq">它的上面原本露在外面，拿走後消失：−1<br>它的下面原本是隧道的天花板，拿走後消失：−1<br>它的前、後、左、右 4 個鄰居，各多露出 1 個面：+4<br>合計 +2</span>
+    <p>「下中」那一塊同理也是 +2。</p>
+    <span class="eq">表面積 = 64 + 2 + 2 = 68（平方公分）</span>
+    <p>答：<span class="ans">68 平方公分</span></p>
+  </div></details>
+</div>
+
+<div class="q">
+  <div class="stem"><span class="num">6.</span>
+  <span>一個圓錐的側面展開後是一個圓心角 120° 的扇形，扇形半徑（圓錐的斜邊）是 15 公分。求：(1) 圓錐底面的半徑；(2) 圓錐的表面積大約是多少平方公分？</span></div>
+  <div class="fig">
+    <svg viewBox="0 0 330 175" width="300">
+      <path d="M110 20 L14.7 75 A110 110 0 0 0 205.3 75 Z" fill="#9fc3e6" fill-opacity=".45" stroke="#1f2328" stroke-width="1.5"/>
+      <path d="M95 28.7 A17 17 0 0 0 125 28.7" fill="none" stroke="#1f2328"/>
+      <text x="110" y="56" font-size="12" text-anchor="middle">120°</text>
+      <text x="168" y="44" font-size="12">15</text>
+      <circle cx="275" cy="95" r="36" fill="none" stroke="#1f2328" stroke-width="1.5"/>
+      <circle cx="275" cy="95" r="2" fill="#1f2328"/>
+      <text x="275" y="150" font-size="12" text-anchor="middle">底面（半徑？）</text>
+    </svg>
+  </div>
+  <div class="work tall"></div>
+  <details><summary>詳解</summary><div class="sol">
+    <p><b>(1) 底面半徑</b></p>
+    <p>扇形的弧長捲起來，剛好就是底面的圓周長。</p>
+    <span class="eq">弧長 = 15 × 2 × 3.14 × 120/360 = 94.2 × 1/3 = 31.4<br>底面直徑 = 31.4 ÷ 3.14 = 10，半徑 = 5（公分）</span>
+    <p><b>(2) 表面積</b></p>
+    <span class="eq">側面積（扇形）= 15 × 15 × 3.14 × 1/3 = 235.5<br>底面積 = 5 × 5 × 3.14 = 78.5<br>表面積 = 235.5 + 78.5 = 314（平方公分）</span>
+    <p>觀念：底面半徑 ÷ 斜邊 = 5 ÷ 15 = 1/3，剛好等於扇形占整圓的比例 120/360。這個關係可以反過來用：知道底面半徑和斜邊，就能求出扇形圓心角。</p>
+    <p>答：(1) <span class="ans">5 公分</span>　(2) <span class="ans">約 314 平方公分</span></p>
+  </div></details>
+</div>
+
+<!-- ================= 四、挑戰題 ================= -->
+<h2>四、挑戰題 <span class="pts">共 10 分（每小題 5 分）</span></h2>
+
+<div class="q">
+  <div class="stem"><span class="num">1.</span>
+  <span>有一個長 5 公分、寬 4 公分、高 3 公分的長方體，切成邊長 1 公分的小正方體。<br>
+  (1) 如果六個面全部塗色後再切，只有一面塗色的小正方體有幾個？完全沒有塗色的有幾個？<br>
+  (2) 如果只能選其中 3 個面塗色後再切，要讓「只有一面塗色」的小正方體最多，應該塗哪 3 個面？最多有幾個？</span></div>
+  <div class="fig">
+    <svg viewBox="0 0 260 170" width="240">
+      <g stroke="#1f2328" stroke-width="1.5" fill="none">
+        <rect x="30" y="60" width="150" height="90" fill="#f4f7fa"/>
+        <polygon points="30,60 180,60 230,20 80,20" fill="#e8eef4"/>
+        <polygon points="180,60 230,20 230,110 180,150" fill="#dde5ee"/>
+      </g>
+      <text x="105" y="166" font-size="13" text-anchor="middle">長 5 cm</text>
+      <text x="214" y="146" font-size="13">寬 4 cm</text>
+      <text x="0" y="110" font-size="13">高 3</text>
+    </svg>
+  </div>
+  <div class="work tall"></div>
+  <details><summary>詳解</summary><div class="sol">
+    <p><b>(1) 六面全塗</b></p>
+    <p>一面塗色的小正方體，位在每個面「扣掉外圈」的中間部分：</p>
+    <span class="eq">上、下面（5 × 4）：每面 (5−2) × (4−2) = 6 個，共 12 個<br>前、後面（5 × 3）：每面 (5−2) × (3−2) = 3 個，共 6 個<br>左、右面（4 × 3）：每面 (4−2) × (3−2) = 2 個，共 4 個<br>一面塗色合計：12 + 6 + 4 = 22 個</span>
+    <span class="eq">沒有塗色（內部）：(5−2) × (4−2) × (3−2) = 3 × 2 × 1 = 6 個</span>
+    <p>驗算：三面 8 個、兩面 4 × [(5−2)+(4−2)+(3−2)] = 24 個，8 + 24 + 22 + 6 = 60 = 5 × 4 × 3。</p>
+    <p><b>(2) 只塗 3 面</b></p>
+    <p>想法：兩個面如果相鄰，交界那一排小正方體會變成兩面塗色，一面塗色的數量就減少。所以要盡量讓塗色的面「不相鄰」、或相鄰的邊盡量短。</p>
+    <p>步驟一：先選兩個面積最大、而且互相不相鄰的面——上面和下面（各 5 × 4 = 20 格），兩者沒有共用的邊，共 40 個一面塗色。</p>
+    <p>步驟二：第三個面一定會和上、下面都相鄰，選「和上下面共用的邊最短」的面：</p>
+    <span class="eq">選左面或右面（4 × 3）：共用邊長 4<br>　上面 20 − 4 = 16，下面 20 − 4 = 16，左面中間一排 4 × 1 = 4<br>　合計 16 + 16 + 4 = 36 個</span>
+    <span class="eq">選前面或後面（5 × 3）：共用邊長 5<br>　上面 20 − 5 = 15，下面 15，前面中間一排 5 × 1 = 5<br>　合計 35 個</span>
+    <p>對照其他選法：塗前面、後面、上面時，上面要扣掉前後兩排，剩 5 × 2 = 10 個；前面、後面各扣掉上面一排，各剩 5 × 2 = 10 個，合計只有 30 個。</p>
+    <p>答：(1) 一面塗色 <span class="ans">22 個</span>，沒有塗色 <span class="ans">6 個</span><br>
+    (2) 塗<span class="ans">上面、下面（5×4 的兩面），再加左面或右面（4×3 的其中一面）</span>，最多 <span class="ans">36 個</span></p>
+  </div></details>
+</div>
+
+<!-- ================= 答案總表 ================= -->
+<h2>答案總表</h2>
+<details><summary>展開答案總表</summary><div class="sol">
+<table class="key">
+  <tr><th>題號</th><th>答案</th><th>題號</th><th>答案</th></tr>
+  <tr><td>一、1</td><td>(C)</td><td>二、4</td><td>150</td></tr>
+  <tr><td>一、2</td><td>(B)</td><td>二、5</td><td>24；8</td></tr>
+  <tr><td>一、3</td><td>(B)</td><td>二、6</td><td>301.44</td></tr>
+  <tr><td>一、4</td><td>(B)</td><td>三、1</td><td>256 cm³</td></tr>
+  <tr><td>一、5</td><td>(B)</td><td>三、2</td><td>方式一，大 591.576 cm³</td></tr>
+  <tr><td>一、6</td><td>(B)</td><td>三、3</td><td>約 36.48 cm²</td></tr>
+  <tr><td>二、1</td><td>甲 4、乙 5、丙 1</td><td>三、4</td><td>251.2 m²</td></tr>
+  <tr><td>二、2</td><td>150.72；25.12</td><td>三、5</td><td>68 cm²</td></tr>
+  <tr><td>二、3</td><td>2</td><td>三、6</td><td>(1) 5 cm　(2) 約 314 cm²</td></tr>
+  <tr><td colspan="2"></td><td>四、1</td><td>(1) 22 個、6 個　(2) 上下兩面＋一個 4×3 面，36 個</td></tr>
+</table>
+<p style="font-size:14px;color:#5b636e">配分：選擇 24 分＋填充 30 分＋應用 36 分＋挑戰 10 分＝100 分</p>
+</div></details>
+
+</div>
+<script>
+function toggleAll(open){document.querySelectorAll('details').forEach(d=>d.open=open);}
+</script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+# 妞妞數學
+
+升私中・資優班數學模擬考。每份 100 分，每題附可摺疊詳解，最後有答案總表。
+
+| 檔案 | 範圍 |
+|---|---|
+| `exam-01-circle-solid.html` | 第 11 單元 圓與扇形、第 12 單元 立體圖形的特性 |
+| `exam-02-volume-ratio.html` | 第 13 單元 體積與容積、第 14 單元 比和比值、速率 |
+| `exam-03-ratio-speed.html` | 第 14 單元 比和比值、第 15、16 單元 速率 |
+
+`index.html` 是目錄頁。開啟 GitHub Pages（Settings → Pages → Deploy from branch → `main` / root）後，就能用網址直接點進各份考卷。
+
+列印時，沒有展開的詳解不會印出來。

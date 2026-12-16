@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>體積與容積・比和比值・速率 綜合測驗</title>
+<style>
+  :root{--ink:#1f2328;--muted:#5b636e;--line:#d4d9e0;--accent:#2f5d8a;--soft:#f4f7fa;--sol:#fbfaf3;--solline:#e3dcb8}
+  *{box-sizing:border-box}
+  body{margin:0;background:#eef1f4;color:var(--ink);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;line-height:1.75;font-size:16px}
+  .paper{max-width:860px;margin:24px auto;background:#fff;padding:36px 40px;border-radius:6px;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+  h1{font-size:24px;text-align:center;margin:0 0 4px}
+  .sub{text-align:center;color:var(--muted);font-size:14px;margin-bottom:18px}
+  .info{display:flex;flex-wrap:wrap;gap:10px 28px;border:1px solid var(--line);padding:10px 16px;border-radius:4px;font-size:15px}
+  .info span{white-space:nowrap}
+  .info b{display:inline-block;min-width:90px;border-bottom:1px solid var(--ink)}
+  .toolbar{display:flex;gap:8px;justify-content:flex-end;margin:14px 0 0}
+  .toolbar button{font:inherit;font-size:14px;padding:5px 12px;border:1px solid var(--line);background:var(--soft);border-radius:4px;cursor:pointer}
+  h2{font-size:18px;margin:30px 0 10px;padding:6px 10px;background:var(--soft);border-left:4px solid var(--accent)}
+  .q{margin:0 0 18px;padding-bottom:14px;border-bottom:1px dashed var(--line)}
+  .q:last-child{border-bottom:none}
+  .stem{display:flex;gap:6px}
+  .num{flex:0 0 auto;font-weight:600}
+  .paren{display:inline-block;min-width:44px;text-align:center;flex:0 0 auto}
+  .opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 20px;margin:4px 0 0 34px}
+  .blank{display:inline-block;min-width:80px;border-bottom:1px solid var(--ink);margin:0 4px}
+  .fig{text-align:center;margin:8px 0}
+  .fig svg{max-width:100%;height:auto}
+  .work{height:150px}.work.tall{height:200px}
+  details{margin-top:8px;background:var(--sol);border:1px solid var(--solline);border-radius:4px}
+  summary{cursor:pointer;padding:6px 12px;font-size:14px;color:#6b5d1e;font-weight:600}
+  .sol{padding:2px 16px 10px;font-size:15px}
+  .sol p{margin:6px 0}
+  .ans{font-weight:700;color:var(--accent)}
+  .eq{background:#fff;border:1px solid var(--solline);border-radius:3px;padding:4px 10px;margin:6px 0;display:block}
+  table.key{border-collapse:collapse;width:100%;font-size:14px}
+  table.key td,table.key th{border:1px solid var(--line);padding:4px 8px;text-align:left}
+  table.key th{background:var(--soft)}
+  .pts{color:var(--muted);font-size:14px;font-weight:400}
+  .pan{display:inline-block;border:1px solid var(--line);border-radius:4px;padding:2px 10px;margin:2px 4px;font-size:18px;letter-spacing:2px}
+  @media (max-width:600px){.paper{padding:20px 16px;margin:0}.opts{grid-template-columns:1fr}}
+  @media print{body{background:#fff}.paper{box-shadow:none;margin:0;max-width:none;padding:0}.toolbar{display:none}details:not([open]){display:none}.q{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="paper">
+
+<h1>體積與容積・比和比值・速率 綜合測驗</h1>
+<div class="sub">範圍：第 13 單元 體積與容積、第 14 單元 比和比值、速率　｜　滿分 100 分　｜　圓周率一律用 3.14</div>
+
+<div class="info">
+  <span>姓名：<b></b></span><span>日期：<b></b></span><span>得分：<b></b></span>
+</div>
+<div class="toolbar">
+  <button onclick="toggleAll(true)">展開全部詳解</button>
+  <button onclick="toggleAll(false)">收合全部詳解</button>
+</div>
+
+<!-- 一、選擇題 -->
+<h2>一、選擇題 <span class="pts">每題 3 分，共 24 分</span></h2>
+
+<div class="q">
+  <div class="stem"><span class="paren">(　　)</span><span class="num">1.</span><span>一個水箱最多可以裝 0.36 立方公尺的水，相當於多少公升？</span></div>
+  <div class="opts"><span>(A) 3.6 公升</span><span>(B) 36 公升</span><span>(C) 360 公升</span><span>(D) 3600 公升</span></div>
+  <details><summary>詳解</summary><div class="sol">
+    <span class="eq">1 立方公尺 = 100 × 100 × 100 = 1000000 立方公分 = 1000 公升</span>
+    <span class="eq">0.36 立方公尺 = 0.36 × 1000 = 360 公升</span>
+    <p>記法：1 公升 = 1000 立方公分，1 立方公尺 = 1000 公升 = 1 公秉。</p>
+    <p>答：<span class="ans">(C)</span></p>
+  </div></details>
+</div>
+
+<div class="q">
+  <div class="stem"><span class="paren">(　　)</span><span class="num">2.</span><span>一個長方體的長變成原來的 2 倍，寬變成原來的 3 倍，高變成原來的 1/2，體積會變成原來的幾倍？</span></div>
+  <div class="opts"><span>(A) 3 倍</span><span>(B) 5.5 倍</span><span>(C) 6 倍</span><span>(D) 無法判斷</span></div>
+  <details><summary>詳解</summary><div class="sol">
+    <p>體積 = 長 × 寬 × 高，三個數各自變了幾倍，就把倍數相乘：</p>
+    <span class="eq">2 × 3 × 1/2 = 3（倍）</span>
+    <p>用數字驗算：原來 4 × 5 × 6 = 120；改變後 8 × 15 × 3 = 360，360 ÷ 120 = 3。</p>
+    <p>常見錯誤：把倍數相加（2 + 3 + 0.5 = 5.5）。</p>
+    <p>答：<span class="ans">(A)</span></p>
+  </div></details>
+</div>
+
+<div class="q">
+  <div class="stem"><span class="paren">(　　)</span><span class="num">3.</span><span>一個長方體容器內部底面是長 20 公分、寬 15 公分，裝有 8 公分深的水。放入一塊鐵塊（完全沉入水中）後，水面上升 2 公分；再放入一塊一樣的鐵塊，結果有 150 立方公分的水溢出。這個容器內部的高是幾公分？</span></div>
+  <div class="opts"><span>(A) 11 公分</span><span>(B) 11.5 公分</span><span>(C) 12 公分</span><span>(D) 12.5 公分</span></div>
+  <details><summary>詳解</summary><div class="sol">
+    <span class="eq">底面積 = 20 × 15 = 300 平方公分<br>一塊鐵塊體積 = 300 × 2 = 600 立方公分</span>
+    <p>放入兩塊鐵塊後，「水 + 兩塊鐵塊」的體積：</p>
+    <span class="eq">300 × 8 + 600 × 2 = 2400 + 1200 = 3600 立方公分</span>
+    <p>溢出 150，表示容器只裝得下 3600 − 150 = 3450 立方公分：</p>
+    <span class="eq">容器高 = 3450 ÷ 300 = 11.5 公分</span>
+    <p>注意：溢出的水要「減掉」，不是加上去。如果沒有溢出，水面會到 12 公分；溢出 150 代表容器比 12 公分還矮 150 ÷ 300 = 0.5 公分。</p>
+    <p>答：<span class="ans">(B)</span></p>
+  </div></details>
+</div>
+
+<div class="q">
+  <div class="stem"><span class="paren">(　　)</span><span class="num">4.</span><span>甲走 3 分鐘的路程，剛好等於乙走 5 分鐘的路程。甲、乙兩人的速率比是多少？</span></div>
+  <div class="opts"><span>(A) 3 : 5</span><span>(B) 5 : 3</span><span>(C) 9 : 25</span><span>(D) 15 : 1</span></div>
+  <details><summary>詳解</summary><div class="sol">
+    <p>走相同的路程，速率和時間成反比：花的時間越少，速率越快。</p>
+    <span class="eq">時間比 甲 : 乙 = 3 : 5<br>速率比 甲 : 乙 = 5 : 3</span>
+    <p>用數字驗算：假設這段路 15 公尺，甲每分鐘 15 ÷ 3 = 5 公尺，乙每分鐘 15 ÷ 5 = 3 公尺，速率比 5 : 3。</p>
+    <p>答：<span class="ans">(B)</span></p>
+  </div></details>
+</div>
+
+<div class="q">
+  <div class="stem"><span class="paren">(　　)</span><span class="num">5.</span><span>下列哪一組數量「不成正比，也不成反比」？</span></div>
+  <div class="opts" style="grid-template-columns:1fr">
+    <span>(A) 長方形的長固定時，寬和面積的關係</span>
+    <span>(B) 圓的半徑和面積的關係</span>
+    <span>(C) 工作總量固定、每人每天工作量相同時，人數和完成天數的關係</span>
+    <span>(D) 單價固定時，購買數量和總價的關係</span>
+  </div>
+  <details><summary>詳解</summary><div class="sol">
+    <p>判斷方法：正比是「兩數的比值（相除）固定」，反比是「兩數的乘積固定」。</p>
+    <span class="eq">(A) 面積 ÷ 寬 = 長（固定）→ 正比<br>(C) 人數 × 天數 = 總工作量（固定）→ 反比<br>(D) 總價 ÷ 數量 = 單價（固定）→ 正比</span>
+    <p>(B) 列表檢查：</p>
+    <span class="eq">半徑 1 → 面積 3.14，面積 ÷ 半徑 = 3.14<br>半徑 2 → 面積 12.56，面積 ÷ 半徑 = 6.28<br>半徑 3 → 面積 28.26，面積 ÷ 半徑 = 9.42</span>
+    <p>比值不固定，乘積也不固定，所以不成正比也不成反比。半徑變 2 倍時面積變 4 倍，不是 2 倍。</p>
+    <p>對照：圓的「半徑和周長」是正比，周長 ÷ 半徑永遠是 6.28。</p>
+    <p>答：<span class="ans">(B)</span></p>
+  </div></details>
+</div>
+
+<div class="q">
+  <div class="stem"><span class="paren">(　　)</span><span class="num">6.</span><span>在比例尺 1 : 5000 的地圖上，有一塊長方形土地的面積是 8 平方公分，這塊土地的實際面積是多少？</span></div>
+  <div class="opts"><span>(A) 400 平方公尺</span><span>(B) 4000 平方公尺</span><span>(C) 20000 平方公尺</span><span>(D) 40000 平方公尺</span></div>
+  <details><summary>詳解</summary><div class="sol">
+    <p>比例尺 1 : 5000 是「長度」的比。長和寬都放大 5000 倍，面積就放大 5000 × 5000 倍。</p>
+    <span class="eq">實際面積 = 8 × 5000 × 5000 = 200000000 平方公分</span>
+    <span class="eq">1 平方公尺 = 100 × 100 = 10000 平方公分<br>200000000 ÷ 10000 = 20000 平方公尺</span>
+    <p>另一種算法：取圖上 4 公分 × 2 公分，實際是 200 公尺 × 100 公尺 = 20000 平方公尺。</p>
+    <p>常見錯誤：面積只乘 5000，得到 40000 平方公分 = 4 平方公尺。</p>
+    <p>答：<span class="ans">(C)</span></p>
+  </div></details>
+</div>
+
+<div class="q">
+  <div class="stem"><span class="paren">(　　)</span><span class="num">7.</span><span>0.75 公尺 : 25 公分 的比值是多少？</span></div>
+  <div class="opts"><span>(A) 0.03</span><span>(B) 3</span><span>(C) 3 公尺</span><span>(D) 3/100</span></div>
+  <details><summary>詳解</summary><div class="sol">
+    <p>先把單位統一，再相除：</p>
+    <span class="eq">0.75 公尺 = 75 公分<br>75 : 25 的比值 = 75 ÷ 25 = 3</span>
+    <p>比值是兩個同單位的量相除，單位互相消掉，所以比值沒有單位，(C) 錯。沒有統一單位就直接算 0.75 ÷ 25 = 0.03，是 (A) 的陷阱。</p>
+    <p>答：<span class="ans">(B)</span></p>
+  </div></details>
+</div>
+
+<div class="q">
+  <div class="stem"><span class="paren">(　　)</span><span class="num">8.</span><span>甲車秒速 15 公尺，乙車分速 0.8 公里，丙車時速 50 公里。哪一輛車最快？</span></div>
+  <div class="opts"><span>(A) 甲</span><span>(B) 乙</span><span>(C) 丙</span><span>(D) 一樣快</span></div>
+  <details><summary>詳解</summary><div class="sol">
+    <p>全部換成時速再比較：</p>
+    <span class="eq">甲：秒速 15 公尺 → 15 × 3600 = 54000 公尺 → 時速 54 公里<br>乙：分速 0.8 公里 → 0.8 × 60 = 時速 48 公里<br>丙：時速 50 公里</span>
+    <p>54 > 50 > 48。</p>
+    <p>答：<span class="ans">(A)</span></p>
+  </div></details>
+</div>
+
+<!-- 二、填充題 -->
+<h2>二、填充題 <span class="pts">每格 3 分，共 30 分</span></h2>
+
+<div class="q">
+  <div class="stem"><span class="num">1.</span><span>(1) 3 公升 45 毫升 + 1.2 公升 =（<span class="blank"></span>）毫升<br>(2) 0.05 立方公尺 =（<span class="blank"></span>）公升</span></div>
+  <details><summary>詳解</summary><div class="sol">
+    <span class="eq">(1) 3 公升 45 毫升 = 3045 毫升；1.2 公升 = 1200 毫升<br>　 3045 + 1200 = 4245 毫升</span>
+    <p>注意：3 公升 45 毫升不是 3.45 公升，而是 3.045 公升。</p>
+    <span class="eq">(2) 1 立方公尺 = 1000 公升，0.05 × 1000 = 50 公升</span>
+    <p>答：<span class="ans">4245</span>；<span class="ans">50</span></p>
+  </div></details>
+</div>
+
+<div class="q">
+  <div class="stem"><span class="num">2.</span><span>(1) 時速 72 公里 = 秒速（<span class="blank"></span>）公尺<br>(2) 走 1.5 公里花了 12 分 30 秒，平均分速是（<span class="blank"></span>）公尺</span></div>
+  <details><summary>詳解</summary><div class="sol">
+    <span class="eq">(1) 72 公里 = 72000 公尺，1 小時 = 3600 秒<br>　 72000 ÷ 3600 = 20 公尺</span>
+    <p>快速換算：時速 ÷ 3.6 = 秒速（公尺），72 ÷ 3.6 = 20。</p>
+    <span class="eq">(2) 12 分 30 秒 = 12.5 分，1.5 公里 = 1500 公尺<br>　 1500 ÷ 12.5 = 120 公尺</span>
+    <p>注意：30 秒是 0.5 分，不是 0.3 分。</p>
+    <p>答：<span class="ans">20</span>；<span class="ans">120</span></p>
+  </div></details>
+</div>
+
+<div class="q">
+  <div class="stem"><span class="num">3.</span><span>2又1/3 : 1.75 化成最簡整數比是（<span class="blank"></span>）。</span></div>
+  <details><summary>詳解</summary><div class="sol">
+    <span class="eq">2又1/3 = 7/3，1.75 = 7/4<br>7/3 : 7/4，前後同乘 12（3 和 4 的最小公倍數）<br>= 28 : 21 = 4 : 3（同除以 7）</span>
+    <p>答：<span class="ans">4 : 3</span></p>
+  </div></details>
+</div>
+
+<div class="q">
+  <div class="stem"><span class="num">4.</span><span>甲數的 3/4 等於乙數的 5/6（甲、乙都不是 0），甲 : 乙 =（<span class="blank"></span>）。</span></div>
+  <details><summary>詳解</summary><div class="sol">
+    <p>甲 × 3/4 = 乙 × 5/6。乘的分數越小，原來的數要越大，所以甲 : 乙 等於「交叉」的比：</p>
+    <span class="eq">甲 : 乙 = 5/6 : 3/4，前後同乘 12 → 10 : 9</span>
+    <p>驗算：甲 = 10、乙 = 9 時，10 × 3/4 = 7.5，9 × 5/6 = 7.5，相等。</p>
+    <p>常見錯誤：直接寫 3/4 : 5/6 = 9 : 10，順序顛倒了。</p>
+    <p>答：<span class="ans">10 : 9</span></p>
+  </div></details>
+</div>
+
+<div class="q">
+  <div class="stem"><span class="num">5.</span><span>一個長方體魚缸，長 : 寬 = 3 : 2，寬 : 高 = 4 : 5，全部邊長的和是 300 公分。如果把水裝到高度的 4/5，需要（<span class="blank"></span>）公升的水。（不計玻璃厚度）</span></div>
+  <details><summary>詳解</summary><div class="sol">
+    <p>先把兩個比連起來，讓「寬」的份數相同：</p>
+    <span class="eq">長 : 寬 = 3 : 2 = 6 : 4<br>寬 : 高 = 4 : 5<br>長 : 寬 : 高 = 6 : 4 : 5</span>
+    <p>長方體有 12 條邊，長、寬、高各 4 條：</p>
+    <span class="eq">長 + 寬 + 高 = 300 ÷ 4 = 75<br>一份 = 75 ÷ (6 + 4 + 5) = 5<br>長 30、寬 20、高 25 公分</span>
+    <span class="eq">水深 = 25 × 4/5 = 20 公分<br>水的體積 = 30 × 20 × 20 = 12000 立方公分 = 12 公升</span>
+    <p>答：<span class="ans">12</span></p>
+  </div></details>
+</div>
+
+<div class="q">
+  <div class="stem"><span class="num">6.</span><span>一批零件由 8 個人做，15 天可以完成。做了 5 天之後，增加 2 個人一起做，剩下的部分還要（<span class="blank"></span>）天才能完成。（每人每天工作量相同）</span></div>
+  <details><summary>詳解</summary><div class="sol">
+    <p>把總工作量用「人天」表示（1 個人做 1 天的量）：</p>
+    <span class="eq">總工作量 = 8 × 15 = 120 人天<br>前 5 天完成 8 × 5 = 40 人天，剩下 80 人天</span>
+    <span class="eq">現在 8 + 2 = 10 人，80 ÷ 10 = 8 天</span>
+    <p>另一種想法：原本剩下 10 天要 8 個人做，人數和天數成反比，人數變成 10 人，天數 = 10 × 8 ÷ 10 = 8 天。</p>
+    <p>答：<span class="ans">8</span></p>
+  </div></details>
+</div>
+
+<div class="q">
+  <div class="stem"><span class="num">7.</span><span>一張長 12 公分、寬 8 公分的照片，放大成形狀相同（相似）的照片後，新照片的長比寬多 10 公分。新照片的長是（<span class="blank"></span>）公分。</span></div>
+  <details><summary>詳解</summary><div class="sol">
+    <p>相似的長方形，長 : 寬 的比不變：</p>
+    <span class="eq">長 : 寬 = 12 : 8 = 3 : 2</span>
+    <p>長比寬多 3 − 2 = 1 份，這 1 份是 10 公分：</p>
+    <span class="eq">新長 = 3 × 10 = 30 公分（新寬 20 公分）</span>
+    <p>驗算：30 : 20 = 3 : 2，30 − 20 = 10。</p>
+    <p>常見錯誤：長和寬都加上同樣的數，例如 12 + 10 和 8 + 10，這樣形狀會改變，不是相似形。</p>
+    <p>答：<span class="ans">30</span></p>
+  </div></details>
+</div>
+
+<div class="q">
+  <div class="stem"><span class="num">8.</span><span>有一杯糖水 450 公克，其中糖和水的重量比是 2 : 13。如果只加糖、不加水，要讓糖和水的重量比變成 1 : 5，需要再加入（<span class="blank"></span>）公克的糖。</span></div>
+  <details><summary>詳解</summary><div class="sol">
+    <span class="eq">糖 = 450 × 2/15 = 60 公克<br>水 = 450 × 13/15 = 390 公克</span>
+    <p>只加糖，所以水的重量不變，用水來算新的糖量：</p>
+    <span class="eq">糖 : 水 = 1 : 5 → 糖 = 390 ÷ 5 = 78 公克<br>要加 78 − 60 = 18 公克</span>
+    <p>解題重點：找出「沒有改變的量」（這題是水）當作基準。</p>
+    <p>答：<span class="ans">18</span></p>
+  </div></details>
+</div>
+
+<!-- 三、應用題 -->
+<h2>三、應用題 <span class="pts">每題 6 分，共 36 分（需寫出算式）</span></h2>
+
+<div class="q">
+  <div class="stem"><span class="num">1.</span><span>一個邊長 10 公分的正方體木塊，從正中間「由前往後」挖穿一個 4 公分 × 4 公分的正方形洞，再從正中間「由上往下」挖穿一個同樣大小的洞。剩下木塊的體積是多少立方公分？</span></div>
+  <div class="fig">
+    <svg viewBox="0 0 240 220" width="220">
+      <g stroke="#1f2328" stroke-width="1.4">
+        <rect x="30" y="70" width="140" height="140" fill="#f4f7fa"/>
+        <polygon points="30,70 170,70 220,20 80,20" fill="#e8eef4"/>
+        <polygon points="170,70 220,20 220,160 170,210" fill="#dde5ee"/>
+      </g>
+      <rect x="72" y="112" width="56" height="56" fill="#33475b"/>
+      <polygon points="87,55 143,55 163,35 107,35" fill="#33475b"/>
+      <text x="100" y="226" font-size="13" text-anchor="middle">10 cm</text>
+      <text x="100" y="106" font-size="12" text-anchor="middle">4</text>
+    </svg>
+  </div>
+  <div class="work"></div>
+  <details><summary>詳解</summary><div class="sol">
+    <span class="eq">原來體積 = 10 × 10 × 10 = 1000</span>
+    <span class="eq">由前往後的洞 = 4 × 4 × 10 = 160<br>由上往下的洞 = 4 × 4 × 10 = 160</span>
+    <p>兩個洞在正中央交叉，交叉的地方是一個 4 × 4 × 4 的小正方體，被兩個洞都算到了，只能扣一次：</p>
+    <span class="eq">挖掉的體積 = 160 + 160 − 4 × 4 × 4 = 320 − 64 = 256<br>剩下 = 1000 − 256 = 744 立方公分</span>
+    <p>常見錯誤：直接扣 320，得到 680，交叉部分扣了兩次。</p>
+    <p>答：<span class="ans">744 立方公分</span></p>
+  </div></details>
+</div>
+
+<div class="q">
+  <div class="stem"><span class="num">2.</span><span>甲、乙兩個長方體容器，甲的內部底面是 30 公分 × 20 公分，裝有 15 公分深的水；乙的內部底面是 20 公分 × 15 公分，沒有水。把甲的水倒一部分到乙，使兩個容器的水深相同，這時水深是幾公分？（容器夠高，水不會溢出）</span></div>
+  <div class="fig">
+    <svg viewBox="0 0 300 150" width="280">
+      <rect x="20" y="30" width="150" height="100" fill="none" stroke="#1f2328" stroke-width="1.5"/>
+      <rect x="21" y="70" width="148" height="59" fill="#9fc3e6" fill-opacity=".6"/>
+      <text x="95" y="146" font-size="13" text-anchor="middle">甲 30 × 20，水深 15</text>
+      <rect x="200" y="30" width="80" height="100" fill="none" stroke="#1f2328" stroke-width="1.5"/>
+      <text x="240" y="146" font-size="13" text-anchor="middle">乙 20 × 15</text>
+    </svg>
+  </div>
+  <div class="work"></div>
+  <details><summary>詳解</summary><div class="sol">
+    <p>倒來倒去，水的總量不變：</p>
+    <span class="eq">水的體積 = 30 × 20 × 15 = 9000 立方公分</span>
+    <p>水深相同時，可以把兩個容器想成一個「底面積相加」的大容器：</p>
+    <span class="eq">底面積和 = 30 × 20 + 20 × 15 = 600 + 300 = 900 平方公分<br>水深 = 9000 ÷ 900 = 10 公分</span>
+    <p>驗算：甲剩 600 × 10 = 6000，乙有 300 × 10 = 3000，合計 9000。</p>
+    <p>答：<span class="ans">10 公分</span></p>
+  </div></details>
+</div>
+
+<div class="q">
+  <div class="stem"><span class="num">3.</span><span>一根圓柱形水管長 2 公尺，外直徑 10 公分、內直徑 8 公分。<br>(1) 做這根水管用了多少立方公分的材料？<br>(2) 這根水管裡面裝滿水，可以裝多少公升？</span></div>
+  <div class="work tall"></div>
+  <details><summary>詳解</summary><div class="sol">
+    <p>單位先統一：2 公尺 = 200 公分；外半徑 5、內半徑 4。</p>
+    <span class="eq">(1) 材料體積 = 外圓柱 − 內圓柱<br>　 = 5 × 5 × 3.14 × 200 − 4 × 4 × 3.14 × 200<br>　 = (25 − 16) × 3.14 × 200 = 9 × 628 = 5652 立方公分</span>
+    <span class="eq">(2) 裝水的部分是內圓柱<br>　 4 × 4 × 3.14 × 200 = 10048 立方公分 = 10.048 公升</span>
+    <p>注意：(1) 是「外 − 內」，(2) 只用「內」；兩題看起來相似，問的東西不同。長度 2 公尺要先換成 200 公分。</p>
+    <p>答：(1) <span class="ans">5652 立方公分</span>　(2) <span class="ans">10.048 公升</span></p>
+  </div></details>
+</div>
+
+<div class="q">
+  <div class="stem"><span class="num">4.</span><span>甲、乙兩班人數的比是 5 : 4。從甲班調 4 個人到乙班之後，甲、乙兩班人數的比變成 7 : 8。原來甲、乙兩班各有多少人？</span></div>
+  <div class="work tall"></div>
+  <details><summary>詳解</summary><div class="sol">
+    <p>人只是從甲班移到乙班，兩班的總人數不變。把前後兩個比的「總份數」調成一樣：</p>
+    <span class="eq">調班前 5 : 4，總共 9 份<br>調班後 7 : 8，總共 15 份<br>9 和 15 的最小公倍數是 45</span>
+    <span class="eq">調班前 5 : 4 = 25 : 20<br>調班後 7 : 8 = 21 : 24</span>
+    <p>甲班從 25 份變成 21 份，少了 4 份，這 4 份就是調走的 4 個人，所以 1 份 = 1 人。</p>
+    <span class="eq">原來甲班 25 人，乙班 20 人</span>
+    <p>驗算：25 − 4 = 21，20 + 4 = 24，21 : 24 = 7 : 8。</p>
+    <p>答：<span class="ans">甲班 25 人，乙班 20 人</span></p>
+  </div></details>
+</div>
+
+<div class="q">
+  <div class="stem"><span class="num">5.</span><span>全班 40 人做問卷。喜歡數學和不喜歡數學的人數比是 3 : 2；喜歡英文和不喜歡英文的人數比是 5 : 3。已知兩科都不喜歡的有 4 人，兩科都喜歡的有幾人？</span></div>
+  <div class="work tall"></div>
+  <details><summary>詳解</summary><div class="sol">
+    <span class="eq">喜歡數學 = 40 × 3/5 = 24 人<br>喜歡英文 = 40 × 5/8 = 25 人</span>
+    <span class="eq">至少喜歡一科 = 40 − 4 = 36 人</span>
+    <p>24 + 25 = 49 比 36 多，多出來的是「兩科都喜歡」的人被算了兩次：</p>
+    <span class="eq">兩科都喜歡 = 24 + 25 − 36 = 13 人</span>
+    <p>可以畫兩個重疊的圓檢查：只喜歡數學 11 人、只喜歡英文 12 人、兩科都喜歡 13 人、都不喜歡 4 人，11 + 12 + 13 + 4 = 40。</p>
+    <p>答：<span class="ans">13 人</span></p>
+  </div></details>
+</div>
+
+<div class="q">
+  <div class="stem"><span class="num">6.</span><span>小明從家裡走到學校。如果每分鐘走 60 公尺，會遲到 5 分鐘；如果每分鐘走 80 公尺，會提早 3 分鐘到。小明家到學校的距離是多少公尺？</span></div>
+  <div class="work tall"></div>
+  <details><summary>詳解</summary><div class="sol">
+    <p>兩種走法花的時間相差 5 + 3 = 8 分鐘。</p>
+    <p>路程相同，速率和時間成反比：</p>
+    <span class="eq">速率比 60 : 80 = 3 : 4<br>時間比 = 4 : 3</span>
+    <p>時間相差 4 − 3 = 1 份 = 8 分鐘：</p>
+    <span class="eq">每分鐘 80 公尺時要走 3 × 8 = 24 分鐘<br>距離 = 80 × 24 = 1920 公尺</span>
+    <p>驗算：1920 ÷ 60 = 32 分鐘，1920 ÷ 80 = 24 分鐘，相差 8 分鐘。準時到校需要 27 分鐘。</p>
+    <p>答：<span class="ans">1920 公尺</span></p>
+  </div></details>
+</div>
+
+<!-- 四、挑戰題 -->
+<h2>四、挑戰題 <span class="pts">共 10 分（每小題 5 分）</span></h2>
+
+<div class="q">
+  <div class="stem"><span class="num">1.</span><span>有 ○、□、△ 三種積木，同一種積木重量相同。把它們放在等臂天平兩邊，兩個天平都保持平衡：</span></div>
+  <div style="margin:8px 0 8px 34px">
+    <div>天平一：左盤 <span class="pan">○○</span>　右盤 <span class="pan">□△</span></div>
+    <div>天平二：左盤 <span class="pan">△△△</span>　右盤 <span class="pan">○○□□□</span></div>
+  </div>
+  <div style="margin-left:34px">(1) ○ : □ : △ 的重量比是多少？（化成最簡整數比）<br>(2) 如果 1 個○、1 個□、1 個△ 合起來重 270 公克，1 個△ 重幾公克？</div>
+  <div class="work tall"></div>
+  <details><summary>詳解</summary><div class="sol">
+    <p><b>(1)</b></p>
+    <p>天平一告訴我們：1 個△ = 2 個○ − 1 個□。</p>
+    <p>把天平二左盤的 3 個△ 換掉：3 個△ = 6 個○ − 3 個□，所以</p>
+    <span class="eq">6 個○ − 3 個□ = 2 個○ + 3 個□<br>兩邊同時拿掉 2 個○、加上 3 個□：4 個○ = 6 個□<br>2 個○ = 3 個□，所以 ○ : □ = 3 : 2</span>
+    <p>設 ○ = 3 份、□ = 2 份，代回天平一：</p>
+    <span class="eq">△ = 2 × 3 − 2 = 4 份<br>○ : □ : △ = 3 : 2 : 4</span>
+    <p>驗算天平二：左 3 × 4 = 12 份，右 2 × 3 + 3 × 2 = 12 份，平衡。</p>
+    <p><b>(2)</b></p>
+    <span class="eq">○ + □ + △ = 3 + 2 + 4 = 9 份 = 270 公克<br>1 份 = 30 公克，△ = 4 × 30 = 120 公克</span>
+    <p>答：(1) <span class="ans">3 : 2 : 4</span>　(2) <span class="ans">120 公克</span></p>
+  </div></details>
+</div>
+
+<!-- 答案總表 -->
+<h2>答案總表</h2>
+<details><summary>展開答案總表</summary><div class="sol">
+<table class="key">
+  <tr><th>題號</th><th>答案</th><th>題號</th><th>答案</th></tr>
+  <tr><td>一、1</td><td>(C)</td><td>二、3</td><td>4 : 3</td></tr>
+  <tr><td>一、2</td><td>(A)</td><td>二、4</td><td>10 : 9</td></tr>
+  <tr><td>一、3</td><td>(B)</td><td>二、5</td><td>12</td></tr>
+  <tr><td>一、4</td><td>(B)</td><td>二、6</td><td>8</td></tr>
+  <tr><td>一、5</td><td>(B)</td><td>二、7</td><td>30</td></tr>
+  <tr><td>一、6</td><td>(C)</td><td>二、8</td><td>18</td></tr>
+  <tr><td>一、7</td><td>(B)</td><td>三、1</td><td>744 立方公分</td></tr>
+  <tr><td>一、8</td><td>(A)</td><td>三、2</td><td>10 公分</td></tr>
+  <tr><td>二、1</td><td>4245；50</td><td>三、3</td><td>(1) 5652 立方公分　(2) 10.048 公升</td></tr>
+  <tr><td>二、2</td><td>20；120</td><td>三、4</td><td>甲 25 人、乙 20 人</td></tr>
+  <tr><td colspan="2"></td><td>三、5</td><td>13 人</td></tr>
+  <tr><td colspan="2"></td><td>三、6</td><td>1920 公尺</td></tr>
+  <tr><td colspan="2"></td><td>四、1</td><td>(1) 3 : 2 : 4　(2) 120 公克</td></tr>
+</table>
+<p style="font-size:14px;color:#5b636e">配分：選擇 24 分＋填充 30 分＋應用 36 分＋挑戰 10 分＝100 分</p>
+</div></details>
+
+</div>
+<script>function toggleAll(o){document.querySelectorAll('details').forEach(d=>d.open=o);}</script>
+</body>
+</html>

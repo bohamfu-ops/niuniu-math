@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>比和比值・速率 綜合測驗</title>
+<style>
+  :root{--ink:#1f2328;--muted:#5b636e;--line:#d4d9e0;--accent:#2f5d8a;--soft:#f4f7fa;--sol:#fbfaf3;--solline:#e3dcb8}
+  *{box-sizing:border-box}
+  body{margin:0;background:#eef1f4;color:var(--ink);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;line-height:1.75;font-size:16px}
+  .paper{max-width:860px;margin:24px auto;background:#fff;padding:36px 40px;border-radius:6px;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+  h1{font-size:24px;text-align:center;margin:0 0 4px}
+  .sub{text-align:center;color:var(--muted);font-size:14px;margin-bottom:18px}
+  .info{display:flex;flex-wrap:wrap;gap:10px 28px;border:1px solid var(--line);padding:10px 16px;border-radius:4px;font-size:15px}
+  .info span{white-space:nowrap}
+  .info b{display:inline-block;min-width:90px;border-bottom:1px solid var(--ink)}
+  .toolbar{display:flex;gap:8px;justify-content:flex-end;margin:14px 0 0}
+  .toolbar button{font:inherit;font-size:14px;padding:5px 12px;border:1px solid var(--line);background:var(--soft);border-radius:4px;cursor:pointer}
+  h2{font-size:18px;margin:30px 0 10px;padding:6px 10px;background:var(--soft);border-left:4px solid var(--accent)}
+  .q{margin:0 0 18px;padding-bottom:14px;border-bottom:1px dashed var(--line)}
+  .q:last-child{border-bottom:none}
+  .stem{display:flex;gap:6px}
+  .num{flex:0 0 auto;font-weight:600}
+  .paren{display:inline-block;min-width:44px;text-align:center;flex:0 0 auto}
+  .opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 20px;margin:4px 0 0 34px}
+  .blank{display:inline-block;min-width:80px;border-bottom:1px solid var(--ink);margin:0 4px}
+  .fig{text-align:center;margin:8px 0}
+  .fig svg{max-width:100%;height:auto}
+  .work{height:150px}.work.tall{height:200px}
+  details{margin-top:8px;background:var(--sol);border:1px solid var(--solline);border-radius:4px}
+  summary{cursor:pointer;padding:6px 12px;font-size:14px;color:#6b5d1e;font-weight:600}
+  .sol{padding:2px 16px 10px;font-size:15px}
+  .sol p{margin:6px 0}
+  .ans{font-weight:700;color:var(--accent)}
+  .eq{background:#fff;border:1px solid var(--solline);border-radius:3px;padding:4px 10px;margin:6px 0;display:block}
+  table.key{border-collapse:collapse;width:100%;font-size:14px}
+  table.key td,table.key th{border:1px solid var(--line);padding:4px 8px;text-align:left}
+  table.key th{background:var(--soft)}
+  .pts{color:var(--muted);font-size:14px;font-weight:400}
+  .pan{display:inline-block;border:1px solid var(--line);border-radius:4px;padding:2px 10px;margin:2px 4px;font-size:18px;letter-spacing:2px}
+  @media (max-width:600px){.paper{padding:20px 16px;margin:0}.opts{grid-template-columns:1fr}}
+  @media print{body{background:#fff}.paper{box-shadow:none;margin:0;max-width:none;padding:0}.toolbar{display:none}details:not([open]){display:none}.q{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="paper">
+
+<h1>比和比值・速率 綜合測驗</h1>
+<div class="sub">範圍：第 14 單元 比和比值、第 15 單元 速率(一)、第 16 單元 速率(二)　｜　滿分 100 分　｜　圓周率一律用 3.14</div>
+
+<div class="info">
+  <span>姓名：<b></b></span><span>日期：<b></b></span><span>得分：<b></b></span>
+</div>
+<div class="toolbar">
+  <button onclick="toggleAll(true)">展開全部詳解</button>
+  <button onclick="toggleAll(false)">收合全部詳解</button>
+</div>
+
+<!-- 一、選擇題 -->
+<h2>一、選擇題 <span class="pts">每題 3 分，共 24 分</span></h2>
+
+<div class="q">
+  <div class="stem"><span class="paren">(　　)</span><span class="num">1.</span><span>一列火車長 200 公尺，以秒速 20 公尺通過一條長 1000 公尺的隧道。從車頭進入隧道到車尾離開隧道，共要幾秒？</span></div>
+  <div class="opts"><span>(A) 40 秒</span><span>(B) 50 秒</span><span>(C) 60 秒</span><span>(D) 70 秒</span></div>
+  <details><summary>詳解</summary><div class="sol">
+    <p>盯住「車尾」來看：車頭進入隧道時，車尾還在隧道口外 200 公尺；車尾離開隧道時，車尾要走完這 200 公尺再加上整條隧道 1000 公尺。</p>
+    <span class="eq">火車要走的距離 = 隧道長 + 車長 = 1000 + 200 = 1200 公尺<br>時間 = 1200 ÷ 20 = 60 秒</span>
+    <p>常見錯誤：只算隧道長，1000 ÷ 20 = 50 秒。</p>
+    <p>答：<span class="ans">(C)</span></p>
+  </div></details>
+</div>
+
+<div class="q">
+  <div class="stem"><span class="paren">(　　)</span><span class="num">2.</span><span>小偉站在兩面山壁之間大喊，1 秒後聽到第一次回音，再過 1.5 秒聽到第二次回音。聲音的秒速是 340 公尺，兩面山壁相距多少公尺？</span></div>
+  <div class="opts"><span>(A) 425 公尺</span><span>(B) 595 公尺</span><span>(C) 850 公尺</span><span>(D) 1190 公尺</span></div>
+  <details><summary>詳解</summary><div class="sol">
+    <p>回音是聲音「去到山壁再回來」，所以山壁距離 = 聲音走的距離 ÷ 2。</p>
+    <span class="eq">近的山壁：聲音走 1 秒，距離 = 340 × 1 ÷ 2 = 170 公尺<br>遠的山壁：聲音走 1 + 1.5 = 2.5 秒，距離 = 340 × 2.5 ÷ 2 = 425 公尺</span>
+    <span class="eq">兩面山壁相距 = 170 + 425 = 595 公尺</span>
+    <p>注意：第二次回音是「從大喊開始」2.5 秒後聽到，不是 1.5 秒。</p>
+    <p>答：<span class="ans">(B)</span></p>
+  </div></details>
+</div>
+
+<div class="q">
+  <div class="stem"><span class="paren">(　　)</span><span class="num">3.</span><span>3 時 40 分時，時針和分針所夾的角（小於 180° 的那個）是幾度？</span></div>
+  <div class="opts"><span>(A) 120°</span><span>(B) 125°</span><span>(C) 130°</span><span>(D) 140°</span></div>
+  <details><summary>詳解</summary><div class="sol">
+    <p>以 12 點方向為 0°，順時針量：</p>
+    <span class="eq">分針每分鐘走 360 ÷ 60 = 6°；時針每分鐘走 30 ÷ 60 = 0.5°</span>
+    <span class="eq">分針：40 × 6 = 240°<br>時針：3 時整在 90°，再走 40 分鐘多 40 × 0.5 = 20°，在 110°</span>
+    <span class="eq">夾角 = 240 − 110 = 130°</span>
+    <p>常見錯誤：以為時針停在 3 上不動，算成 240 − 90 = 150°。</p>
+    <p>答：<span class="ans">(C)</span></p>
+  </div></details>
+</div>
+
+<div class="q">
+  <div class="stem"><span class="paren">(　　)</span><span class="num">4.</span><span>爸爸開車從甲地到乙地，去程時速 60 公里，回程走同一條路，時速 40 公里。來回全程的平均時速是多少公里？</span></div>
+  <div class="opts"><span>(A) 時速 45 公里</span><span>(B) 時速 48 公里</span><span>(C) 時速 50 公里</span><span>(D) 時速 52 公里</span></div>
+  <details><summary>詳解</summary><div class="sol">
+    <p>平均速率 = 總距離 ÷ 總時間，不是兩個速率的平均。假設單程 120 公里（60 和 40 的公倍數）：</p>
+    <span class="eq">去程時間 = 120 ÷ 60 = 2 小時<br>回程時間 = 120 ÷ 40 = 3 小時<br>平均時速 = (120 + 120) ÷ (2 + 3) = 240 ÷ 5 = 48 公里</span>
+    <p>換成其他單程距離（例如 240 公里）答案一樣是 48。</p>
+    <p>常見錯誤：(60 + 40) ÷ 2 = 50。回程比較慢，花的時間比較長，所以平均會比 50 低。</p>
+    <p>答：<span class="ans">(B)</span></p>
+  </div></details>
+</div>
+
+<div class="q">
+  <div class="stem"><span class="paren">(　　)</span><span class="num">5.</span><span>小杰步行的時速是 4 公里，每走 30 分鐘就休息 10 分鐘。他要走 9 公里，從出發到抵達共需多少時間？</span></div>
+  <div class="opts"><span>(A) 2 小時 15 分</span><span>(B) 2 小時 45 分</span><span>(C) 2 小時 55 分</span><span>(D) 3 小時 5 分</span></div>
+  <details><summary>詳解</summary><div class="sol">
+    <span class="eq">純走路的時間 = 9 ÷ 4 = 2.25 小時 = 135 分鐘</span>
+    <p>135 分鐘裡有幾段完整的 30 分鐘？</p>
+    <span class="eq">135 = 30 × 4 + 15</span>
+    <p>前 4 段各走完 30 分鐘（共 8 公里），每段後面都還有路要走，所以 4 次休息都要算；最後 15 分鐘走完剩下的 1 公里就到了，不用再休息。</p>
+    <span class="eq">總時間 = 135 + 10 × 4 = 175 分鐘 = 2 小時 55 分</span>
+    <p>注意：如果走路時間剛好是 30 的倍數，最後一段走完就抵達，最後那次休息不能算。</p>
+    <p>答：<span class="ans">(C)</span></p>
+  </div></details>
+</div>
+
+<div class="q">
+  <div class="stem"><span class="paren">(　　)</span><span class="num">6.</span><span>某張地圖上註明「圖上 2 公分代表實際距離 5 公里」，這張地圖的比例尺用比表示是哪一個？</span></div>
+  <div class="opts"><span>(A) 2 : 5</span><span>(B) 1 : 25000</span><span>(C) 1 : 250000</span><span>(D) 1 : 2500000</span></div>
+  <details><summary>詳解</summary><div class="sol">
+    <p>比例尺的比，前後兩項要用同一個單位。</p>
+    <span class="eq">5 公里 = 5000 公尺 = 500000 公分<br>2 公分 : 500000 公分 = 1 : 250000</span>
+    <p>(A) 沒有統一單位，所以錯。</p>
+    <p>答：<span class="ans">(C)</span></p>
+  </div></details>
+</div>
+
+<div class="q">
+  <div class="stem"><span class="paren">(　　)</span><span class="num">7.</span><span>甲、乙兩人同時從 A 地出發走到 B 地，甲和乙的速率比是 5 : 4。甲到達 B 地時，乙還差 3 公里才到。A、B 兩地相距多少公里？</span></div>
+  <div class="opts"><span>(A) 12 公里</span><span>(B) 15 公里</span><span>(C) 18 公里</span><span>(D) 20 公里</span></div>
+  <details><summary>詳解</summary><div class="sol">
+    <p>兩人走的時間相同，所以走的距離比 = 速率比 = 5 : 4。</p>
+    <p>甲走了全程 5 份，乙走了 4 份，差的 1 份就是 3 公里：</p>
+    <span class="eq">全程 = 5 × 3 = 15 公里</span>
+    <p>驗算：甲走 15 公里時，乙走 15 × 4/5 = 12 公里，還差 3 公里。</p>
+    <p>答：<span class="ans">(B)</span></p>
+  </div></details>
+</div>
+
+<div class="q">
+  <div class="stem"><span class="paren">(　　)</span><span class="num">8.</span><span>現在是 12 時整，時針和分針重疊。下一次兩針重疊，要再經過多少分鐘？</span></div>
+  <div class="opts"><span>(A) 60 分鐘</span><span>(B) 65 分鐘</span><span>(C) 65又5/11 分鐘</span><span>(D) 66 分鐘</span></div>
+  <details><summary>詳解</summary><div class="sol">
+    <p>把它當成在圓形跑道上的「追趕問題」：</p>
+    <span class="eq">分針每分鐘走 6°，時針每分鐘走 0.5°<br>分針每分鐘比時針多走 6 − 0.5 = 5.5°</span>
+    <p>從重疊開始，分針要多走一整圈 360° 才會再追上時針：</p>
+    <span class="eq">時間 = 360 ÷ 5.5 = 720/11 = 65又5/11 分鐘</span>
+    <p>常見錯誤：以為 1 時整就重疊（60 分鐘）。1 時整時，時針已經在 1 的位置，分針在 12，還沒追上。</p>
+    <p>答：<span class="ans">(C)</span></p>
+  </div></details>
+</div>
+
+<!-- 二、填充題 -->
+<h2>二、填充題 <span class="pts">每格 3 分，共 30 分</span></h2>
+
+<div class="q">
+  <div class="stem"><span class="num">1.</span><span>化成最簡整數比：<br>(1) 0.125 : 3/10 =（<span class="blank"></span>）　(2) 2又2/3 : 1.6 =（<span class="blank"></span>）</span></div>
+  <details><summary>詳解</summary><div class="sol">
+    <span class="eq">(1) 0.125 = 1/8<br>　 1/8 : 3/10，同乘 40 → 5 : 12</span>
+    <span class="eq">(2) 2又2/3 = 8/3，1.6 = 8/5<br>　 8/3 : 8/5，同乘 15 → 40 : 24 = 5 : 3</span>
+    <p>方法：小數先化成分數，再同乘各分母的最小公倍數，最後檢查能不能再約分。</p>
+    <p>答：<span class="ans">5 : 12</span>；<span class="ans">5 : 3</span></p>
+  </div></details>
+</div>
+
+<div class="q">
+  <div class="stem"><span class="num">2.</span><span>求 □：<br>(1) □ : 0.75 = 1又1/5 : 0.9，□ =（<span class="blank"></span>）　(2) 3/4 : □ = 15 : 8，□ =（<span class="blank"></span>）</span></div>
+  <details><summary>詳解</summary><div class="sol">
+    <p>兩個比相等時，「內項乘積 = 外項乘積」。</p>
+    <span class="eq">(1) □ × 0.9 = 0.75 × 1.2 = 0.9<br>　 □ = 0.9 ÷ 0.9 = 1</span>
+    <span class="eq">(2) 3/4 × 8 = □ × 15<br>　 6 = □ × 15，□ = 6/15 = 2/5</span>
+    <p>驗算 (2)：3/4 : 2/5，同乘 20 → 15 : 8。</p>
+    <p>答：<span class="ans">1</span>；<span class="ans">2/5</span></p>
+  </div></details>
+</div>
+
+<div class="q">
+  <div class="stem"><span class="num">3.</span><span>一輛車上午 9 時 50 分出發，以時速 72 公里行駛 186 公里，抵達的時刻是（<span class="blank"></span>）。</span></div>
+  <details><summary>詳解</summary><div class="sol">
+    <span class="eq">時速 72 公里 = 分速 72 ÷ 60 = 1.2 公里<br>行駛時間 = 186 ÷ 1.2 = 155 分鐘 = 2 小時 35 分</span>
+    <span class="eq">9 時 50 分 + 2 小時 35 分 = 11 時 85 分 = 12 時 25 分</span>
+    <p>答：<span class="ans">中午 12 時 25 分</span></p>
+  </div></details>
+</div>
+
+<div class="q">
+  <div class="stem"><span class="num">4.</span><span>甲錶每天快 1 分 40 秒，乙錶每天慢 50 秒。把兩支錶同時對準正確時間後，經過（<span class="blank"></span>）天，兩支錶所指的時刻會相差 1 小時。</span></div>
+  <details><summary>詳解</summary><div class="sol">
+    <p>一支快、一支慢，兩支錶每天會往相反方向拉開，所以每天的差距要相加：</p>
+    <span class="eq">每天相差 = 1 分 40 秒 + 50 秒 = 100 秒 + 50 秒 = 150 秒</span>
+    <span class="eq">1 小時 = 3600 秒，3600 ÷ 150 = 24 天</span>
+    <p>對照：如果兩支錶都是快的（例如一支快 100 秒、一支快 50 秒），每天只相差 100 − 50 = 50 秒。</p>
+    <p>答：<span class="ans">24</span></p>
+  </div></details>
+</div>
+
+<div class="q">
+  <div class="stem"><span class="num">5.</span><span>一艘船在靜水中的時速是 18 公里，河水的流速是時速 2 公里。這艘船在河上相距 80 公里的兩個港口之間來回一趟，共需（<span class="blank"></span>）小時。</span></div>
+  <details><summary>詳解</summary><div class="sol">
+    <span class="eq">順水時速 = 船速 + 水速 = 18 + 2 = 20 公里<br>逆水時速 = 船速 − 水速 = 18 − 2 = 16 公里</span>
+    <span class="eq">順水時間 = 80 ÷ 20 = 4 小時<br>逆水時間 = 80 ÷ 16 = 5 小時<br>來回共 4 + 5 = 9 小時</span>
+    <p>常見錯誤：以為一去一回水流效果抵消，直接算 160 ÷ 18。逆水那一段比較慢，花的時間比較多，抵消不了。</p>
+    <p>答：<span class="ans">9</span></p>
+  </div></details>
+</div>
+
+<div class="q">
+  <div class="stem"><span class="num">6.</span><span>某班男生和女生人數的比是 7 : 5，女生比男生少 6 人，全班共有（<span class="blank"></span>）人。</span></div>
+  <details><summary>詳解</summary><div class="sol">
+    <span class="eq">男生比女生多 7 − 5 = 2 份，2 份 = 6 人，1 份 = 3 人<br>全班 = (7 + 5) × 3 = 36 人</span>
+    <p>驗算：男生 21 人、女生 15 人，相差 6 人。</p>
+    <p>答：<span class="ans">36</span></p>
+  </div></details>
+</div>
+
+<div class="q">
+  <div class="stem"><span class="num">7.</span><span>大、小兩個圓的周長比是 5 : 3，大圓和小圓的面積比是（<span class="blank"></span>）。</span></div>
+  <details><summary>詳解</summary><div class="sol">
+    <p>周長 = 半徑 × 2 × 3.14，周長和半徑成正比，所以半徑比也是 5 : 3。</p>
+    <span class="eq">面積比 = (5 × 5 × 3.14) : (3 × 3 × 3.14) = 25 : 9</span>
+    <p>可以用數字驗算：半徑 5 和 3，面積 78.5 和 28.26，78.5 : 28.26 = 25 : 9。</p>
+    <p>答：<span class="ans">25 : 9</span></p>
+  </div></details>
+</div>
+
+<div class="q">
+  <div class="stem"><span class="num">8.</span><span>一塊實際面積是 4 公頃的土地，畫在比例尺 1 : 2000 的地圖上，圖上的面積是（<span class="blank"></span>）平方公分。（1 公頃 = 10000 平方公尺）</span></div>
+  <details><summary>詳解</summary><div class="sol">
+    <span class="eq">4 公頃 = 40000 平方公尺 = 40000 × 10000 = 400000000 平方公分</span>
+    <p>比例尺 1 : 2000 是長度的比，面積要縮小 2000 × 2000 = 4000000 倍：</p>
+    <span class="eq">圖上面積 = 400000000 ÷ 4000000 = 100 平方公分</span>
+    <p>另一種想法：取一塊 200 公尺 × 200 公尺的正方形（面積 4 公頃），圖上是 10 公分 × 10 公分 = 100 平方公分。</p>
+    <p>答：<span class="ans">100</span></p>
+  </div></details>
+</div>
+
+<!-- 三、應用題 -->
+<h2>三、應用題 <span class="pts">每題 6 分，共 36 分（需寫出算式）</span></h2>
+
+<div class="q">
+  <div class="stem"><span class="num">1.</span><span>有一個分數，約分後等於 3/5。如果把它的分子加上 8，分母不變，約分後會等於 5/7。原來的分數是多少？</span></div>
+  <div class="work tall"></div>
+  <details><summary>詳解</summary><div class="sol">
+    <p>約分後是 3/5，表示原來的分數是 (3 × 某數)/(5 × 某數)。設這個數是 k：</p>
+    <span class="eq">原分數 = 3k / 5k<br>分子加 8 後：(3k + 8) / 5k = 5/7</span>
+    <p>交叉相乘：</p>
+    <span class="eq">7 × (3k + 8) = 5 × 5k<br>21k + 56 = 25k<br>4k = 56，k = 14</span>
+    <span class="eq">原分數 = 42/70</span>
+    <p>驗算：42/70 = 3/5；(42 + 8)/70 = 50/70 = 5/7。</p>
+    <p>也可以列表試：分母要是 5 和 7 的公倍數，試 35、70、105……，分母 70 時分子 42，加 8 得 50，50/70 = 5/7 成立。</p>
+    <p>答：<span class="ans">42/70</span></p>
+  </div></details>
+</div>
+
+<div class="q">
+  <div class="stem"><span class="num">2.</span><span>某社團男生和女生人數的比是 4 : 5。後來新加入 12 位男生，同時有 6 位女生退出，男生和女生的人數就變得一樣多。原來社團共有多少人？</span></div>
+  <div class="work tall"></div>
+  <details><summary>詳解</summary><div class="sol">
+    <p>設原來男生 4 份、女生 5 份，女生比男生多 1 份。</p>
+    <p>後來男生多 12 人、女生少 6 人，兩邊就一樣多，表示原本相差的 1 份 = 12 + 6 = 18 人。</p>
+    <span class="eq">原來男生 = 4 × 18 = 72 人<br>原來女生 = 5 × 18 = 90 人<br>共 72 + 90 = 162 人</span>
+    <p>驗算：72 + 12 = 84，90 − 6 = 84，一樣多。</p>
+    <p>答：<span class="ans">162 人</span></p>
+  </div></details>
+</div>
+
+<div class="q">
+  <div class="stem"><span class="num">3.</span><span>A、B 兩地相距 36 公里。甲從 A 地出發走向 B 地，時速 4 公里；甲出發 1 小時後，乙從 B 地騎腳踏車出發走向 A 地，時速 12 公里。兩人相遇的地點離 A 地多少公里？</span></div>
+  <div class="work tall"></div>
+  <details><summary>詳解</summary><div class="sol">
+    <span class="eq">乙出發時，甲已經走了 4 × 1 = 4 公里<br>兩人還相距 36 − 4 = 32 公里</span>
+    <p>之後兩人相向而行，每小時一共拉近 4 + 12 = 16 公里：</p>
+    <span class="eq">再經過 32 ÷ 16 = 2 小時相遇</span>
+    <span class="eq">甲共走了 1 + 2 = 3 小時，距離 A 地 4 × 3 = 12 公里</span>
+    <p>驗算：乙騎了 12 × 2 = 24 公里，12 + 24 = 36。</p>
+    <p>答：<span class="ans">12 公里</span></p>
+  </div></details>
+</div>
+
+<div class="q">
+  <div class="stem"><span class="num">4.</span><span>一圈 400 公尺的環形跑道，甲每分鐘跑 220 公尺，乙每分鐘跑 180 公尺。<br>(1) 兩人同時從同一地點「反向」出發，第 3 次相遇時，甲共跑了多少公尺？<br>(2) 如果改成同時從同一地點「同向」出發，甲第一次追上乙要幾分鐘？</span></div>
+  <div class="work tall"></div>
+  <details><summary>詳解</summary><div class="sol">
+    <p><b>(1) 反向：兩人合跑一圈就相遇一次</b></p>
+    <span class="eq">每分鐘合跑 220 + 180 = 400 公尺，剛好一圈<br>每 1 分鐘相遇一次，第 3 次相遇在第 3 分鐘<br>甲跑了 220 × 3 = 660 公尺</span>
+    <p><b>(2) 同向：甲要比乙多跑一整圈才追上</b></p>
+    <span class="eq">甲每分鐘比乙多跑 220 − 180 = 40 公尺<br>400 ÷ 40 = 10 分鐘</span>
+    <p>整理：反向看「速率和」，同向看「速率差」，兩種情況每次都是差一圈（400 公尺）。</p>
+    <p>答：(1) <span class="ans">660 公尺</span>　(2) <span class="ans">10 分鐘</span></p>
+  </div></details>
+</div>
+
+<div class="q">
+  <div class="stem"><span class="num">5.</span><span>一列火車長 180 公尺，用 30 秒通過一座長 420 公尺的橋（車頭上橋到車尾離開橋）。這列火車用同樣的速率，遇到迎面騎來、秒速 4 公尺的腳踏車，從車頭碰到腳踏車到車尾離開腳踏車，要幾秒？</span></div>
+  <div class="work tall"></div>
+  <details><summary>詳解</summary><div class="sol">
+    <p><b>先求火車速率</b>：通過橋要走「橋長 + 車長」。</p>
+    <span class="eq">火車秒速 = (420 + 180) ÷ 30 = 600 ÷ 30 = 20 公尺</span>
+    <p><b>再算錯車時間</b>：腳踏車可以看成一個點，火車和腳踏車迎面相向，每秒一共拉近 20 + 4 = 24 公尺，要錯開的距離是火車的長度 180 公尺。</p>
+    <span class="eq">時間 = 180 ÷ (20 + 4) = 180 ÷ 24 = 7.5 秒</span>
+    <p>對照：如果腳踏車和火車同方向，就要用速率差，180 ÷ (20 − 4) = 11.25 秒。</p>
+    <p>答：<span class="ans">7.5 秒</span></p>
+  </div></details>
+</div>
+
+<div class="q">
+  <div class="stem"><span class="num">6.</span><span>甲、乙、丙三人在環形跑道上跑步，甲跑一圈要 1 分鐘，乙要 80 秒，丙要 1 分 40 秒。三人同時從起點同方向出發，最少經過幾分鐘，三人會第一次同時回到起點？這時乙跑了幾圈？</span></div>
+  <div class="work tall"></div>
+  <details><summary>詳解</summary><div class="sol">
+    <p>每個人回到起點的時間，是自己跑一圈時間的倍數。三人同時回到起點，就是三個時間的「最小公倍數」。</p>
+    <span class="eq">單位統一成秒：甲 60 秒、乙 80 秒、丙 100 秒</span>
+    <span class="eq">60 = 2 × 2 × 3 × 5<br>80 = 2 × 2 × 2 × 2 × 5<br>100 = 2 × 2 × 5 × 5<br>最小公倍數 = 2 × 2 × 2 × 2 × 3 × 5 × 5 = 1200 秒 = 20 分鐘</span>
+    <span class="eq">乙跑了 1200 ÷ 80 = 15 圈（甲 20 圈、丙 12 圈）</span>
+    <p>答：<span class="ans">20 分鐘</span>，乙跑了 <span class="ans">15 圈</span></p>
+  </div></details>
+</div>
+
+<!-- 四、挑戰題 -->
+<h2>四、挑戰題 <span class="pts">共 10 分（每小題 5 分）</span></h2>
+
+<div class="q">
+  <div class="stem"><span class="num">1.</span><span>有一個時鐘每走 1 小時就會慢 4 分鐘（正確時間過了 60 分鐘，它只走了 56 分鐘）。某天早上 8 時整把它對準正確時間。<br>
+  (1) 當這個時鐘指著當天下午 3 時整，正確的時間是幾時幾分？<br>
+  (2) 當天正確時間是下午 6 時整時，這個時鐘指著幾時幾分？</span></div>
+  <div class="work tall"></div>
+  <details><summary>詳解</summary><div class="sol">
+    <p>關鍵：時鐘走的時間 : 正確經過的時間 = 56 : 60 = 14 : 15，兩者成正比。</p>
+    <p><b>(1)</b></p>
+    <span class="eq">時鐘從 8 時走到下午 3 時，走了 7 小時 = 420 分鐘<br>正確經過的時間 = 420 × 60/56 = 450 分鐘 = 7 小時 30 分<br>正確時間 = 8 時 + 7 小時 30 分 = 下午 3 時 30 分</span>
+    <p>想法檢查：時鐘比較慢，所以它顯示 3 時的時候，真正的時間應該比 3 時晚。</p>
+    <p><b>(2)</b></p>
+    <span class="eq">從 8 時到下午 6 時，正確經過 10 小時 = 600 分鐘<br>時鐘只走了 600 × 56/60 = 560 分鐘 = 9 小時 20 分<br>時鐘顯示 8 時 + 9 小時 20 分 = 下午 5 時 20 分</span>
+    <p>常見錯誤：(1) 直接用「7 小時 × 4 分鐘 = 28 分鐘」，得到 3 時 28 分。每小時慢 4 分鐘是以「正確時間」的 1 小時來算，時鐘的 7 小時其實超過 7 個正確小時，所以要用比例算。</p>
+    <p>答：(1) <span class="ans">下午 3 時 30 分</span>　(2) <span class="ans">下午 5 時 20 分</span></p>
+  </div></details>
+</div>
+
+<!-- 答案總表 -->
+<h2>答案總表</h2>
+<details><summary>展開答案總表</summary><div class="sol">
+<table class="key">
+  <tr><th>題號</th><th>答案</th><th>題號</th><th>答案</th></tr>
+  <tr><td>一、1</td><td>(C)</td><td>二、3</td><td>中午 12 時 25 分</td></tr>
+  <tr><td>一、2</td><td>(B)</td><td>二、4</td><td>24</td></tr>
+  <tr><td>一、3</td><td>(C)</td><td>二、5</td><td>9</td></tr>
+  <tr><td>一、4</td><td>(B)</td><td>二、6</td><td>36</td></tr>
+  <tr><td>一、5</td><td>(C)</td><td>二、7</td><td>25 : 9</td></tr>
+  <tr><td>一、6</td><td>(C)</td><td>二、8</td><td>100</td></tr>
+  <tr><td>一、7</td><td>(B)</td><td>三、1</td><td>42/70</td></tr>
+  <tr><td>一、8</td><td>(C)</td><td>三、2</td><td>162 人</td></tr>
+  <tr><td>二、1</td><td>5 : 12；5 : 3</td><td>三、3</td><td>12 公里</td></tr>
+  <tr><td>二、2</td><td>1；2/5</td><td>三、4</td><td>(1) 660 公尺　(2) 10 分鐘</td></tr>
+  <tr><td colspan="2"></td><td>三、5</td><td>7.5 秒</td></tr>
+  <tr><td colspan="2"></td><td>三、6</td><td>20 分鐘，乙 15 圈</td></tr>
+  <tr><td colspan="2"></td><td>四、1</td><td>(1) 下午 3 時 30 分　(2) 下午 5 時 20 分</td></tr>
+</table>
+<p style="font-size:14px;color:#5b636e">配分：選擇 24 分＋填充 30 分＋應用 36 分＋挑戰 10 分＝100 分</p>
+</div></details>
+
+</div>
+<script>function toggleAll(o){document.querySelectorAll('details').forEach(d=>d.open=o);}</script>
+</body>
+</html>
