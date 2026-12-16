@@ -56,6 +56,34 @@ footer{color:var(--muted);font-size:14px;text-align:center;padding-bottom:36px}
 @keyframes blink{0%,49%{opacity:0}50%,100%{opacity:1}}
 .school{position:absolute;right:10px;bottom:52px;font-size:34px}
 .journey-cap{margin-top:10px;color:var(--muted)}
+
+/* --- gold detailing / 質感點綴 --- */
+body{background:radial-gradient(circle at 1px 1px,rgba(201,162,39,.13) 1px,transparent 0) 0 0/26px 26px,var(--cream)}
+header{position:relative;overflow:hidden;border-bottom:none;box-shadow:inset 0 -4px 0 var(--gold),inset 0 -7px 0 rgba(201,162,39,.45)}
+header::before{content:"N";position:absolute;right:2%;top:50%;transform:translateY(-50%);font-size:340px;font-weight:700;color:rgba(231,198,90,.07);line-height:1;pointer-events:none}
+header::after{content:"";position:absolute;inset:14px;border:1px solid rgba(201,162,39,.35);border-radius:6px;pointer-events:none}
+.head{position:relative;z-index:1}
+.portrait{outline:1px solid rgba(231,198,90,.8);outline-offset:7px;box-shadow:0 14px 34px rgba(0,0,0,.45),0 0 0 6px rgba(201,162,39,.12)}
+.tagline::after{content:"";display:block;width:132px;height:2px;margin-top:14px;background:linear-gradient(90deg,var(--gold),transparent)}
+.meta span{background:rgba(201,162,39,.10);backdrop-filter:blur(2px)}
+.stat{position:relative;border-top:1px solid var(--line);transition:transform .25s ease,box-shadow .25s ease}
+.stat::before{content:"";position:absolute;top:0;left:0;right:0;height:4px;border-radius:10px 10px 0 0;background:linear-gradient(90deg,var(--navy),var(--gold),var(--navy))}
+.stat::after{content:"";position:absolute;inset:6px;border:1px solid rgba(201,162,39,.28);border-radius:7px;pointer-events:none}
+.stat:hover{transform:translateY(-3px);box-shadow:0 12px 26px rgba(14,34,64,.14)}
+.stat .value{text-shadow:0 1px 0 rgba(201,162,39,.35)}
+section{position:relative}
+section::before,section::after{content:"";position:absolute;width:24px;height:24px;pointer-events:none}
+section::before{top:7px;left:7px;border-top:2px solid var(--gold);border-left:2px solid var(--gold);border-top-left-radius:6px}
+section::after{bottom:7px;right:7px;border-bottom:2px solid var(--gold);border-right:2px solid var(--gold);border-bottom-right-radius:6px}
+h2+.rule{position:relative;background:linear-gradient(90deg,var(--gold),rgba(201,162,39,.15))}
+h2+.rule::after{content:"";position:absolute;right:-4px;top:-3px;width:9px;height:9px;background:var(--gold);transform:rotate(45deg)}
+thead th{background:var(--navy);color:var(--gold2);border-bottom:2px solid var(--gold);padding:10px 8px}
+thead th:first-child{border-top-left-radius:8px}
+thead th:last-child{border-top-right-radius:8px}
+tbody tr{transition:background .2s ease}
+tbody tr:hover{background:rgba(201,162,39,.07)}
+.badge{border:1px solid currentColor}
+footer::before{content:"◆ ◆ ◆";display:block;color:var(--gold);letter-spacing:.6em;font-size:11px;margin-bottom:10px}
 @media(max-width:640px){.head{grid-template-columns:1fr;text-align:center}.portrait{margin:0 auto}.crest{justify-content:center}.meta{justify-content:center}th:nth-child(3),td:nth-child(3){display:none}}
 </style>
 </head>
