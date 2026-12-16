@@ -174,11 +174,11 @@ th:nth-child(5),td:nth-child(5){width:32%;padding-left:18px}
   th:nth-child(5),td:nth-child(5){width:29%;padding-left:12px}
 }
 
-.catwalker{position:absolute;bottom:50px;width:56px;height:46px;transform:translateX(-50%);transition:left 1.2s ease;animation:bob .45s steps(2) infinite;animation-delay:.22s;z-index:0}
+.catwalker{position:absolute;bottom:50px;width:62px;height:54px;z-index:2;transform:translateX(-50%);transition:left 1.2s ease;animation:bob .45s steps(2) infinite;animation-delay:.22s;z-index:0}
 .walker{z-index:1}
 .catwalker svg{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated}
 .catwalker .frameB{animation:blink .9s steps(1) infinite}
-@media(max-width:640px){.catwalker{width:44px;height:36px;bottom:48px}}
+@media(max-width:640px){.catwalker{width:48px;height:42px;bottom:48px}}
 </style>
 </head>
 <body>
@@ -214,7 +214,7 @@ th:nth-child(5),td:nth-child(5){width:32%;padding-left:18px}
       <span class="sym" style="left:76%;top:12px;font-size:20px;animation-delay:1.6s">x²</span>
       <span class="sym" style="left:90%;top:34px;font-size:22px;animation-delay:.3s">÷</span>
       <div class="track"></div>
-      <div class="catwalker" id="catwalker" style="left:2%" title="Cat companion 貓咪夥伴"></div>
+      <div class="catwalker" id="catwalker" style="left:15%" title="Cat companion 貓咪夥伴"></div>
       <div class="walker" id="walker" style="left:8%"></div>
       <div class="school" title="Goal 目標">🏫</div>
       <div class="milestone" id="ms-exam-01" style="left:12%"><span class="dot">1</span>Exam 1</div>
@@ -295,17 +295,18 @@ function pixelSVG(legs,cls){
 document.getElementById("walker").innerHTML=pixelSVG(LEGS_A,"frameA")+pixelSVG(LEGS_B,"frameB");
 
 // pixel-art cat (silver longhair, tail-wag frames)
-const CATPAL={D:"#7a828e",L:"#c7ccd4",W:"#ffffff",E:"#5b7a3a",P:"#d98a9e"};
+const CATPAL={D:"#7a828e",L:"#d3d8df",W:"#ffffff",E:"#3f6212",P:"#d98a9e",B:"#f2a7bb",Y:"#c9a227",K:"#3a3f47"};
 const CAT=[
-".DD..........DD.",".DPD........DPD.",".DDDDDDDDDDDDDD.","..DLLLLLLLLLLD..",
-"..DLEELLLLEELD..","..DLLLLPPPLLLD..","..DWWWWWWWWWD...",".DWWWWWWWWWWWD..",
-".DLLLLLLLLLLLD.."];
-const CAT_A=["DDLLLLLLLLLLLLD.","DDLLLDDLLDDLLLD.",".DDD.DDD.DDD...."];
-const CAT_B=[".LLLLLLLLLLLLDD",".LLLDDLLDDLLLDD","....DDD.DDD.DDD."];
+".DD..........DD.",".DPD........DPD.",".DPPD......DPPD.","..DDDDDDDDDDDD..",
+".DLLLLLLLLLLLLD.",".DLEELL..LLEELD.",".DLEWLL..LLEWLD.",".DBBLLLPPPLBBD..",
+"..DLLLLKKLLLD...","...DWWWWWWWD....","..DWWYYYYWWD....","..DLLLYLLLLD....",
+"..DLLLLLLLLD....","...DDD..DDD....."];
+const CAT_A=["..............DD",".............DLD","..............DD"];
+const CAT_B=["DD..............","DLD.............","DD.............."];
 function catSVG(tail,cls){
   let r="";
-  CAT.concat(tail).forEach((row,y)=>{[...row].forEach((c,x)=>{if(CATPAL[c])r+=`<rect x="${x}" y="${y}" width="1.02" height="1.02" fill="${CATPAL[c]}"/>`;});});
-  return `<svg class="${cls}" viewBox="0 0 16 12" shape-rendering="crispEdges" aria-hidden="true">${r}</svg>`;
+  CAT.forEach((row,y)=>{[...row].forEach((c,x)=>{if(CATPAL[c])r+=`<rect x="${x}" y="${y}" width="1.02" height="1.02" fill="${CATPAL[c]}"/>`;});});tail.forEach((row,i)=>{[...row].forEach((c,x)=>{if(CATPAL[c])r+=`<rect x="${x}" y="${10+i}" width="1.02" height="1.02" fill="${CATPAL[c]}"/>`;});});
+  return `<svg class="${cls}" viewBox="0 0 16 14" shape-rendering="crispEdges" aria-hidden="true">${r}</svg>`;
 }
 document.getElementById("catwalker").innerHTML=catSVG(CAT_A,"frameA")+catSVG(CAT_B,"frameB");
 async function load(){
@@ -328,7 +329,7 @@ async function load(){
   document.getElementById("pendingHint").textContent=pending.length?pending.map(e=>en(e)[0].split(" ·")[0]).join(", "):"All done — excellent! 全部完成了，很棒！";
   const prog=exams.length?done.length/exams.length:0;
   document.getElementById("walker").style.left=(8+prog*79)+"%";
-  document.getElementById("catwalker").style.left=(2+prog*79)+"%";
+  document.getElementById("catwalker").style.left=Math.min(93,15+prog*79)+"%";
   exams.forEach(e=>{const m=document.getElementById("ms-"+e.id);if(m&&e.status==="submitted"){m.classList.add("done");m.querySelector(".dot").textContent="✓";}});
   document.getElementById("journeyCap").textContent=done.length?("Niuniu has passed "+done.length+" of "+exams.length+" milestones — keep walking, with her cat by her side! 妞妞帶著貓咪夥伴，已經通過 "+done.length+" / "+exams.length+" 個里程碑，繼續向前走！"):"The journey begins with the first exam. 旅程從第一份考卷開始。";
 
