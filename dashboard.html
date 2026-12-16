@@ -111,6 +111,14 @@ td{overflow-wrap:break-word}
 th{white-space:normal}
 .stat .label{word-break:keep-all}
 .milestone{background:rgba(253,250,241,.92);padding:0 6px;border-radius:6px}
+
+th{white-space:normal!important;overflow-wrap:break-word;letter-spacing:.05em;font-size:12.5px;line-height:1.55;vertical-align:middle}
+th:nth-child(1),td:nth-child(1){width:32%}
+th:nth-child(2),td:nth-child(2){width:17%}
+th:nth-child(3),td:nth-child(3){width:10%}
+th:nth-child(4),td:nth-child(4){width:11%}
+th:nth-child(5),td:nth-child(5){width:30%}
+th,td{padding:11px 10px}
 @media(max-width:640px){.head{grid-template-columns:1fr;text-align:center}.portrait{margin:0 auto}.crest{justify-content:center}.meta{justify-content:center}th:nth-child(3),td:nth-child(3){display:none}}
 </style>
 </head>
@@ -187,7 +195,7 @@ th{white-space:normal}
   <section>
     <h2>Assignment Record <span class="scope">練習卷紀錄</span></h2><div class="rule"></div>
     <table class="sans">
-      <thead><tr><th>Exam 練習卷</th><th>Status 狀態</th><th>Date 日期</th><th>Score 分數</th><th>Missed Questions &amp; Teacher's Note 錯題與老師評語</th></tr></thead>
+      <thead><tr><th>Exam 練習卷</th><th>Status 狀態</th><th>Date 日期</th><th>Score 分數</th><th>Missed Questions &amp;<br>Teacher's Note 錯題與老師評語</th></tr></thead>
       <tbody id="rows"></tbody>
     </table>
   </section>
