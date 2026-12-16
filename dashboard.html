@@ -84,6 +84,15 @@ tbody tr{transition:background .2s ease}
 tbody tr:hover{background:rgba(201,162,39,.07)}
 .badge{border:1px solid currentColor}
 footer::before{content:"◆ ◆ ◆";display:block;color:var(--gold);letter-spacing:.6em;font-size:11px;margin-bottom:10px}
+
+table{table-layout:fixed}
+th:nth-child(1),td:nth-child(1){width:34%}
+th:nth-child(2),td:nth-child(2){width:17%}
+th:nth-child(3),td:nth-child(3){width:11%}
+th:nth-child(4),td:nth-child(4){width:11%}
+th:nth-child(5),td:nth-child(5){width:27%}
+td{overflow-wrap:break-word}
+@media(max-width:640px){th{white-space:normal}th:nth-child(1),td:nth-child(1){width:38%}th:nth-child(2),td:nth-child(2){width:22%}th:nth-child(4),td:nth-child(4){width:14%}th:nth-child(5),td:nth-child(5){width:26%}}
 @media(max-width:640px){.head{grid-template-columns:1fr;text-align:center}.portrait{margin:0 auto}.crest{justify-content:center}.meta{justify-content:center}th:nth-child(3),td:nth-child(3){display:none}}
 </style>
 </head>
