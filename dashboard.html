@@ -161,6 +161,18 @@ th,td{padding:11px 10px}
   th:nth-child(4),td:nth-child(4){width:15%}
   th:nth-child(5),td:nth-child(5){width:26%}
 }
+
+th:nth-child(1),td:nth-child(1){width:30%}
+th:nth-child(2),td:nth-child(2){width:16%}
+th:nth-child(3),td:nth-child(3){width:9%}
+th:nth-child(4),td:nth-child(4){width:13%;white-space:nowrap;padding-right:20px}
+th:nth-child(5),td:nth-child(5){width:32%;padding-left:18px}
+@media(max-width:640px){
+  th:nth-child(1),td:nth-child(1){width:34%}
+  th:nth-child(2),td:nth-child(2){width:21%}
+  th:nth-child(4),td:nth-child(4){width:16%;padding-right:12px}
+  th:nth-child(5),td:nth-child(5){width:29%;padding-left:12px}
+}
 </style>
 </head>
 <body>
@@ -236,7 +248,7 @@ th,td{padding:11px 10px}
   <section>
     <h2>Assignment Record <span class="scope">練習卷紀錄</span></h2><div class="rule"></div>
     <table class="sans">
-      <thead><tr><th>Exam 練習卷</th><th>Status 狀態</th><th>Date 日期</th><th>Score 分數</th><th>Missed Questions &amp;<br>Teacher's Note 錯題與老師評語</th></tr></thead>
+      <thead><tr><th>Exam 練習卷</th><th>Status 狀態</th><th>Date 日期</th><th>Score 分數</th><th>Teacher's Note<br>錯題與老師評語</th></tr></thead>
       <tbody id="rows"></tbody>
     </table>
   </section>
