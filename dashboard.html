@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Niuniu Academy — Mathematics Dashboard</title>
+<title>Niuniu Academy — 妞妞數學學習儀表板</title>
 <meta name="description" content="Niuniu's private-school mathematics progress dashboard for parents: scores, submission status and next steps.">
 <style>
 :root{--navy:#0e2240;--navy2:#16345e;--gold:#c9a227;--gold2:#e7c65a;--cream:#faf7ef;--paper:#fffdf7;--ink:#1c2430;--muted:#687386;--line:#e3ddcc;--green:#166534;--amber:#b45309;--gray:#6b7280}
@@ -51,9 +51,9 @@ footer{color:var(--muted);font-size:14px;text-align:center;padding-bottom:36px}
     <div>
       <div class="crest"><span class="n">N</span> Niuniu Academy</div>
       <h1>Niuniu</h1>
-      <p class="tagline">Private School Mathematics — Progress Dashboard for Parents</p>
+      <p class="tagline">Private School Mathematics · 升私中數學學習進度（給家長看）</p>
       <div class="meta sans">
-        <span>Mathematics</span><span>Private Junior High Admission</span><span>100-Point Mock Exams</span><span id="updatedAt"></span>
+        <span>Mathematics 數學</span><span>Private Junior High 升私中</span><span>100-Point Mock Exams 滿分100分模擬考</span><span id="updatedAt"></span>
       </div>
     </div>
   </div>
@@ -61,36 +61,36 @@ footer{color:var(--muted);font-size:14px;text-align:center;padding-bottom:36px}
 
 <main>
   <div class="cards sans">
-    <div class="stat"><div class="label">Exams Completed</div><div class="value" id="doneCount">–</div><div class="hint" id="doneHint"></div></div>
-    <div class="stat"><div class="label">Average Score</div><div class="value" id="avgScore">–</div><div class="hint">Reported exams only</div></div>
-    <div class="stat"><div class="label">Latest Result</div><div class="value" id="lastScore">–</div><div class="hint" id="lastHint"></div></div>
-    <div class="stat"><div class="label">Still To Do</div><div class="value" id="pendingCount">–</div><div class="hint" id="pendingHint"></div></div>
+    <div class="stat"><div class="label">Exams Completed 已完成</div><div class="value" id="doneCount">–</div><div class="hint" id="doneHint"></div></div>
+    <div class="stat"><div class="label">Average Score 平均分數</div><div class="value" id="avgScore">–</div><div class="hint">Reported exams only 只算已回報的</div></div>
+    <div class="stat"><div class="label">Latest Result 最近一次</div><div class="value" id="lastScore">–</div><div class="hint" id="lastHint"></div></div>
+    <div class="stat"><div class="label">Still To Do 還沒完成</div><div class="value" id="pendingCount">–</div><div class="hint" id="pendingHint"></div></div>
   </div>
 
   <section>
-    <h2>Score Trend</h2><div class="rule"></div>
+    <h2>Score Trend <span class="scope">成績走勢</span></h2><div class="rule"></div>
     <div id="chart"></div>
   </section>
 
   <section>
-    <h2>Assignment Record</h2><div class="rule"></div>
+    <h2>Assignment Record <span class="scope">練習卷紀錄</span></h2><div class="rule"></div>
     <table class="sans">
-      <thead><tr><th>Exam</th><th>Status</th><th>Date</th><th>Score</th><th>Missed Questions &amp; Teacher's Note</th></tr></thead>
+      <thead><tr><th>Exam 練習卷</th><th>Status 狀態</th><th>Date 日期</th><th>Score 分數</th><th>Missed Questions &amp; Teacher's Note 錯題與老師評語</th></tr></thead>
       <tbody id="rows"></tbody>
     </table>
   </section>
 
   <section>
-    <h2>A Note for Parents</h2><div class="rule"></div>
+    <h2>A Note for Parents <span class="scope">給家長的話</span></h2><div class="rule"></div>
     <div id="momNote"></div>
-    <p class="motto">“Excellence is a habit — one exam, one correction at a time.”</p>
+    <p class="motto">“Excellence is a habit — one exam, one correction at a time.”<br>卓越是一種習慣——一次一份考卷，一次訂正一題。</p>
   </section>
 </main>
 
-<footer class="sans">Niuniu Academy · Mathematics &nbsp;|&nbsp; <a href="./">All Practice Exams</a></footer>
+<footer class="sans">Niuniu Academy · Mathematics 妞妞數學 &nbsp;|&nbsp; <a href="./">All Practice Exams 全部練習卷</a></footer>
 
 <script>
-const STATUS={submitted:["Submitted","submitted"],pending:["To Do","pending"],unknown:["No Record Yet","unknown"]};
+const STATUS={submitted:["Submitted 已交卷","submitted"],pending:["To Do 待完成","pending"],unknown:["No Record Yet 尚無回報紀錄","unknown"]};
 const EN={
  "exam-01":["Exam 1 · Circles, Sectors & Solids","Unit 11 Circles & Sectors · Unit 12 Properties of Solids"],
  "exam-02":["Exam 2 · Volume, Ratio & Speed","Unit 13 Volume & Capacity · Unit 14 Ratio & Speed"],
@@ -103,22 +103,22 @@ async function load(){
   catch(e){document.getElementById("rows").innerHTML='<tr><td colspan="5">Could not load score data. Please refresh.</td></tr>';return;}
   const exams=data.exams||[];
   const en=e=>EN[e.id]||[e.title,e.scope||""];
-  document.getElementById("updatedAt").textContent=data.updatedAt?("Updated "+data.updatedAt):"";
+  document.getElementById("updatedAt").textContent=data.updatedAt?("Updated 更新 "+data.updatedAt):"";
   const done=exams.filter(e=>e.status==="submitted");
   const scored=done.filter(e=>typeof e.score==="number");
   const pending=exams.filter(e=>e.status!=="submitted");
   document.getElementById("doneCount").textContent=done.length+" / "+exams.length;
-  document.getElementById("doneHint").textContent=done.length?("Latest: "+en(done[done.length-1])[0]):"No completed exam reported yet";
+  document.getElementById("doneHint").textContent=done.length?("Latest 最近完成: "+en(done[done.length-1])[0]):"No completed exam reported yet 還沒有已回報的完成紀錄";
   document.getElementById("avgScore").textContent=scored.length?(Math.round(scored.reduce((s,e)=>s+e.score,0)/scored.length*10)/10):"—";
   const last=scored[scored.length-1];
   document.getElementById("lastScore").textContent=last?last.score:"—";
-  document.getElementById("lastHint").textContent=last?(en(last)[0]+(last.date?" · "+last.date:"")):"Awaiting the first reported score";
+  document.getElementById("lastHint").textContent=last?(en(last)[0]+(last.date?" · "+last.date:"")):"Awaiting the first reported score 等妞妞回報第一份成績";
   document.getElementById("pendingCount").textContent=pending.length;
-  document.getElementById("pendingHint").textContent=pending.length?pending.map(e=>en(e)[0].split(" ·")[0]).join(", "):"All done — excellent!";
+  document.getElementById("pendingHint").textContent=pending.length?pending.map(e=>en(e)[0].split(" ·")[0]).join(", "):"All done — excellent! 全部完成了，很棒！";
 
   const chart=document.getElementById("chart");
   if(!scored.length){
-    chart.innerHTML='<div class="empty sans">No scores have been reported yet, so there is no trend to show. Once Niuniu finishes an exam and reports her <b>score and missed question numbers</b> to her teacher, her results and progress will appear here.</div>';
+    chart.innerHTML='<div class="empty sans">No scores have been reported yet, so there is no trend to show. Once Niuniu finishes an exam and reports her <b>score and missed question numbers</b> to her teacher, her results and progress will appear here.<br>目前還沒有回報的分數，所以還沒有走勢圖。妞妞寫完任何一份，把<b>分數和錯題題號</b>回報給老師，這裡就會出現成績和進度。</div>';
   }else{
     const W=820,H=270,base=225,maxH=175,bw=Math.min(92,(W-90)/exams.length-22);
     let bars="";
@@ -128,7 +128,7 @@ async function load(){
         const h=e.score/100*maxH;
         bars+=`<rect x="${x}" y="${base-h}" width="${bw}" height="${h}" rx="6" fill="#16345e"/><rect x="${x}" y="${base-h}" width="${bw}" height="5" fill="#c9a227"/><text x="${x+bw/2}" y="${base-h-9}" text-anchor="middle" font-size="17" font-weight="bold" fill="#0e2240">${e.score}</text>`;
       }else{
-        bars+=`<rect x="${x}" y="${base-8}" width="${bw}" height="8" rx="4" fill="#ddd6c2"/><text x="${x+bw/2}" y="${base-16}" text-anchor="middle" font-size="13" fill="#687386">No record</text>`;
+        bars+=`<rect x="${x}" y="${base-8}" width="${bw}" height="8" rx="4" fill="#ddd6c2"/><text x="${x+bw/2}" y="${base-16}" text-anchor="middle" font-size="13" fill="#687386">No record 未回報</text>`;
       }
       bars+=`<text x="${x+bw/2}" y="${base+25}" text-anchor="middle" font-size="14">${en(e)[0].split(" ·")[0]}</text>`;
     });
@@ -137,10 +137,10 @@ async function load(){
 
   document.getElementById("rows").innerHTML=exams.map(e=>{
     const st=STATUS[e.status]||STATUS.unknown;
-    const wrong=(e.wrongQuestions&&e.wrongQuestions.length)?("Missed: Q"+e.wrongQuestions.join(", Q")):"";
+    const wrong=(e.wrongQuestions&&e.wrongQuestions.length)?("Missed 錯題: Q"+e.wrongQuestions.join(", Q")):"";
     const comment=[wrong,e.comment].filter(Boolean).join("<br>")||'<span class="scope">—</span>';
     return `<tr>
-      <td><a href="${e.url}">${en(e)[0]}</a><div class="scope">${en(e)[1]}</div></td>
+      <td><a href="${e.url}">${en(e)[0]}</a><div class="scope">${e.title}</div><div class="scope">${en(e)[1]}</div></td>
       <td><span class="badge ${st[1]}">${st[0]}</span></td>
       <td>${e.date||"—"}</td>
       <td>${typeof e.score==="number"?`<span class="score">${e.score}</span> / 100`:"—"}</td>
@@ -150,11 +150,11 @@ async function load(){
 
   const note=document.getElementById("momNote");
   if(!scored.length){
-    note.innerHTML="<p>No scores have been reported yet, so this page cannot show results or a trend — that does not mean Niuniu has not been working. The exam pages themselves cannot send scores back automatically.</p><p>After each exam, please have Niuniu report her <b>score and missed question numbers</b> to her teacher. This dashboard will then show what has been submitted, how she scored, which questions she missed, and what to strengthen next. Bookmark this page — it always shows the latest record.</p>";
+    note.innerHTML="<p>No scores have been reported yet, so this page cannot show results or a trend — that does not mean Niuniu has not been working. The exam pages themselves cannot send scores back automatically.</p><p>目前還沒有回報的成績，所以看不到分數和走勢，不代表妞妞沒有在努力——考卷頁面本身沒辦法自動把分數傳回來。</p><p>After each exam, please have Niuniu report her <b>score and missed question numbers</b> to her teacher. This dashboard will then show what has been submitted, how she scored, which questions she missed, and what to strengthen next. Bookmark this page — it always shows the latest record.</p><p>每一份寫完，請妞妞把<b>分數和錯題題號</b>回報給老師，這一頁就會顯示交了沒、考幾分、錯在哪幾題，以及接下來要補強的觀念。把這個網址存起來，隨時打開都是最新進度。</p>";
   }else{
     const avg=scored.reduce((s,e)=>s+e.score,0)/scored.length;
     const trend=scored.length>=2?(scored[scored.length-1].score>=scored[scored.length-2].score?"Her latest result is steady or improving — the direction is right.":"Her latest score dipped a little. What matters more than the number is whether the same concept keeps causing the misses."):"";
-    note.innerHTML=`<p>Niuniu has completed ${done.length} exam(s), averaging ${Math.round(avg*10)/10} out of 100. ${trend}</p><p>Missed questions and the teacher's notes are in the table above; anything not yet done is marked “To Do” or “No Record Yet.”</p>`;
+    note.innerHTML=`<p>Niuniu has completed ${done.length} exam(s), averaging ${Math.round(avg*10)/10} out of 100. ${trend}</p><p>妞妞目前完成 ${done.length} 份，平均 ${Math.round(avg*10)/10} 分。</p><p>Missed questions and the teacher's notes are in the table above; anything not yet done is marked “To Do 待完成” or “No Record Yet 尚無回報紀錄.”</p><p>每一份的錯題和老師評語都在上面的表格裡；還沒完成的會標示「待完成」或「尚無回報紀錄」。</p>`;
   }
 }
 load();
