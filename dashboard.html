@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>妞妞數學｜學習儀表板（給媽媽看）</title>
+<meta name="description" content="妞妞升私中數學練習卷的成績、交卷狀態與學習進度儀表板。">
+<style>
+:root{--ink:#1f2328;--muted:#5b636e;--line:#d4d9e0;--blue:#2f5d8a;--green:#15803d;--amber:#b45309;--gray:#6b7280;--bg:#eef1f4;--card:#fff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;line-height:1.7}
+.wrap{max-width:880px;margin:0 auto;padding:28px 16px 56px}
+h1{font-size:28px;margin:0 0 4px}
+.sub{color:var(--muted);margin-bottom:20px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-bottom:20px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+.stat .label{color:var(--muted);font-size:14px}
+.stat .value{font-size:30px;font-weight:800;line-height:1.3}
+.stat .hint{color:var(--muted);font-size:13px}
+section{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px;margin-bottom:16px}
+h2{font-size:20px;margin:0 0 12px}
+table{width:100%;border-collapse:collapse}
+th,td{border-bottom:1px solid var(--line);padding:10px 8px;text-align:left;vertical-align:top}
+th{color:var(--muted);font-size:14px;white-space:nowrap}
+.badge{display:inline-block;border-radius:999px;padding:1px 10px;font-size:13px;font-weight:700;white-space:nowrap}
+.badge.submitted{background:#dcfce7;color:var(--green)}
+.badge.pending{background:#fef3c7;color:var(--amber)}
+.badge.unknown{background:#e5e7eb;color:var(--gray)}
+.score{font-size:20px;font-weight:800}
+a{color:var(--blue)}
+.scope{color:var(--muted);font-size:14px}
+.empty{color:var(--muted);background:#f8fafc;border:1px dashed var(--line);border-radius:10px;padding:16px}
+footer{color:var(--muted);font-size:14px;text-align:center}
+@media(max-width:640px){th:nth-child(3),td:nth-child(3){display:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>妞妞數學｜學習儀表板</h1>
+  <div class="sub">給媽媽看的進度總覽：每一份練習卷交了沒、考幾分、錯在哪裡，一頁看完。<span id="updatedAt"></span></div>
+
+  <div class="cards">
+    <div class="stat"><div class="label">已完成練習卷</div><div class="value" id="doneCount">–</div><div class="hint" id="doneHint"></div></div>
+    <div class="stat"><div class="label">平均分數</div><div class="value" id="avgScore">–</div><div class="hint">只計算已回報分數的考卷</div></div>
+    <div class="stat"><div class="label">最近一次成績</div><div class="value" id="lastScore">–</div><div class="hint" id="lastHint"></div></div>
+    <div class="stat"><div class="label">還沒完成的</div><div class="value" id="pendingCount">–</div><div class="hint" id="pendingHint"></div></div>
+  </div>
+
+  <section>
+    <h2>成績走勢</h2>
+    <div id="chart"></div>
+  </section>
+
+  <section>
+    <h2>每一份練習卷的狀態</h2>
+    <table>
+      <thead><tr><th>練習卷</th><th>狀態</th><th>完成日期</th><th>分數</th><th>錯題與老師評語</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2>給媽媽的話</h2>
+    <div id="momNote"></div>
+  </section>
+
+  <footer>妞妞數學・升私中模擬考　｜　<a href="./">回到考卷目錄</a></footer>
+</div>
+
+<script>
+const STATUS={submitted:["已交卷","submitted"],pending:["待完成","pending"],unknown:["尚無回報紀錄","unknown"]};
+async function load(){
+  let data;
+  try{const r=await fetch("scores.json?v="+Date.now());data=await r.json();}
+  catch(e){document.getElementById("rows").innerHTML='<tr><td colspan="5">成績資料載入失敗，請重新整理。</td></tr>';return;}
+  const exams=data.exams||[];
+  document.getElementById("updatedAt").textContent=data.updatedAt?("最後更新："+data.updatedAt+"。"):"";
+  const done=exams.filter(e=>e.status==="submitted");
+  const scored=done.filter(e=>typeof e.score==="number");
+  const pending=exams.filter(e=>e.status!=="submitted");
+  document.getElementById("doneCount").textContent=done.length+" / "+exams.length+" 份";
+  document.getElementById("doneHint").textContent=done.length?("最近完成："+done[done.length-1].title):"還沒有已回報的完成紀錄";
+  document.getElementById("avgScore").textContent=scored.length?(Math.round(scored.reduce((s,e)=>s+e.score,0)/scored.length*10)/10+" 分"):"尚無資料";
+  const last=scored[scored.length-1];
+  document.getElementById("lastScore").textContent=last?(last.score+" 分"):"尚無資料";
+  document.getElementById("lastHint").textContent=last?(last.title+(last.date?"・"+last.date:"")):"等妞妞回報第一份成績";
+  document.getElementById("pendingCount").textContent=pending.length+" 份";
+  document.getElementById("pendingHint").textContent=pending.length?pending.map(e=>e.title.split("：")[0]).join("、"):"全部完成了，很棒！";
+
+  // bar chart
+  const chart=document.getElementById("chart");
+  if(!scored.length){
+    chart.innerHTML='<div class="empty">目前還沒有回報的分數，所以還沒有走勢圖。妞妞寫完任何一份，把「分數＋錯題題號」回報給老師，這裡就會出現成績和走勢。</div>';
+  }else{
+    const W=760,H=260,base=220,maxH=170,bw=Math.min(90,(W-80)/exams.length-20);
+    let bars="";
+    exams.forEach((e,i)=>{
+      const x=60+i*((W-80)/exams.length);
+      if(typeof e.score==="number"){
+        const h=e.score/100*maxH;
+        bars+=`<rect x="${x}" y="${base-h}" width="${bw}" height="${h}" rx="6" fill="#2f5d8a"/><text x="${x+bw/2}" y="${base-h-8}" text-anchor="middle" font-size="16" font-weight="bold">${e.score}</text>`;
+      }else{
+        bars+=`<rect x="${x}" y="${base-8}" width="${bw}" height="8" rx="4" fill="#d4d9e0"/><text x="${x+bw/2}" y="${base-16}" text-anchor="middle" font-size="13" fill="#5b636e">未回報</text>`;
+      }
+      bars+=`<text x="${x+bw/2}" y="${base+24}" text-anchor="middle" font-size="14">${e.title.split("：")[0]}</text>`;
+    });
+    chart.innerHTML=`<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto" role="img" aria-label="成績長條圖"><line x1="40" y1="${base}" x2="${W-20}" y2="${base}" stroke="#1f2328"/><line x1="40" y1="${base-0.6*maxH}" x2="${W-20}" y2="${base-0.6*maxH}" stroke="#d4d9e0" stroke-dasharray="5 5"/><text x="8" y="${base-0.6*maxH+5}" font-size="13" fill="#5b636e">60</text>${bars}</svg>`;
+  }
+
+  document.getElementById("rows").innerHTML=exams.map(e=>{
+    const st=STATUS[e.status]||STATUS.unknown;
+    const wrong=(e.wrongQuestions&&e.wrongQuestions.length)?("錯題：第 "+e.wrongQuestions.join("、")+" 題"):"";
+    const comment=[wrong,e.comment].filter(Boolean).join("<br>")||'<span class="scope">—</span>';
+    return `<tr>
+      <td><a href="${e.url}">${e.title}</a><div class="scope">${e.scope||""}</div></td>
+      <td><span class="badge ${st[1]}">${st[0]}</span></td>
+      <td>${e.date||"—"}</td>
+      <td>${typeof e.score==="number"?`<span class="score">${e.score}</span> / 100`:"—"}</td>
+      <td>${comment}</td>
+    </tr>`;
+  }).join("");
+
+  const note=document.getElementById("momNote");
+  if(!scored.length){
+    note.innerHTML="<p>目前這裡還沒有妞妞回報的成績，所以先看不到分數和走勢，不代表她沒有寫——考卷頁面本身沒辦法自動把分數傳回來。</p><p>之後每一份寫完，請妞妞把<b>分數和錯題題號</b>回報給老師，老師更新後，這一頁就會顯示：交了沒、考幾分、錯在哪幾題，以及接下來要補強的觀念。媽媽只要存這個網址，隨時打開就能看最新進度。</p>";
+  }else{
+    const avg=scored.reduce((s,e)=>s+e.score,0)/scored.length;
+    const trend=scored.length>=2?(scored[scored.length-1].score>=scored[scored.length-2].score?"最近一次比上一次進步或持平，方向是對的。":"最近一次比上一次低一點，先看錯題是不是同一個觀念反覆錯，比看分數本身更重要。"):"";
+    note.innerHTML=`<p>目前完成 ${done.length} 份，平均 ${Math.round(avg*10)/10} 分。${trend}</p><p>每一份的錯題和老師評語都在上面的表格裡；還沒完成的練習卷會標示「待完成」或「尚無回報紀錄」。</p>`;
+  }
+}
+load();
+</script>
+</body>
+</html>
