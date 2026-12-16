@@ -23,15 +23,19 @@
    "wrongQuestions": []
   },
   {
-   "comment": "Scheduled next. 即將進行。",
-   "date": null,
+   "comment": "Up 3 points again — three exams, three improvements. Missed: fraction-ratio, delayed-start meeting, slow-clock ratio. A same-concept remedial quiz is today's homework. 連續第三次進步。錯在分數的比、先出發的相遇問題、慢鐘的比；已出同觀念臨時測驗當今天作業。",
+   "date": "2026-12-16",
    "id": "exam-03",
    "scope": "第 14 單元 比和比值、第 15 單元 速率(一)、第 16 單元 速率(二)",
-   "score": null,
-   "status": "pending",
+   "score": 78,
+   "status": "submitted",
    "title": "第 3 份：比和比值・速率",
    "url": "exam-03-ratio-speed.html",
-   "wrongQuestions": []
+   "wrongQuestions": [
+    "三、1",
+    "三、3",
+    "四、挑戰題"
+   ]
   },
   {
    "comment": "",
@@ -43,6 +47,17 @@
    "title": "第 4 份：私中數學綜合模擬考",
    "url": "exam-04-comprehensive.html",
    "wrongQuestions": []
+  },
+  {
+   "id": "exam-05",
+   "title": "臨時測驗：錯題同觀念加強",
+   "scope": "分數的比、相遇問題、慢鐘的比（第 3 份錯題訂正，12 題）",
+   "url": "exam-05-remedial.html",
+   "status": "pending",
+   "score": null,
+   "date": null,
+   "wrongQuestions": [],
+   "comment": "Today's homework (2026-12-16). 今天的作業。"
   }
  ],
  "note": "分數由老師收到妞妞回報後更新；status: submitted=已交, pending=待完成, unknown=尚無回報紀錄",

@@ -13,3 +13,4 @@
 `index.html` 是目錄頁。開啟 GitHub Pages（Settings → Pages → Deploy from branch → `main` / root）後，就能用網址直接點進各份考卷。
 
 列印時，沒有展開的詳解不會印出來。
+| `exam-05-remedial.html` | 臨時測驗：錯題同觀念加強（第 3 份三、1、三、3、挑戰題訂正，12 題 100 分，作答自動儲存） |

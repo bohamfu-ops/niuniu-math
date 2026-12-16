@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>臨時測驗：錯題同觀念加強｜妞妞數學</title>
+<style>
+  :root{--ink:#1f2328;--muted:#5b636e;--line:#d4d9e0;--accent:#2f5d8a;--soft:#f4f7fa;--sol:#fbfaf3;--solline:#e3dcb8}
+  *{box-sizing:border-box}
+  body{margin:0;background:#eef1f4;color:var(--ink);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;line-height:1.75;font-size:16px}
+  .paper{max-width:860px;margin:24px auto;background:#fff;padding:36px 40px;border-radius:6px;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+  h1{font-size:24px;text-align:center;margin:0 0 4px}
+  .sub{text-align:center;color:var(--muted);font-size:14px;margin-bottom:18px}
+  .info{display:flex;flex-wrap:wrap;gap:10px 28px;border:1px solid var(--line);padding:10px 16px;border-radius:4px;font-size:15px}
+  .info span{white-space:nowrap}
+  .info b{display:inline-block;min-width:90px;border-bottom:1px solid var(--ink)}
+  .toolbar{display:flex;gap:8px;justify-content:flex-end;margin:14px 0 0}
+  .toolbar button{font:inherit;font-size:14px;padding:5px 12px;border:1px solid var(--line);background:var(--soft);border-radius:4px;cursor:pointer}
+  h2{font-size:18px;margin:30px 0 10px;padding:6px 10px;background:var(--soft);border-left:4px solid var(--accent)}
+  .q{margin:0 0 18px;padding-bottom:14px;border-bottom:1px dashed var(--line)}
+  .q:last-child{border-bottom:none}
+  .stem{display:flex;gap:6px}
+  .num{flex:0 0 auto;font-weight:600}
+  .paren{display:inline-block;min-width:44px;text-align:center;flex:0 0 auto}
+  .opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 20px;margin:4px 0 0 34px}
+  .blank{display:inline-block;min-width:80px;border-bottom:1px solid var(--ink);margin:0 4px}
+  .fig{text-align:center;margin:8px 0}
+  .fig svg{max-width:100%;height:auto}
+  .work{height:150px}.work.tall{height:200px}
+  details{margin-top:8px;background:var(--sol);border:1px solid var(--solline);border-radius:4px}
+  summary{cursor:pointer;padding:6px 12px;font-size:14px;color:#6b5d1e;font-weight:600}
+  .sol{padding:2px 16px 10px;font-size:15px}
+  .sol p{margin:6px 0}
+  .ans{font-weight:700;color:var(--accent)}
+  .eq{background:#fff;border:1px solid var(--solline);border-radius:3px;padding:4px 10px;margin:6px 0;display:block}
+  table.key{border-collapse:collapse;width:100%;font-size:14px}
+  table.key td,table.key th{border:1px solid var(--line);padding:4px 8px;text-align:left}
+  table.key th{background:var(--soft)}
+  .pts{color:var(--muted);font-size:14px;font-weight:400}
+  .pan{display:inline-block;border:1px solid var(--line);border-radius:4px;padding:2px 10px;margin:2px 4px;font-size:18px;letter-spacing:2px}
+  @media (max-width:600px){.paper{padding:20px 16px;margin:0}.opts{grid-template-columns:1fr}}
+  @media print{body{background:#fff}.paper{box-shadow:none;margin:0;max-width:none;padding:0}.toolbar{display:none}details:not([open]){display:none}.q{break-inside:avoid}}
+
+  textarea{width:100%;min-height:74px;font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:4px;margin-top:8px;resize:vertical}
+  .saved{color:var(--muted);font-size:13px}
+  @media print{textarea{border:none}}
+</style>
+</head>
+<body>
+<div class="paper">
+<h1>臨時測驗：錯題同觀念加強</h1>
+<div class="sub">第 3 份訂正作業（2026-12-16）｜針對錯題：三、1 分數的比、三、3 相遇問題、挑戰題慢鐘的比｜滿分 100 分</div>
+<div class="info"><span>姓名：<b>妞妞</b></span><span>日期：<b>2026-12-16</b></span><span>得分：<b></b></span></div>
+<div class="toolbar"><span class="saved" id="savedNote"></span>
+<button onclick="toggleAll(true)">展開全部詳解</button>
+<button onclick="toggleAll(false)">收合全部詳解</button>
+<button onclick="clearWork()">清除作答</button>
+<button onclick="window.print()">列印</button></div>
+<p style="background:#f4f7fa;border-left:4px solid #2f5d8a;padding:10px 14px">作答提醒：先自己寫完再點開詳解對答案。寫完把<b>分數＋錯題題號</b>回報給老師。每一大題的最後一題是變化題，觀念相同、方向相反，慢慢想。</p>
+<h2>一、分數的比：約分前後找原分數（第 3 份 三、1 同觀念） <span class="pts">共 32 分，需寫出算式</span></h2><div class="q">
+  <div class="stem"><span class="num">1.</span><span>有一個分數，約分後等於 2/3。如果把它的分子加上 6，分母不變，約分後會等於 4/5。原來的分數是多少？（7 分）</span></div>
+  <textarea data-q="1" placeholder="在這裡寫算式和答案（會自動儲存，關掉再打開還在）"></textarea>
+  <details><summary>詳解與解答（點開）</summary><div class="sol"><p>約分後是 2/3，原分數可寫成 2k/3k。<br>(2k＋6)/3k＝4/5，交叉相乘：5(2k＋6)＝4×3k → 10k＋30＝12k → k＝15。<br>驗算：30/45＝2/3，(30＋6)/45＝36/45＝4/5。</p><p>答：<span class="ans">30/45</span></p></div></details>
+</div><div class="q">
+  <div class="stem"><span class="num">2.</span><span>有一個分數，約分後等於 4/7。如果把它的分母加上 9，分子不變，約分後會等於 1/2。原來的分數是多少？（7 分）</span></div>
+  <textarea data-q="2" placeholder="在這裡寫算式和答案（會自動儲存，關掉再打開還在）"></textarea>
+  <details><summary>詳解與解答（點開）</summary><div class="sol"><p>原分數是 4k/7k。4k/(7k＋9)＝1/2 → 8k＝7k＋9 → k＝9。<br>驗算：36/63＝4/7，36/(63＋9)＝36/72＝1/2。</p><p>答：<span class="ans">36/63</span></p></div></details>
+</div><div class="q">
+  <div class="stem"><span class="num">3.</span><span>有一個分數，約分後等於 3/4。如果把它的分子加上 10，分母不變，約分後會等於 5/6。原來的分數是多少？（8 分）</span></div>
+  <textarea data-q="3" placeholder="在這裡寫算式和答案（會自動儲存，關掉再打開還在）"></textarea>
+  <details><summary>詳解與解答（點開）</summary><div class="sol"><p>原分數是 3k/4k。(3k＋10)/4k＝5/6 → 6(3k＋10)＝5×4k → 18k＋60＝20k → k＝30。<br>驗算：90/120＝3/4，100/120＝5/6。</p><p>答：<span class="ans">90/120</span></p></div></details>
+</div><div class="q">
+  <div class="stem"><span class="num">4.</span><span>【變化題】有一個分數，約分後等於 2/5。如果把它的分子加上 8、分母減去 4，約分後會等於 1/2。原來的分數是多少？（10 分）</span></div>
+  <textarea data-q="4" placeholder="在這裡寫算式和答案（會自動儲存，關掉再打開還在）"></textarea>
+  <details><summary>詳解與解答（點開）</summary><div class="sol"><p>原分數是 2k/5k。(2k＋8)/(5k－4)＝1/2 → 2(2k＋8)＝5k－4 → 4k＋16＝5k－4 → k＝20。<br>驗算：40/100＝2/5，(40＋8)/(100－4)＝48/96＝1/2。</p><p>答：<span class="ans">40/100</span></p></div></details>
+</div><h2>二、相遇問題：先出發的先扣掉（第 3 份 三、3 同觀念） <span class="pts">共 34 分，需寫出算式</span></h2><div class="q">
+  <div class="stem"><span class="num">5.</span><span>A、B 兩地相距 30 公里。甲從 A 地出發走向 B 地，時速 4 公里；甲出發 1 小時後，乙從 B 地出發走向 A 地，時速 6 公里。乙出發後幾小時兩人相遇？相遇地點離 A 地多少公里？（7 分）</span></div>
+  <textarea data-q="5" placeholder="在這裡寫算式和答案（會自動儲存，關掉再打開還在）"></textarea>
+  <details><summary>詳解與解答（點開）</summary><div class="sol"><p>乙出發時甲已走 4×1＝4 公里，兩人還相距 30－4＝26 公里。<br>相向而行每小時拉近 4＋6＝10 公里，26÷10＝2.6 小時（2 小時 36 分）相遇。<br>甲共走 1＋2.6＝3.6 小時，離 A 地 4×3.6＝14.4 公里。驗算：乙走 6×2.6＝15.6，14.4＋15.6＝30。</p><p>答：<span class="ans">乙出發後 2.6 小時；離 A 地 14.4 公里</span></p></div></details>
+</div><div class="q">
+  <div class="stem"><span class="num">6.</span><span>A、B 兩地相距 40 公里。甲從 A 地出發，時速 4 公里；1 小時後乙從 B 地騎車出發走向 A 地，時速 8 公里。兩人相遇的地點離 A 地多少公里？（7 分）</span></div>
+  <textarea data-q="6" placeholder="在這裡寫算式和答案（會自動儲存，關掉再打開還在）"></textarea>
+  <details><summary>詳解與解答（點開）</summary><div class="sol"><p>先扣甲先走的 4 公里，還相距 36 公里。每小時拉近 4＋8＝12 公里，36÷12＝3 小時相遇。<br>甲共走 4 小時，離 A 地 4×4＝16 公里。驗算：乙走 8×3＝24，16＋24＝40。</p><p>答：<span class="ans">16 公里</span></p></div></details>
+</div><div class="q">
+  <div class="stem"><span class="num">7.</span><span>兩地相距 54 公里。姊姊步行時速 3 公里先出發，1 小時後弟弟騎腳踏車從另一端相向出發，時速 15 公里。弟弟出發後多久相遇？相遇地點離姊姊的出發點多少公里？（10 分）</span></div>
+  <textarea data-q="7" placeholder="在這裡寫算式和答案（會自動儲存，關掉再打開還在）"></textarea>
+  <details><summary>詳解與解答（點開）</summary><div class="sol"><p>姊姊先走 3 公里，還相距 54－3＝51 公里。每小時拉近 3＋15＝18 公里，51÷18＝2又5/6 小時＝2 小時 50 分。<br>姊姊共走 3 小時 50 分，距離出發點 3×(23/6)＝11.5 公里。驗算：弟弟騎 15×(17/6)＝42.5，11.5＋42.5＝54。</p><p>答：<span class="ans">弟弟出發後 2 小時 50 分；離姊姊出發點 11.5 公里</span></p></div></details>
+</div><div class="q">
+  <div class="stem"><span class="num">8.</span><span>【變化題：同向追趕】甲步行時速 4 公里先出發，1 小時後乙騎車以時速 12 公里從同一地點同方向追甲。乙出發後幾分鐘追上甲？追上時離出發點多少公里？（10 分）</span></div>
+  <textarea data-q="8" placeholder="在這裡寫算式和答案（會自動儲存，關掉再打開還在）"></textarea>
+  <details><summary>詳解與解答（點開）</summary><div class="sol"><p>乙出發時甲已在前方 4 公里。同向追趕看速率差：每小時追近 12－4＝8 公里。<br>4÷8＝0.5 小時＝30 分鐘追上。離出發點 12×0.5＝6 公里。驗算：甲共走 1.5 小時×4＝6 公里。</p><p>答：<span class="ans">30 分鐘；離出發點 6 公里</span></p></div></details>
+</div><h2>三、時鐘的比：慢鐘與正確時間成正比（第 3 份 挑戰題同觀念） <span class="pts">共 34 分，需寫出算式</span></h2><div class="q">
+  <div class="stem"><span class="num">9.</span><span>有一個時鐘每走 1 小時（正確時間）就會慢 3 分鐘。正確時間經過 5 小時，這個時鐘走了幾小時幾分？（7 分）</span></div>
+  <textarea data-q="9" placeholder="在這裡寫算式和答案（會自動儲存，關掉再打開還在）"></textarea>
+  <details><summary>詳解與解答（點開）</summary><div class="sol"><p>時鐘走的時間：正確時間＝57：60。正確 5 小時＝300 分鐘，時鐘走 300×57/60＝285 分鐘＝4 小時 45 分。</p><p>答：<span class="ans">4 小時 45 分</span></p></div></details>
+</div><div class="q">
+  <div class="stem"><span class="num">10.</span><span>同一個慢 3 分鐘的時鐘，如果它顯示已經走了 3 小時 48 分，正確時間其實經過了幾小時？（7 分）</span></div>
+  <textarea data-q="10" placeholder="在這裡寫算式和答案（會自動儲存，關掉再打開還在）"></textarea>
+  <details><summary>詳解與解答（點開）</summary><div class="sol"><p>時鐘 3 小時 48 分＝228 分鐘。正確時間＝228×60/57＝240 分鐘＝4 小時。<br>檢查方向：時鐘比較慢，它走 228 分鐘，正確時間應該比 228 分鐘久，240 分鐘合理。</p><p>答：<span class="ans">4 小時</span></p></div></details>
+</div><div class="q">
+  <div class="stem"><span class="num">11.</span><span>有一個時鐘每走 1 小時（正確時間）就會慢 6 分鐘。早上 8 時整對準正確時間。(1) 當時鐘指著下午 2 時整，正確時間是幾時幾分？(2) 正確時間下午 6 時整時，時鐘指著幾時幾分？（10 分）</span></div>
+  <textarea data-q="11" placeholder="在這裡寫算式和答案（會自動儲存，關掉再打開還在）"></textarea>
+  <details><summary>詳解與解答（點開）</summary><div class="sol"><p>時鐘：正確＝54：60＝9：10。<br>(1) 時鐘走了 6 小時＝360 分鐘，正確經過 360×10/9＝400 分鐘＝6 小時 40 分，正確時間下午 2 時 40 分。<br>(2) 正確經過 10 小時＝600 分鐘，時鐘走 600×9/10＝540 分鐘＝9 小時，顯示下午 5 時整。<br>常見錯誤：直接用 6×6＝36 分鐘。慢的分鐘數是以正確時間 1 小時為基準，必須用比例。</p><p>答：<span class="ans">(1) 下午 2 時 40 分　(2) 下午 5 時整</span></p></div></details>
+</div><div class="q">
+  <div class="stem"><span class="num">12.</span><span>【變化題】甲鐘每小時慢 4 分鐘，乙鐘每小時快 2 分鐘，兩鐘同時對準正確時間。經過幾小時（正確時間）後，兩鐘相差 1 小時？（10 分）</span></div>
+  <textarea data-q="12" placeholder="在這裡寫算式和答案（會自動儲存，關掉再打開還在）"></textarea>
+  <details><summary>詳解與解答（點開）</summary><div class="sol"><p>一慢一快，差距每小時拉開 4＋2＝6 分鐘。相差 60 分鐘需要 60÷6＝10 小時。</p><p>答：<span class="ans">10 小時</span></p></div></details>
+</div>
+<h2>答案總表 <span class="pts">全部寫完再展開對答案</span></h2>
+<details><summary>展開答案總表</summary><div class="sol">
+<table class="key"><tr><th>題號</th><th>答案</th></tr><tr><td>1</td><td>30/45</td></tr><tr><td>2</td><td>36/63</td></tr><tr><td>3</td><td>90/120</td></tr><tr><td>4</td><td>40/100</td></tr><tr><td>5</td><td>乙出發後 2.6 小時；離 A 地 14.4 公里</td></tr><tr><td>6</td><td>16 公里</td></tr><tr><td>7</td><td>弟弟出發後 2 小時 50 分；離姊姊出發點 11.5 公里</td></tr><tr><td>8</td><td>30 分鐘；離出發點 6 公里</td></tr><tr><td>9</td><td>4 小時 45 分</td></tr><tr><td>10</td><td>4 小時</td></tr><tr><td>11</td><td>(1) 下午 2 時 40 分　(2) 下午 5 時整</td></tr><tr><td>12</td><td>10 小時</td></tr></table>
+<p>配分：一、32 分＋二、34 分＋三、34 分＝100 分</p>
+</div></details>
+</div>
+<script>
+function toggleAll(open){document.querySelectorAll('details').forEach(d=>d.open=open);}
+const KEY='niuniu-exam05-remedial-v1';
+const areas=[...document.querySelectorAll('textarea[data-q]')];
+try{const saved=JSON.parse(localStorage.getItem(KEY)||'{}');
+areas.forEach(a=>{if(saved[a.dataset.q])a.value=saved[a.dataset.q];});
+if(Object.keys(saved).length)document.getElementById('savedNote').textContent='已還原上次作答';}catch(e){}
+areas.forEach(a=>a.addEventListener('input',()=>{
+  const data={};areas.forEach(x=>data[x.dataset.q]=x.value);
+  localStorage.setItem(KEY,JSON.stringify(data));
+  document.getElementById('savedNote').textContent='作答已自動儲存';
+}));
+function clearWork(){if(confirm('確定要清除全部作答嗎？')){localStorage.removeItem(KEY);location.reload();}}
+</script>
+</body>
+</html>
