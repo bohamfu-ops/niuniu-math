@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第 4 份：私中數學綜合模擬考｜滿分 100 分｜妞妞數學</title>
+<meta name="description" content="台灣私立國中入學數學模擬考：小五、小六加深加廣，素養長題幹、圖表判讀與國一銜接，含逐題詳解與幾何圖形。">
+<style>
+:root{--ink:#17202b;--muted:#5b6b7c;--line:#dbe3ec;--accent:#1d4ed8;--accent2:#b91c1c;--bg:#f4f6f9;--card:#fff;--ok:#15803d;--bad:#b91c1c;--soft:#eef4ff}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.75}
+header{background:#101826;color:#fff;padding:36px 20px 28px}
+.wrap{max-width:920px;margin:0 auto;padding:0 18px}
+header h1{margin:0 0 6px;font-size:clamp(26px,5vw,40px);letter-spacing:.02em}
+header p{margin:4px 0;color:#c7d2e0}
+.badge{display:inline-block;background:var(--accent2);color:#fff;border-radius:999px;padding:2px 12px;font-size:14px;margin-right:8px}
+.meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:18px}
+.meta div{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:12px;padding:10px 14px}
+.meta b{display:block;font-size:20px}
+.toolbar{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.96);border-bottom:1px solid var(--line);padding:10px 0;backdrop-filter:blur(6px)}
+.toolbar .wrap{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+button{font:inherit;border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 16px;cursor:pointer}
+button.primary{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:700}
+button:hover{filter:brightness(.97)}
+#timer{font-variant-numeric:tabular-nums;font-weight:800;font-size:20px;margin-right:auto}
+main{padding:24px 0 60px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;margin:16px 0}
+h2{font-size:22px;margin:28px 0 4px}
+h2 .pts{color:var(--accent2);font-size:16px}
+.note{color:var(--muted)}
+.q{border-top:1px solid var(--line);padding:18px 0}
+.q:first-of-type{border-top:none}
+.qhead{display:flex;gap:10px;align-items:baseline}
+.qno{background:var(--ink);color:#fff;border-radius:8px;min-width:34px;text-align:center;font-weight:800;padding:1px 6px}
+.qpts{color:var(--accent2);font-weight:700;white-space:nowrap}
+.qtext{margin:8px 0}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px;margin:10px 0 4px}
+.opts label{border:1px solid var(--line);border-radius:10px;padding:8px 12px;cursor:pointer;background:#fff}
+.opts label:has(input:checked){border-color:var(--accent);background:var(--soft)}
+input[type=text],input[type=number],textarea{font:inherit;border:1px solid #b9c6d4;border-radius:8px;padding:6px 10px;background:#fff}
+input.fill{width:130px;text-align:center}
+textarea{width:100%;min-height:110px;resize:vertical}
+table{border-collapse:collapse;margin:12px 0;width:100%;max-width:560px}
+th,td{border:1px solid var(--line);padding:7px 12px;text-align:center}
+th{background:var(--soft)}
+figure{margin:14px 0;text-align:center}
+figcaption{color:var(--muted);font-size:14px}
+svg{max-width:100%;height:auto}
+.sol{background:#f7faf5;border:1px solid #cfe3c8;border-left:5px solid var(--ok);border-radius:10px;padding:10px 18px;margin-top:14px}
+details.sol>summary{cursor:pointer;font-weight:800;color:var(--ok);padding:4px 0;list-style-position:outside}
+details.sol>summary:hover{text-decoration:underline}
+#savedNote{color:var(--muted);font-size:14px}
+.sol .ans{font-weight:800;color:var(--ok);font-size:18px}
+.sol ol,.sol ul{margin:6px 0;padding-left:22px}
+.result{display:none;background:#101826;color:#fff;border-radius:16px;padding:22px;margin:20px 0}
+body.graded .result{display:block}
+.result b{font-size:34px}
+.correct{outline:2px solid var(--ok)}
+.wrong{outline:2px solid var(--bad)}
+.selfscore{margin-top:10px}
+footer{color:var(--muted);text-align:center;padding:28px 18px 44px;font-size:14px}
+.student{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.student label{font-weight:700}
+.student input{width:100%;margin-top:4px}
+@media print{
+  .toolbar,button{display:none!important}
+  body{background:#fff}
+  .card{border:none;padding:8px 0}
+  header{background:#fff;color:#000;padding:10px 0}
+  header p{color:#333}.meta div{border-color:#999;background:#fff}
+  .q{break-inside:avoid}
+  textarea{border:1px solid #999;min-height:150px}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <span class="badge">妞妞數學</span><span class="badge" style="background:#1d4ed8">第 4 份</span>
+    <h1>私中數學綜合模擬考</h1>
+    <p>範圍：國小五、六年級加深加廣＋素養長題幹、圖表判讀，含少量國一銜接題。圓周率以 3.14 計算。</p>
+    <div class="meta">
+      <div>滿分<b>100 分</b></div>
+      <div>作答時間<b>60 分鐘</b></div>
+      <div>題數<b>19 題</b></div>
+      <div>選擇＋填充自動計分<b>70 分</b></div>
+    </div>
+  </div>
+</header>
+
+<div class="toolbar"><div class="wrap">
+  <span id="timer">60:00</span>
+  <button id="startBtn" class="primary" type="button">開始計時</button>
+  <button id="gradeBtn" class="primary" type="button">交卷計分</button>
+  <button id="solBtn" type="button">全部展開詳解</button>
+  <button id="clearBtn" type="button">清除作答</button>
+  <button type="button" onclick="window.print()">列印考卷</button>
+</div></div>
+
+<main class="wrap">
+  <section class="card">
+    <div class="student">
+      <label>姓名<input type="text" class="student-field" data-key="name" placeholder="請輸入姓名"></label>
+      <label>學校／班級<input type="text" class="student-field" data-key="school" placeholder="例如：○○國小 六年○班"></label>
+      <label>日期<input type="text" class="student-field" data-key="date" placeholder="年／月／日"></label>
+    </div>
+    <p class="note"><b>作答說明：</b>先按「開始計時」再作答。選擇題點選答案，填充題在空格輸入數字（不需寫單位），應用題請在作答區寫出完整算式。每一題下方都有摺疊的「詳解與解答」，寫完再點開對照；最下面有答案總表可以一次對答案。按「交卷計分」會顯示分數，應用題請對照詳解後自評給分。<b>你的作答會自動儲存在這台裝置的瀏覽器裡，關掉頁面再打開還會在。</b>建議先挑會的題目寫，長題目先圈出已知條件、未知量與單位。</p>
+  <p id="savedNote"></p>
+  </section>
+
+  <div class="result" id="resultBox"></div>
+
+  <h2>一、選擇題 <span class="pts">每題 4 分，共 40 分</span></h2>
+  <section class="card" id="choiceSection"></section>
+
+  <h2>二、填充題 <span class="pts">每題 5 分，共 30 分</span></h2>
+  <section class="card" id="fillSection"></section>
+
+  <h2>三、計算與應用題 <span class="pts">每題 10 分，共 30 分，請寫出算式與過程</span></h2>
+  <section class="card" id="appSection"></section>
+
+  <h2>四、對答案 <span class="pts">答案總表</span></h2>
+  <section class="card">
+    <details class="sol" id="answerKey">
+      <summary>點開對答案（全部 19 題答案總表）</summary>
+      <p id="keyText"></p>
+    </details>
+  </section>
+</main>
+
+<footer>妞妞數學 · 私中數學綜合模擬考 · 本卷為教學診斷與練習用途，非任何學校官方試題 · 詳解請於作答後再查看</footer>
+
+<script>
+const FIG = {
+sector:`<figure><svg width="300" height="240" viewBox="0 0 300 240" role="img" aria-label="扇形圖，半徑10公分，圓心角72度">
+<circle cx="150" cy="120" r="100" fill="none" stroke="#b9c6d4" stroke-dasharray="5 5"/>
+<path d="M150,120 L150,20 A100,100 0 0 1 245.1,89.1 Z" fill="#fde68a" stroke="#17202b" stroke-width="2"/>
+<line x1="150" y1="120" x2="150" y2="20" stroke="#b91c1c" stroke-width="2"/>
+<text x="158" y="72" font-size="15" fill="#b91c1c" font-weight="bold">半徑 10 cm</text>
+<path d="M150,88 A32,32 0 0 1 180.4,110.1" fill="none" stroke="#1d4ed8" stroke-width="2"/>
+<text x="166" y="108" font-size="15" fill="#1d4ed8" font-weight="bold">72°</text>
+<circle cx="150" cy="120" r="3.5" fill="#17202b"/></svg>
+<figcaption>圖 1：黃色部分為扇形，半徑 10 公分，圓心角 72°（虛線為完整圓）</figcaption></figure>`,
+lshape:`<figure><svg width="360" height="260" viewBox="0 0 360 260" role="img" aria-label="L形圖形，寬12公分高8公分，右上缺口寬5公分高3公分">
+<polygon points="60,220 300,220 300,130 200,130 200,60 60,60" fill="#dbeafe" stroke="#17202b" stroke-width="2"/>
+<line x1="60" y1="240" x2="300" y2="240" stroke="#5b6b7c"/><text x="160" y="256" font-size="15">12 cm</text>
+<line x1="40" y1="60" x2="40" y2="220" stroke="#5b6b7c"/><text x="2" y="145" font-size="15">8 cm</text>
+<line x1="200" y1="45" x2="300" y2="45" stroke="#b91c1c"/><text x="228" y="38" font-size="15" fill="#b91c1c" font-weight="bold">5 cm</text>
+<line x1="318" y1="60" x2="318" y2="130" stroke="#b91c1c"/><text x="322" y="100" font-size="15" fill="#b91c1c" font-weight="bold">3 cm</text>
+<line x1="200" y1="60" x2="300" y2="60" stroke="#b91c1c" stroke-dasharray="5 4"/>
+<line x1="300" y1="60" x2="300" y2="130" stroke="#b91c1c" stroke-dasharray="5 4"/>
+</svg><figcaption>圖 2：L 形圖形，紅色虛線圍出右上角缺掉的長方形（5 cm × 3 cm）</figcaption></figure>`,
+squareCircle:`<figure><svg width="300" height="280" viewBox="0 0 300 280" role="img" aria-label="邊長10公分正方形內切圓，陰影為四個角落">
+<rect x="50" y="30" width="200" height="200" fill="#fca5a5" stroke="#17202b" stroke-width="2"/>
+<circle cx="150" cy="130" r="100" fill="#ffffff" stroke="#17202b" stroke-width="2"/>
+<line x1="50" y1="130" x2="250" y2="130" stroke="#1d4ed8" stroke-dasharray="6 4"/>
+<circle cx="150" cy="130" r="3.5" fill="#17202b"/>
+<text x="118" y="122" font-size="15" fill="#1d4ed8" font-weight="bold">直徑 10 cm</text>
+<text x="128" y="256" font-size="15">邊長 10 cm</text>
+</svg><figcaption>圖 3：正方形邊長 10 公分，圓與正方形四邊相切，紅色四個角落為陰影部分</figcaption></figure>`,
+chart:`<figure><svg width="380" height="250" viewBox="0 0 380 250" role="img" aria-label="用電量長條圖，6月240度，7月300度">
+<line x1="60" y1="210" x2="350" y2="210" stroke="#17202b" stroke-width="2"/>
+<rect x="100" y="90" width="70" height="120" fill="#93c5fd" stroke="#17202b"/>
+<rect x="230" y="60" width="70" height="150" fill="#fca5a5" stroke="#17202b"/>
+<text x="112" y="80" font-size="16" font-weight="bold">240 度</text>
+<text x="242" y="50" font-size="16" font-weight="bold">300 度</text>
+<text x="118" y="232" font-size="16">6 月</text>
+<text x="248" y="232" font-size="16">7 月</text>
+</svg><figcaption>圖 4：小明家 6、7 月用電量長條圖</figcaption></figure>`,
+meet:`<figure><svg width="560" height="120" viewBox="0 0 560 120" role="img" aria-label="甲乙兩地相距420公里相向而行示意圖">
+<line x1="60" y1="70" x2="500" y2="70" stroke="#17202b" stroke-width="2"/>
+<circle cx="60" cy="70" r="6" fill="#1d4ed8"/><circle cx="500" cy="70" r="6" fill="#b91c1c"/>
+<text x="38" y="45" font-size="16" font-weight="bold">甲地</text>
+<text x="478" y="45" font-size="16" font-weight="bold">乙地</text>
+<text x="225" y="45" font-size="16">相距 420 km</text>
+<text x="70" y="100" font-size="15" fill="#1d4ed8">甲車 60 km/h →</text>
+<text x="380" y="100" font-size="15" fill="#b91c1c">← 乙車 40 km/h</text>
+</svg><figcaption>圖 5：甲、乙兩車相向而行示意圖</figcaption></figure>`
+};
+
+const CHOICE = [
+{q:"計算 <b>2/3 ÷ 4/9 × 1.2</b>，答案是多少？",opts:["1.2","1.8","2.4","0.9"],a:1,
+ sol:"除以分數等於乘以它的倒數，由左而右計算：<ol><li>2/3 ÷ 4/9 ＝ 2/3 × 9/4 ＝ 18/12 ＝ 3/2 ＝ 1.5</li><li>1.5 × 1.2 ＝ 1.8</li></ol>常見錯誤：先算 4/9 × 1.2。乘除同級，必須由左而右。"},
+{q:"甲數比乙數多 25%。請問<b>乙數比甲數少百分之多少</b>？",opts:["25%","20%","15%","12.5%"],a:1,
+ sol:"基準量不同，答案不會一樣。設乙數＝100，則甲數＝100×(1＋25%)＝125。<ol><li>乙比甲少的量：125－100＝25</li><li>此時基準量是甲數 125：25÷125＝0.2＝20%</li></ol>"},
+{q:"甲、乙兩地相距 420 公里。甲車以時速 60 公里由甲地出發，1 小時後乙車以時速 40 公里由乙地出發，兩車相向而行。相遇時，<b>甲車共行駛了多少公里</b>？"+FIG.meet,opts:["240 公里","260 公里","276 公里","300 公里"],a:2,
+ sol:"先扣掉甲車先行的距離，再用「速率和」算相遇時間。<ol><li>甲車先行 1 小時：60×1＝60（公里），剩下 420－60＝360（公里）</li><li>兩車速率和：60＋40＝100（公里／時），相遇需 360÷100＝3.6（小時）</li><li>甲車總行駛時間：1＋3.6＝4.6（小時）</li><li>甲車距離：60×4.6＝276（公里）</li></ol>檢查：乙車行 40×3.6＝144，276＋144＝420，正確。"},
+{q:"一項工程，甲單獨做需要 12 天，乙單獨做需要 18 天。兩人合作，<b>需要幾天完成</b>？",opts:["6 天","7.2 天","7.5 天","15 天"],a:1,
+ sol:"把整項工程看成 1，先算每天的工作量。<ol><li>甲每天做 1/12，乙每天做 1/18</li><li>合作每天做 1/12＋1/18＝3/36＋2/36＝5/36</li><li>需要的天數：1÷(5/36)＝36/5＝7.2（天）</li></ol>常見錯誤：把 12 和 18 平均。工程問題要先換成「每天做多少」。"},
+{q:"200 公克的鹽水中，鹽占 15%。加入 100 公克的水之後，<b>新的濃度是多少</b>？",opts:["5%","10%","12%","15%"],a:1,
+ sol:"加水只增加總重量，鹽的重量不變。<ol><li>鹽重：200×15%＝30（公克）</li><li>新總重：200＋100＝300（公克）</li><li>新濃度：30÷300＝0.1＝10%</li></ol>"},
+{q:"超市促銷：消費滿 1000 元先折 150 元，折扣後會員再打九折。小華買了 1250 元的商品且是會員，<b>最後要付多少元</b>？",opts:["975 元","990 元","1100 元","1125 元"],a:1,
+ sol:"注意折扣順序，題目說先滿額折、再打九折。<ol><li>滿額折後：1250－150＝1100（元）</li><li>會員九折：1100×0.9＝990（元）</li></ol>若順序顛倒（先九折再折 150）會得到 975 元，與題意不同。"},
+{q:"如圖 1，扇形的半徑是 10 公分，圓心角是 72°。<b>扇形面積是多少平方公分</b>？（圓周率以 3.14 計算）"+FIG.sector,opts:["31.4 平方公分","62.8 平方公分","125.6 平方公分","314 平方公分"],a:1,
+ sol:"<b>算法：</b>扇形面積＝圓面積×（圓心角÷360°）。<ol><li>完整圓面積：3.14×10×10＝314（平方公分）</li><li>72° 占全圓的 72÷360＝1/5</li><li>扇形面積：314×1/5＝62.8（平方公分）</li></ol>圖形判讀：黃色扇形就是完整圓的五分之一，先確認半徑與圓心角再代公式。"},
+{q:"地圖上 3 公分代表實際距離 1.5 公里。地圖上量得兩地相距 7 公分，<b>實際距離是多少公里</b>？",opts:["2.5 公里","3 公里","3.5 公里","4.5 公里"],a:2,
+ sol:"先求地圖上 1 公分代表多少。<ol><li>1.5÷3＝0.5（公里／公分）</li><li>7×0.5＝3.5（公里）</li></ol>"},
+{q:"三個連續奇數的和是 75，<b>最大的奇數是多少</b>？",opts:["23","25","27","29"],a:2,
+ sol:"連續奇數的平均數就是中間那個數。<ol><li>中間數：75÷3＝25</li><li>三個數是 23、25、27，最大的是 27</li></ol>也可以設中間數為 x：(x－2)＋x＋(x＋2)＝75，3x＝75，x＝25。"},
+{q:"計算 <b>(－2)³ ＋ |－5| － 3²</b>，答案是多少？（國一銜接題）",opts:["－12","－6","2","－18"],a:0,
+ sol:"先算次方與絕對值，再做加減。<ol><li>(－2)³＝(－2)×(－2)×(－2)＝－8</li><li>|－5|＝5，3²＝9</li><li>－8＋5－9＝－12</li></ol>注意：負數的奇數次方仍是負數。"}
+];
+
+const FILL = [
+{q:"48 和 60 的最大公因數是 <input class='fill' data-ans='12'>，最小公倍數是 <input class='fill' data-ans='240'>。",key:"12；240",
+ sol:"用質因數分解：48＝2⁴×3，60＝2²×3×5。<ol><li>最大公因數取共同質因數的較小次方：2²×3＝12</li><li>最小公倍數取所有質因數的較大次方：2⁴×3×5＝240</li></ol>檢查：12×240＝2880，48×60＝2880，兩者相等。"},
+{q:"如圖 4，小明家 6 月用電 240 度，7 月用電 300 度。7 月比 6 月增加了 <input class='fill' data-ans='25'>%。若每度電費 4.5 元，7 月電費是 <input class='fill' data-ans='1350'> 元。"+FIG.chart,key:"25%；1350 元",
+ sol:"增加百分率的基準量是 6 月用電量。<ol><li>增加量：300－240＝60（度）</li><li>增加百分率：60÷240＝0.25＝25%</li><li>7 月電費：300×4.5＝1350（元）</li></ol>圖表判讀：先從長條圖讀出 240 度與 300 度，再計算。"},
+{q:"雞和兔子共有 35 隻，腳共有 94 隻。兔子有 <input class='fill' data-ans='12'> 隻，雞有 <input class='fill' data-ans='23'> 隻。",key:"兔 12 隻；雞 23 隻",
+ sol:"假設全部都是雞，再看多出來的腳。<ol><li>若 35 隻全是雞，腳有 35×2＝70（隻）</li><li>實際多出 94－70＝24（隻腳）</li><li>每把一隻雞換成兔子多 2 隻腳：24÷2＝12（隻兔子）</li><li>雞：35－12＝23（隻）</li></ol>檢查：12×4＋23×2＝48＋46＝94，正確。"},
+{q:"如圖 2，L 形圖形的面積是 <input class='fill' data-ans='81'> 平方公分，周長是 <input class='fill' data-ans='40'> 公分。"+FIG.lshape,key:"81 平方公分；40 公分",
+ sol:"<b>算法一（補形法）：</b>先補成完整長方形，再扣掉缺口。<ol><li>完整長方形：12×8＝96（平方公分）</li><li>缺口長方形：5×3＝15（平方公分）</li><li>面積：96－15＝81（平方公分）</li></ol><b>算法二（切割法）：</b>下半部 12×5＝60，上半部 (12－5)×3＝21，合計 60＋21＝81，相同。<br><b>周長：</b>沿邊界走一圈：12＋5＋5＋3＋7＋8＝40（公分）。注意缺口的兩邊都要算進周長。"},
+{q:"一艘船順流而下時速 20 公里，逆流而上時速 12 公里。船本身在靜水中的時速是 <input class='fill' data-ans='16'> 公里，水流時速是 <input class='fill' data-ans='4'> 公里。",key:"船速 16 km/h；水速 4 km/h",
+ sol:"順流速度＝船速＋水速，逆流速度＝船速－水速。<ol><li>船速：(20＋12)÷2＝16（公里／時）</li><li>水速：(20－12)÷2＝4（公里／時）</li></ol>檢查：16＋4＝20，16－4＝12，正確。"},
+{q:"數列 2，5，10，17，26，…… 依照規律，第 10 個數是 <input class='fill' data-ans='101'>。",key:"101",
+ sol:"先看相鄰兩數的差：3，5，7，9，…… 差依序增加 2。再看與平方數的關係：<ol><li>2＝1²＋1，5＝2²＋1，10＝3²＋1，17＝4²＋1，26＝5²＋1</li><li>第 n 個數＝n²＋1</li><li>第 10 個數＝10²＋1＝101</li></ol>"}
+];
+
+const APP = [
+{q:"實驗室要調配 400 公克、濃度 25% 的鹽水。現有濃度 10% 和濃度 30% 的兩種鹽水，<b>各需要多少公克</b>？請寫出算式或方程式。",
+ sol:"設 10% 鹽水需要 x 公克，則 30% 鹽水需要 (400－x) 公克。混合前後「鹽的總重量」不變。<ol><li>目標鹽重：400×25%＝100（公克）</li><li>列式：0.1x＋0.3(400－x)＝100</li><li>0.1x＋120－0.3x＝100，－0.2x＝－20，x＝100</li><li>30% 鹽水：400－100＝300（公克）</li></ol>檢查：100×10%＋300×30%＝10＋90＝100，100÷400＝25%，正確。<br><b>評分參考：</b>列出鹽重關係 4 分、解出 x 4 分、寫出兩種鹽水重量與單位 2 分。",
+ ans:"10% 鹽水 100 公克，30% 鹽水 300 公克"},
+{q:"如圖 3，正方形邊長 10 公分，裡面有一個與正方形四邊相切的圓。<b>陰影部分（四個角落）的面積是多少平方公分</b>？（圓周率以 3.14 計算）"+FIG.squareCircle,
+ sol:"<b>算法：</b>陰影面積＝正方形面積－圓面積。先從圖形判讀圓的直徑：圓與正方形四邊相切，所以圓的直徑等於正方形邊長 10 公分，半徑是 5 公分。<ol><li>正方形面積：10×10＝100（平方公分）</li><li>圓面積：3.14×5×5＝78.5（平方公分）</li><li>陰影面積：100－78.5＝21.5（平方公分）</li></ol>常見錯誤：把邊長 10 直接當半徑代入圓面積公式。先標出直徑與半徑再計算。<br><b>評分參考：</b>判讀半徑 5 公分 3 分、正方形與圓面積 4 分、相減並寫單位 3 分。",
+ ans:"21.5 平方公分"},
+{q:"<b>素養題：家庭出遊規劃。</b>小華一家 2 位大人、2 位小孩，星期六早上 8:00 開車出發到距離 240 公里外的遊樂園，平均時速 60 公里，中途休息 30 分鐘。汽車每公升汽油可跑 12 公里，油價每公升 32 元。遊樂園門票成人每人 350 元、兒童每人 200 元，當日優惠為門票總金額滿 1000 元折 200 元。請回答：<ol><li>（3 分）預計幾點幾分抵達遊樂園？</li><li>（3 分）來回油錢共多少元？</li><li>（4 分）門票加來回油錢共多少元？若預算 2500 元，夠不夠？還剩或不足多少元？</li></ol>",
+ sol:"<ol><li><b>抵達時間：</b>行車時間 240÷60＝4（小時），加休息 0.5 小時，共 4.5 小時。8:00＋4 小時 30 分＝<b>12:30 抵達</b>。</li><li><b>來回油錢：</b>來回距離 240×2＝480（公里），用油 480÷12＝40（公升），油錢 40×32＝<b>1280 元</b>。</li><li><b>門票與總花費：</b>門票原價 350×2＋200×2＝1100（元），滿 1000 折 200，實付 900 元。總花費 900＋1280＝<b>2180 元</b>，預算 2500 元<b>足夠</b>，還剩 2500－2180＝<b>320 元</b>。</li></ol>長題目解法：先圈條件（距離、時速、休息、油耗、油價、票價、折扣、預算），再逐小題對應計算，最後檢查單位與「來回」是否算了兩倍距離。",
+ ans:"12:30 抵達；來回油錢 1280 元；總花費 2180 元，預算足夠，還剩 320 元"}
+];
+
+const letters=["A","B","C","D"];
+function solHTML(sol,ans){return `<details class="sol"><summary>詳解與解答（點開）</summary><div class="ans">解答：${ans}</div><b>詳解</b><div>${sol}</div></details>`}
+document.getElementById("choiceSection").innerHTML = CHOICE.map((it,i)=>`
+<div class="q" data-type="choice" data-index="${i}">
+  <div class="qhead"><span class="qno">${i+1}</span><span class="qpts">4 分</span></div>
+  <div class="qtext">${it.q}</div>
+  <div class="opts">${it.opts.map((o,j)=>`<label><input type="radio" name="c${i}" value="${j}"> (${letters[j]}) ${o}</label>`).join("")}</div>
+  ${solHTML(it.sol,"("+letters[it.a]+") "+it.opts[it.a])}
+</div>`).join("");
+
+document.getElementById("fillSection").innerHTML = FILL.map((it,i)=>`
+<div class="q" data-type="fill" data-index="${i}">
+  <div class="qhead"><span class="qno">${i+11}</span><span class="qpts">5 分</span></div>
+  <div class="qtext">${it.q}</div>
+  ${solHTML(it.sol,it.key)}
+</div>`).join("");
+
+document.getElementById("appSection").innerHTML = APP.map((it,i)=>`
+<div class="q" data-type="app" data-index="${i}">
+  <div class="qhead"><span class="qno">${i+17}</span><span class="qpts">10 分</span></div>
+  <div class="qtext">${it.q}</div>
+  <textarea placeholder="在這裡寫算式與作答過程……"></textarea>
+  ${solHTML(it.sol,it.ans)}
+  <div class="selfscore"><label>對照詳解後自評給分（0–10 分）：<input type="number" class="self" min="0" max="10" step="1" value="0" style="width:80px"></label></div>
+</div>`).join("");
+
+document.getElementById("keyText").innerHTML =
+ "<b>選擇題：</b>"+CHOICE.map((it,i)=>`${i+1}.(${letters[it.a]})`).join("　")+
+ "<br><b>填充題：</b>"+FILL.map((it,i)=>`${i+11}. ${it.key}`).join("；")+
+ "<br><b>應用題：</b>"+APP.map((it,i)=>`${i+17}. ${it.ans}`).join("；");
+
+let remain=3600,timerId=null;
+const timerEl=document.getElementById("timer"),startBtn=document.getElementById("startBtn");
+function fmt(s){return String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0")}
+startBtn.onclick=()=>{
+  if(timerId){clearInterval(timerId);timerId=null;startBtn.textContent="繼續計時";return}
+  startBtn.textContent="暫停計時";
+  timerId=setInterval(()=>{remain--;timerEl.textContent=fmt(Math.max(remain,0));
+    if(remain%5===0&&typeof saveAnswers==="function")saveAnswers();
+    if(remain<=0){clearInterval(timerId);timerId=null;alert("時間到！請按「交卷計分」。")}},1000);
+};
+const solBtn=document.getElementById("solBtn");
+let allOpen=false;
+solBtn.onclick=()=>{
+  allOpen=!allOpen;
+  document.querySelectorAll("details.sol").forEach(d=>d.open=allOpen);
+  solBtn.textContent=allOpen?"全部收起詳解":"全部展開詳解";
+};
+function norm(v){return v.replace(/[０-９]/g,c=>String.fromCharCode(c.charCodeAt(0)-65248)).replace(/[,，\s%％元]/g,"").trim()}
+function grade(){
+  let score=0,choiceRight=0,fillRight=0;
+  CHOICE.forEach((it,i)=>{
+    const picked=document.querySelector(`input[name=c${i}]:checked`);
+    const box=document.querySelector(`[data-type=choice][data-index="${i}"]`);
+    box.classList.remove("correct","wrong");
+    if(picked&&Number(picked.value)===it.a){score+=4;choiceRight++;box.classList.add("correct")}
+    else box.classList.add("wrong");
+  });
+  FILL.forEach((it,i)=>{
+    const box=document.querySelector(`[data-type=fill][data-index="${i}"]`);
+    const inputs=[...box.querySelectorAll("input.fill")];
+    const per=5/inputs.length;let got=0;
+    inputs.forEach(inp=>{
+      const ok=norm(inp.value)===norm(inp.dataset.ans);
+      inp.classList.remove("correct","wrong");inp.classList.add(ok?"correct":"wrong");
+      if(ok)got+=per;
+    });
+    score+=got;if(got===5)fillRight++;
+    box.classList.remove("correct","wrong");box.classList.add(got===5?"correct":"wrong");
+  });
+  let selfTotal=0;
+  document.querySelectorAll("input.self").forEach(inp=>{
+    let v=Math.min(10,Math.max(0,Number(inp.value)||0));inp.value=v;selfTotal+=v;
+  });
+  const total=Math.round((score+selfTotal)*10)/10;
+  document.body.classList.add("graded");
+  const level=total>=85?"一線私中競爭區間，繼續練速度與穩定度":total>=70?"基礎扎實，針對錯題單元補強後很有機會":total>=55?"觀念有缺口，先補高頻單元再練模擬卷":"先回到五、六年級課內基礎，逐單元打底再衝刺";
+  document.getElementById("resultBox").innerHTML=
+   `你的分數<br><b>${total} / 100 分</b><br>`+
+   `選擇題答對 ${choiceRight}／10 題，填充題全對 ${fillRight}／6 題，應用題自評 ${selfTotal}／30 分。<br>`+
+   `<span style="color:#c7d2e0">${level}。請逐題點開題目下方的詳解，把錯題的單元記下來，那就是下一步要補的地方。應用題自評分數修改後，再按一次「交卷計分」即可更新總分。</span>`;
+  document.getElementById("resultBox").scrollIntoView({behavior:"smooth"});
+}
+document.getElementById("gradeBtn").onclick=grade;
+
+// ---- 作答自動儲存（localStorage，關掉頁面再打開還在）----
+const SAVE_KEY="blabz-private-math-exam-v1";
+const savedNote=document.getElementById("savedNote");
+function collectAnswers(){
+  const data={student:{},choice:{},fill:[],app:[],self:[],remain:remain,savedAt:new Date().toISOString()};
+  document.querySelectorAll(".student-field").forEach(el=>data.student[el.dataset.key]=el.value);
+  CHOICE.forEach((_,i)=>{const c=document.querySelector(`input[name=c${i}]:checked`);data.choice[i]=c?c.value:null});
+  document.querySelectorAll("input.fill").forEach(el=>data.fill.push(el.value));
+  document.querySelectorAll("#appSection textarea").forEach(el=>data.app.push(el.value));
+  document.querySelectorAll("input.self").forEach(el=>data.self.push(el.value));
+  return data;
+}
+let saveTimer=null;
+function saveAnswers(){
+  try{
+    localStorage.setItem(SAVE_KEY,JSON.stringify(collectAnswers()));
+    const t=new Date();
+    savedNote.textContent="作答已自動儲存於這台裝置（"+t.toLocaleTimeString("zh-TW",{hour12:false})+"），關掉頁面再打開還會在。";
+  }catch(e){savedNote.textContent="此瀏覽器無法儲存作答，請勿關閉頁面。"}
+}
+function queueSave(){clearTimeout(saveTimer);saveTimer=setTimeout(saveAnswers,400)}
+function restoreAnswers(){
+  let raw=null;
+  try{raw=localStorage.getItem(SAVE_KEY)}catch(e){}
+  if(!raw)return;
+  let data;try{data=JSON.parse(raw)}catch(e){return}
+  document.querySelectorAll(".student-field").forEach(el=>{if(data.student&&data.student[el.dataset.key])el.value=data.student[el.dataset.key]});
+  CHOICE.forEach((_,i)=>{const v=data.choice?data.choice[i]:null;
+    if(v!==null&&v!==undefined){const r=document.querySelector(`input[name=c${i}][value="${v}"]`);if(r)r.checked=true}});
+  document.querySelectorAll("input.fill").forEach((el,i)=>{if(data.fill&&data.fill[i])el.value=data.fill[i]});
+  document.querySelectorAll("#appSection textarea").forEach((el,i)=>{if(data.app&&data.app[i])el.value=data.app[i]});
+  document.querySelectorAll("input.self").forEach((el,i)=>{if(data.self&&data.self[i]!==undefined)el.value=data.self[i]});
+  if(typeof data.remain==="number"&&data.remain>0&&data.remain<3600){
+    remain=data.remain;timerEl.textContent=fmt(remain);startBtn.textContent="繼續計時";
+  }
+  savedNote.textContent="已還原上次儲存的作答。繼續寫會自動更新儲存；要重新開始請按上方「清除作答」。";
+}
+document.addEventListener("input",queueSave);
+document.addEventListener("change",queueSave);
+window.addEventListener("beforeunload",saveAnswers);
+document.getElementById("clearBtn").onclick=()=>{
+  if(!confirm("確定要清除全部作答、重新開始嗎？"))return;
+  try{localStorage.removeItem(SAVE_KEY)}catch(e){}
+  location.reload();
+};
+restoreAnswers();
+</script>
+</body>
+</html>

@@ -7,6 +7,7 @@
 | `exam-01-circle-solid.html` | 第 11 單元 圓與扇形、第 12 單元 立體圖形的特性 |
 | `exam-02-volume-ratio.html` | 第 13 單元 體積與容積、第 14 單元 比和比值、速率 |
 | `exam-03-ratio-speed.html` | 第 14 單元 比和比值、第 15、16 單元 速率 |
+| `exam-04-comprehensive.html` | 私中數學綜合模擬考：五、六年級加深加廣、素養長題幹與圖表判讀，19 題・60 分鐘，作答自動儲存在瀏覽器 |
 
 `index.html` 是目錄頁。開啟 GitHub Pages（Settings → Pages → Deploy from branch → `main` / root）後，就能用網址直接點進各份考卷。
 
