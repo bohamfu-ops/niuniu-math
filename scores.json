@@ -58,9 +58,20 @@
    "date": null,
    "wrongQuestions": [],
    "comment": "Today's homework (2026-12-16). 今天的作業。"
+  },
+  {
+   "id": "exam-06",
+   "title": "第 6 份：應用問題與統計複習考",
+   "scope": "第 17 單元 應用問題（一）和差・年齡・雞兔假設法＋統計圖表，23 題",
+   "url": "exam-06-applied-stats.html",
+   "status": "pending",
+   "score": null,
+   "date": null,
+   "wrongQuestions": [],
+   "comment": "New review exam (2026-12-23). 新的複習考試。"
   }
  ],
  "note": "分數由老師收到妞妞回報後更新；status: submitted=已交, pending=待完成, unknown=尚無回報紀錄",
  "student": "妞妞",
- "updatedAt": "2026-12-16"
+ "updatedAt": "2026-12-23"
 }

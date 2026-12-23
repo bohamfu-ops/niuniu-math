@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第 6 份：應用問題與統計複習考｜妞妞數學</title>
+<style>
+  :root{--ink:#1f2328;--muted:#5b636e;--line:#d4d9e0;--accent:#2f5d8a;--soft:#f4f7fa;--sol:#fbfaf3;--solline:#e3dcb8}
+  *{box-sizing:border-box}
+  body{margin:0;background:#eef1f4;color:var(--ink);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;line-height:1.75;font-size:16px}
+  .paper{max-width:860px;margin:24px auto;background:#fff;padding:36px 40px;border-radius:6px;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+  h1{font-size:24px;text-align:center;margin:0 0 4px}
+  .sub{text-align:center;color:var(--muted);font-size:14px;margin-bottom:18px}
+  .info{display:flex;flex-wrap:wrap;gap:10px 28px;border:1px solid var(--line);padding:10px 16px;border-radius:4px;font-size:15px}
+  .info span{white-space:nowrap}
+  .info b{display:inline-block;min-width:90px;border-bottom:1px solid var(--ink)}
+  .toolbar{display:flex;gap:8px;justify-content:flex-end;margin:14px 0 0}
+  .toolbar button{font:inherit;font-size:14px;padding:5px 12px;border:1px solid var(--line);background:var(--soft);border-radius:4px;cursor:pointer}
+  h2{font-size:18px;margin:30px 0 10px;padding:6px 10px;background:var(--soft);border-left:4px solid var(--accent)}
+  .q{margin:0 0 18px;padding-bottom:14px;border-bottom:1px dashed var(--line)}
+  .q:last-child{border-bottom:none}
+  .stem{display:flex;gap:6px}
+  .num{flex:0 0 auto;font-weight:600}
+  .paren{display:inline-block;min-width:44px;text-align:center;flex:0 0 auto}
+  .opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 20px;margin:4px 0 0 34px}
+  .blank{display:inline-block;min-width:80px;border-bottom:1px solid var(--ink);margin:0 4px}
+  .fig{text-align:center;margin:8px 0}
+  .fig svg{max-width:100%;height:auto}
+  .work{height:150px}.work.tall{height:200px}
+  details{margin-top:8px;background:var(--sol);border:1px solid var(--solline);border-radius:4px}
+  summary{cursor:pointer;padding:6px 12px;font-size:14px;color:#6b5d1e;font-weight:600}
+  .sol{padding:2px 16px 10px;font-size:15px}
+  .sol p{margin:6px 0}
+  .ans{font-weight:700;color:var(--accent)}
+  .eq{background:#fff;border:1px solid var(--solline);border-radius:3px;padding:4px 10px;margin:6px 0;display:block}
+  table.key{border-collapse:collapse;width:100%;font-size:14px}
+  table.key td,table.key th{border:1px solid var(--line);padding:4px 8px;text-align:left}
+  table.key th{background:var(--soft)}
+  .pts{color:var(--muted);font-size:14px;font-weight:400}
+  .pan{display:inline-block;border:1px solid var(--line);border-radius:4px;padding:2px 10px;margin:2px 4px;font-size:18px;letter-spacing:2px}
+  @media (max-width:600px){.paper{padding:20px 16px;margin:0}.opts{grid-template-columns:1fr}}
+  @media print{body{background:#fff}.paper{box-shadow:none;margin:0;max-width:none;padding:0}.toolbar{display:none}details:not([open]){display:none}.q{break-inside:avoid}}
+
+  textarea{width:100%;min-height:74px;font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:4px;margin-top:8px;resize:vertical}
+  .saved{color:var(--muted);font-size:13px}
+  @media print{textarea{border:none}}
+</style>
+</head>
+<body>
+<div class="paper">
+<h1>第 6 份：應用問題與統計複習考</h1>
+<div class="sub">範圍：第 17 單元 應用問題（一）和差・年齡・雞兔假設法 ＋ 統計圖表（中位數・眾數・百分比）｜滿分 100 分｜建議時間 60 分鐘</div>
+<div class="info"><span>姓名：<b>妞妞</b></span><span>日期：<b></b></span><span>得分：<b></b></span></div>
+<div class="toolbar"><span class="saved" id="savedNote"></span>
+<button onclick="toggleAll(true)">展開全部詳解</button>
+<button onclick="toggleAll(false)">收合全部詳解</button>
+<button onclick="clearWork()">清除作答</button>
+<button onclick="window.print()">列印</button></div>
+<p style="background:#f4f7fa;border-left:4px solid #2f5d8a;padding:10px 14px">作答提醒：先自己寫完再點開詳解對答案。寫完把<b>分數＋錯題題號</b>回報給老師。年齡問題記住「年齡差不變」，雞兔問題先假設全部是同一種。</p>
+<h2>一、選擇題 <span class="pts">每題 3 分，共 24 分</span></h2><div class="q">
+  <div class="stem"><span class="num">1.</span><span>想比較最近一星期每天平均氣溫的變化，最適合用哪一種統計圖？</span></div><div class="opts"><span>(A) 長條圖</span><span>(B) 折線圖</span><span>(C) 直方圖</span><span>(D) 圓形圖</span></div>
+  <textarea data-q="1" placeholder="在這裡寫算式和答案（會自動儲存，關掉再打開還在）"></textarea>
+  <details><summary>詳解與解答（點開）</summary><div class="sol"><p>看「隨時間的變化趨勢」用折線圖；長條圖比數量大小，圓形圖看占全部的比例。</p><p>答：<span class="ans">(B)</span></p></div></details>
+</div><div class="q">
+  <div class="stem"><span class="num">2.</span><span>27 位兒童的年齡人數如下表，下列敘述哪一個正確？<br><table class='key' style='max-width:420px'><tr><th>年齡（歲）</th><td>6</td><td>7</td><td>8</td><td>9</td><td>10</td></tr><tr><th>人數（人）</th><td>4</td><td>6</td><td>3</td><td>9</td><td>5</td></tr></table></span></div><div class="opts"><span>(A) 中位數為 8 歲</span><span>(B) 眾數為 9 歲</span><span>(C) 中位數＜眾數</span><span>(D) 中位數＞眾數</span></div>
+  <textarea data-q="2" placeholder="在這裡寫算式和答案（會自動儲存，關掉再打開還在）"></textarea>
+  <details><summary>詳解與解答（點開）</summary><div class="sol"><p>眾數是人數最多的 9 歲（9 人）。中位數是第 14 個人：6 歲 4 人、7 歲 6 人（累計 10）、8 歲 3 人（累計 13），第 14 人是 9 歲，中位數＝眾數＝9 歲。</p><p>答：<span class="ans">(B)</span></p></div></details>
+</div><div class="q">
+  <div class="stem"><span class="num">3.</span><span>某書局中文書籍銷售情形：文學類 120 本、科學類 140 本、藝術類 30 本、商業類 98 本、小說類 112 本。科學類占全部的百分比是多少？</span></div><div class="opts"><span>(A) 24%</span><span>(B) 28%</span><span>(C) 32%</span><span>(D) 35%</span></div>
+  <textarea data-q="3" placeholder="在這裡寫算式和答案（會自動儲存，關掉再打開還在）"></textarea>
+  <details><summary>詳解與解答（點開）</summary><div class="sol"><p>全部＝120＋140＋30＋98＋112＝500 本。140÷500＝0.28＝28%。</p><p>答：<span class="ans">(B)</span></p></div></details>
+</div><div class="q">
+  <div class="stem"><span class="num">4.</span><span>下圖是某班學生的體重直方圖（20～30 公斤 2 人、30～40 公斤 5 人、40～50 公斤 12 人、50～60 公斤 4 人、60～70 公斤 2 人）。若 50 公斤以上（含）算過重，過重人數占全班的多少 %？</span></div><div class="opts"><span>(A) 16%</span><span>(B) 20%</span><span>(C) 24%</span><span>(D) 32%</span></div>
+  <textarea data-q="4" placeholder="在這裡寫算式和答案（會自動儲存，關掉再打開還在）"></textarea>
+  <details><summary>詳解與解答（點開）</summary><div class="sol"><p>全班＝2＋5＋12＋4＋2＝25 人。過重＝4＋2＝6 人，6÷25＝24%。</p><p>答：<span class="ans">(C)</span></p></div></details>
+</div><div class="q">
+  <div class="stem"><span class="num">5.</span><span>牧場裡公羊與母羊共 486 隻，母羊比公羊多 54 隻。公羊有幾隻？</span></div><div class="opts"><span>(A) 206 隻</span><span>(B) 216 隻</span><span>(C) 226 隻</span><span>(D) 270 隻</span></div>
+  <textarea data-q="5" placeholder="在這裡寫算式和答案（會自動儲存，關掉再打開還在）"></textarea>
+  <details><summary>詳解與解答（點開）</summary><div class="sol"><p>和差問題：公羊＝（486－54）÷2＝216 隻（母羊 270 隻）。</p><p>答：<span class="ans">(B)</span></p></div></details>
+</div><div class="q">
+  <div class="stem"><span class="num">6.</span><span>小翔今年 5 歲，爸爸比他大 32 歲。幾年後爸爸的年齡會是小翔的 5 倍？</span></div><div class="opts"><span>(A) 2 年後</span><span>(B) 3 年後</span><span>(C) 4 年後</span><span>(D) 5 年後</span></div>
+  <textarea data-q="6" placeholder="在這裡寫算式和答案（會自動儲存，關掉再打開還在）"></textarea>
+  <details><summary>詳解與解答（點開）</summary><div class="sol"><p>年齡差 32 歲永遠不變。爸爸是小翔 5 倍時，差是小翔年齡的 4 倍，小翔＝32÷4＝8 歲，要再過 8－5＝3 年。</p><p>答：<span class="ans">(B)</span></p></div></details>
+</div><div class="q">
+  <div class="stem"><span class="num">7.</span><span>動物園裡鴕鳥和長頸鹿共有 36 隻眼睛、52 隻腳。長頸鹿有幾隻？</span></div><div class="opts"><span>(A) 7 隻</span><span>(B) 8 隻</span><span>(C) 9 隻</span><span>(D) 10 隻</span></div>
+  <textarea data-q="7" placeholder="在這裡寫算式和答案（會自動儲存，關掉再打開還在）"></textarea>
+  <details><summary>詳解與解答（點開）</summary><div class="sol"><p>眼睛 36 隻 → 共 18 隻動物。假設全是鴕鳥（2 隻腳）：18×2＝36 隻腳，少了 52－36＝16 隻；每換一隻長頸鹿多 2 隻腳，16÷2＝8 隻長頸鹿。</p><p>答：<span class="ans">(B)</span></p></div></details>
+</div><div class="q">
+  <div class="stem"><span class="num">8.</span><span>數學競賽共 15 題，答對一題得 8 分，答錯或不答倒扣 2 分。小明得了 90 分，他答對幾題？</span></div><div class="opts"><span>(A) 11 題</span><span>(B) 12 題</span><span>(C) 13 題</span><span>(D) 14 題</span></div>
+  <textarea data-q="8" placeholder="在這裡寫算式和答案（會自動儲存，關掉再打開還在）"></textarea>
+  <details><summary>詳解與解答（點開）</summary><div class="sol"><p>假設全對：15×8＝120 分，差 120－90＝30 分。每錯一題少 8＋2＝10 分，錯 30÷10＝3 題，答對 12 題。</p><p>答：<span class="ans">(B)</span></p></div></details>
+</div><h2>二、填充題 <span class="pts">每格 3 分，共 30 分</span></h2><div class="q">
+  <div class="stem"><span class="num">9.</span><span>兩個數的平均是 96，兩數相差 14。這兩個數分別是（　　）和（　　）。</span></div>
+  <textarea data-q="9" placeholder="在這裡寫算式和答案（會自動儲存，關掉再打開還在）"></textarea>
+  <details><summary>詳解與解答（點開）</summary><div class="sol"><p>兩數和＝96×2＝192。大數＝（192＋14）÷2＝103，小數＝103－14＝89。</p><p>答：<span class="ans">103；89</span></p></div></details>
+</div><div class="q">
+  <div class="stem"><span class="num">10.</span><span>A×5＝B，B－A＝36。A＝（　　），B＝（　　）。</span></div>
+  <textarea data-q="10" placeholder="在這裡寫算式和答案（會自動儲存，關掉再打開還在）"></textarea>
+  <details><summary>詳解與解答（點開）</summary><div class="sol"><p>B 是 A 的 5 倍，差是 A 的 4 倍：A＝36÷4＝9，B＝9×5＝45。</p><p>答：<span class="ans">9；45</span></p></div></details>
+</div><div class="q">
+  <div class="stem"><span class="num">11.</span><span>一長方形的周長是 40 公分，長是寬的 3 倍，面積是（　　）平方公分。</span></div>
+  <textarea data-q="11" placeholder="在這裡寫算式和答案（會自動儲存，關掉再打開還在）"></textarea>
+  <details><summary>詳解與解答（點開）</summary><div class="sol"><p>長＋寬＝40÷2＝20 公分。寬＝20÷（3＋1）＝5 公分，長＝15 公分，面積＝15×5＝75 平方公分。</p><p>答：<span class="ans">75</span></p></div></details>
+</div><div class="q">
+  <div class="stem"><span class="num">12.</span><span>5 年前兄妹兩人的年齡和是 20 歲，兩人相差 4 歲。今年哥哥（　　）歲，妹妹（　　）歲。</span></div>
+  <textarea data-q="12" placeholder="在這裡寫算式和答案（會自動儲存，關掉再打開還在）"></textarea>
+  <details><summary>詳解與解答（點開）</summary><div class="sol"><p>今年年齡和＝20＋5×2＝30 歲（兩人各多 5 歲）。哥哥＝（30＋4）÷2＝17 歲，妹妹＝13 歲。</p><p>答：<span class="ans">17；13</span></p></div></details>
+</div><div class="q">
+  <div class="stem"><span class="num">13.</span><span>6 個小朋友的身高分別是 142、150、158、166、171、180 公分，中位數是（　　）公分。</span></div>
+  <textarea data-q="13" placeholder="在這裡寫算式和答案（會自動儲存，關掉再打開還在）"></textarea>
+  <details><summary>詳解與解答（點開）</summary><div class="sol"><p>已由小到大排好，偶數個取中間兩個的平均：（158＋166）÷2＝162 公分。</p><p>答：<span class="ans">162</span></p></div></details>
+</div><div class="q">
+  <div class="stem"><span class="num">14.</span><span>某班 40 名學生數學成績統計：31～40 分 2 人、41～50 分 3 人、51～60 分被撕掉、61～70 分（　　）人、71～80 分 9 人、81～90 分 6 人、91～100 分 4 人。若有 25% 的學生不到 61 分，61～70 分這一組有幾人？（填在括號裡）</span></div>
+  <textarea data-q="14" placeholder="在這裡寫算式和答案（會自動儲存，關掉再打開還在）"></textarea>
+  <details><summary>詳解與解答（點開）</summary><div class="sol"><p>不到 61 分有 40×25%＝10 人。61 分以上＝40－10＝30 人，61～70 分＝30－9－6－4＝11 人。</p><p>答：<span class="ans">11</span></p></div></details>
+</div><div class="q">
+  <div class="stem"><span class="num">15.</span><span>小安有 340 元，哥哥有 620 元。哥哥給小安（　　）元後，兩人的錢會一樣多。</span></div>
+  <textarea data-q="15" placeholder="在這裡寫算式和答案（會自動儲存，關掉再打開還在）"></textarea>
+  <details><summary>詳解與解答（點開）</summary><div class="sol"><p>相差 620－340＝280 元，給一半就一樣多：280÷2＝140 元。</p><p>答：<span class="ans">140</span></p></div></details>
+</div><h2>三、應用題 <span class="pts">每題 6 分，共 36 分，需寫出算式</span></h2><div class="q">
+  <div class="stem"><span class="num">16.</span><span>有三塊地共 924 公畝，第一塊比第二塊少 36 公畝，第二塊比第三塊多 48 公畝。這三塊地各有多少公畝？</span></div>
+  <textarea data-q="16" placeholder="在這裡寫算式和答案（會自動儲存，關掉再打開還在）"></textarea>
+  <details><summary>詳解與解答（點開）</summary><div class="sol"><p>以第二塊為基準：第一塊＝第二塊－36，第三塊＝第二塊－48。三塊和＝第二塊×3－84＝924，第二塊＝（924＋84）÷3＝336 公畝，第一塊 300 公畝，第三塊 288 公畝。</p><p>答：<span class="ans">第一塊 300、第二塊 336、第三塊 288 公畝</span></p></div></details>
+</div><div class="q">
+  <div class="stem"><span class="num">17.</span><span>甲、乙兩校共有學生 1380 人。若從甲校轉 25 人到乙校，甲校還會比乙校多 10 人。兩校原有學生各多少人？</span></div>
+  <textarea data-q="17" placeholder="在這裡寫算式和答案（會自動儲存，關掉再打開還在）"></textarea>
+  <details><summary>詳解與解答（點開）</summary><div class="sol"><p>轉學後：甲＝（1380＋10）÷2＝695 人，乙＝685 人。原來甲＝695＋25＝720 人，乙＝685－25＝660 人。</p><p>答：<span class="ans">甲校 720 人、乙校 660 人</span></p></div></details>
+</div><div class="q">
+  <div class="stem"><span class="num">18.</span><span>小楓用 780 元買了 10 元和 25 元的郵票共 48 張。這兩種郵票各有多少張？</span></div>
+  <textarea data-q="18" placeholder="在這裡寫算式和答案（會自動儲存，關掉再打開還在）"></textarea>
+  <details><summary>詳解與解答（點開）</summary><div class="sol"><p>假設全是 10 元：48×10＝480 元，差 780－480＝300 元。每換一張 25 元多 15 元，25 元郵票＝300÷15＝20 張，10 元郵票＝28 張。</p><p>答：<span class="ans">10 元 28 張、25 元 20 張</span></p></div></details>
+</div><div class="q">
+  <div class="stem"><span class="num">19.</span><span>工人運送花瓶 300 個，完整運一個到目的地給運費 25 元，損壞一個倒賠 125 元。運完後工人共得 6750 元，損壞了幾個花瓶？</span></div>
+  <textarea data-q="19" placeholder="在這裡寫算式和答案（會自動儲存，關掉再打開還在）"></textarea>
+  <details><summary>詳解與解答（點開）</summary><div class="sol"><p>假設全完整：300×25＝7500 元，差 7500－6750＝750 元。每損壞一個少 25＋125＝150 元，損壞 750÷150＝5 個。</p><p>答：<span class="ans">5 個</span></p></div></details>
+</div><div class="q">
+  <div class="stem"><span class="num">20.</span><span>老師對學生說：「當我像你現在這麼大時，你才 6 歲；當你像我現在這麼大時，我就 42 歲了。」老師與學生現在各幾歲？</span></div>
+  <textarea data-q="20" placeholder="在這裡寫算式和答案（會自動儲存，關掉再打開還在）"></textarea>
+  <details><summary>詳解與解答（點開）</summary><div class="sol"><p>年齡差固定。從學生 6 歲到老師 42 歲，中間經過了 3 個年齡差：差＝（42－6）÷3＝12 歲。學生＝6＋12＝18 歲，老師＝18＋12＝30 歲。</p><p>答：<span class="ans">老師 30 歲、學生 18 歲</span></p></div></details>
+</div><div class="q">
+  <div class="stem"><span class="num">21.</span><span>農場裡雞、鴨和羊共 90 隻，雞和鴨的數量相同，三種動物的腳共 236 隻。雞、鴨、羊各有幾隻？</span></div>
+  <textarea data-q="21" placeholder="在這裡寫算式和答案（會自動儲存，關掉再打開還在）"></textarea>
+  <details><summary>詳解與解答（點開）</summary><div class="sol"><p>設羊 s 隻，雞鴨共 90－s 隻（每隻 2 隻腳）。腳數＝2(90－s)＋4s＝180＋2s＝236，s＝28。雞＝鴨＝（90－28）÷2＝31 隻。</p><p>答：<span class="ans">雞 31 隻、鴨 31 隻、羊 28 隻</span></p></div></details>
+</div><h2>四、挑戰題 <span class="pts">每小題 5 分，共 10 分</span></h2><div class="q">
+  <div class="stem"><span class="num">22.</span><span>(1) 有一個四位數，在它的某位數字前面加上一個小數點，再和原來的四位數相加，得到的和是 3045.15。原來的四位數是多少？（5 分）</span></div>
+  <textarea data-q="22" placeholder="在這裡寫算式和答案（會自動儲存，關掉再打開還在）"></textarea>
+  <details><summary>詳解與解答（點開）</summary><div class="sol"><p>和的小數部分 .15 表示小數點加在百位數字前面，原數變成原來的 1/100。設原數 x：x＋x÷100＝3045.15，x＝3045.15÷1.01＝3015。驗算：3015＋30.15＝3045.15。</p><p>答：<span class="ans">3015</span></p></div></details>
+</div><div class="q">
+  <div class="stem"><span class="num">23.</span><span>(2) 阿呆買了兩本書，他把其中一本標價上個位數的零忽略了，付給收銀員 428 元，收銀員請他再多付 162 元才對。阿呆未看錯的那一本書應為多少元？（5 分）</span></div>
+  <textarea data-q="23" placeholder="在這裡寫算式和答案（會自動儲存，關掉再打開還在）"></textarea>
+  <details><summary>詳解與解答（點開）</summary><div class="sol"><p>看錯的書實際價格 x，看成 x÷10，少付 x－x÷10＝162，x＝180 元。兩本共 428＋162＝590 元，未看錯的那本＝590－180＝410 元。</p><p>答：<span class="ans">410 元</span></p></div></details>
+</div>
+<h2>答案總表 <span class="pts">全部寫完再展開對答案</span></h2>
+<details><summary>展開答案總表</summary><div class="sol">
+<table class="key"><tr><th>題號</th><th>答案</th></tr><tr><td>1</td><td>(B)</td></tr><tr><td>2</td><td>(B)</td></tr><tr><td>3</td><td>(B)</td></tr><tr><td>4</td><td>(C)</td></tr><tr><td>5</td><td>(B)</td></tr><tr><td>6</td><td>(B)</td></tr><tr><td>7</td><td>(B)</td></tr><tr><td>8</td><td>(B)</td></tr><tr><td>9</td><td>103；89</td></tr><tr><td>10</td><td>9；45</td></tr><tr><td>11</td><td>75</td></tr><tr><td>12</td><td>17；13</td></tr><tr><td>13</td><td>162</td></tr><tr><td>14</td><td>11</td></tr><tr><td>15</td><td>140</td></tr><tr><td>16</td><td>第一塊 300、第二塊 336、第三塊 288 公畝</td></tr><tr><td>17</td><td>甲校 720 人、乙校 660 人</td></tr><tr><td>18</td><td>10 元 28 張、25 元 20 張</td></tr><tr><td>19</td><td>5 個</td></tr><tr><td>20</td><td>老師 30 歲、學生 18 歲</td></tr><tr><td>21</td><td>雞 31 隻、鴨 31 隻、羊 28 隻</td></tr><tr><td>22</td><td>3015</td></tr><tr><td>23</td><td>410 元</td></tr></table>
+<p>配分：選擇 24 分＋填充 30 分＋應用 36 分＋挑戰 10 分＝100 分</p>
+</div></details>
+</div>
+<script>
+function toggleAll(open){document.querySelectorAll('details').forEach(d=>d.open=open);}
+const KEY='niuniu-exam06-review-v1';
+const areas=[...document.querySelectorAll('textarea[data-q]')];
+try{const saved=JSON.parse(localStorage.getItem(KEY)||'{}');
+areas.forEach(a=>{if(saved[a.dataset.q])a.value=saved[a.dataset.q];});
+if(Object.keys(saved).length)document.getElementById('savedNote').textContent='已還原上次作答';}catch(e){}
+areas.forEach(a=>a.addEventListener('input',()=>{
+  const data={};areas.forEach(x=>data[x.dataset.q]=x.value);
+  localStorage.setItem(KEY,JSON.stringify(data));
+  document.getElementById('savedNote').textContent='作答已自動儲存';
+}));
+function clearWork(){if(confirm('確定要清除全部作答嗎？')){localStorage.removeItem(KEY);location.reload();}}
+</script>
+</body>
+</html>
