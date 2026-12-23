@@ -23,27 +23,23 @@
    "wrongQuestions": []
   },
   {
-   "comment": "Up 3 points again — three exams, three improvements. Missed: fraction-ratio, delayed-start meeting, slow-clock ratio. A same-concept remedial quiz is today's homework. 連續第三次進步。錯在分數的比、先出發的相遇問題、慢鐘的比；已出同觀念臨時測驗當今天作業。",
-   "date": "2026-12-16",
+   "comment": "Retake: 78 → 90, Excellence 90 badge unlocked! 重考進步 12 分，解鎖「卓越 90」徽章！（第一次 78 分錯在分數的比、相遇問題、慢鐘的比）",
+   "date": "2026-12-23",
    "id": "exam-03",
    "scope": "第 14 單元 比和比值、第 15 單元 速率(一)、第 16 單元 速率(二)",
-   "score": 78,
+   "score": 90,
    "status": "submitted",
    "title": "第 3 份：比和比值・速率",
    "url": "exam-03-ratio-speed.html",
-   "wrongQuestions": [
-    "三、1",
-    "三、3",
-    "四、挑戰題"
-   ]
+   "wrongQuestions": []
   },
   {
-   "comment": "",
-   "date": null,
+   "comment": "Comprehensive mock completed at 80. 綜合模擬考完成，80 分。",
+   "date": "2026-12-23",
    "id": "exam-04",
    "scope": "五、六年級綜合：基準量、速率、工程、濃度、幾何與素養長題幹，19 題・60 分鐘",
-   "score": null,
-   "status": "pending",
+   "score": 80,
+   "status": "submitted",
    "title": "第 4 份：私中數學綜合模擬考",
    "url": "exam-04-comprehensive.html",
    "wrongQuestions": []
