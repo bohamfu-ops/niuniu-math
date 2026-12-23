@@ -335,6 +335,23 @@ async function load(){
   let data;
   try{const r=await fetch("scores.json?v="+Date.now());data=await r.json();}
   catch(e){document.getElementById("rows").innerHTML='<tr><td colspan="5">Could not load score data. Please refresh.</td></tr>';return;}
+  /* 合併妞妞在考卷頁交卷的成績（雲端 + 本機），比 scores.json 新的優先 */
+  try{
+    let cloud={};
+    const CLOUD_URL="https://api.npoint.io/fff90b930790671b25aa";
+    if(CLOUD_URL){const cr=await fetch(CLOUD_URL+"?v="+Date.now());if(cr.ok){const cd=await cr.json();cloud=(cd&&cd.exams)||{};}}
+    (data.exams||[]).forEach(e=>{
+      let best=null;
+      try{const l=JSON.parse(localStorage.getItem("niuniu-progress-v2:"+e.id)||"null");if(l)best=l;}catch(_){}
+      const c=cloud[e.id];
+      if(c&&(!best||(c.updatedAt||"")>(best.updatedAt||"")))best=c;
+      if(best&&best.submittedAt&&typeof best.score==="number"){
+        e.status="submitted";e.score=best.score;e.date=(best.submittedAt||"").slice(0,10);
+        if(best.wrong)e.wrongQuestions=String(best.wrong).split(/[、,，;；\s]+/).filter(Boolean);
+        if(!e.comment)e.comment="Submitted online. 線上交卷，成績自動同步。";
+      }
+    });
+  }catch(_){}
   const exams=data.exams||[];
   const en=e=>EN[e.id]||[e.title,e.scope||""];
   const short=e=>en(e)[0].split(" ·")[0];
