@@ -7,7 +7,7 @@ var CLOUD_URL="https://api.npoint.io/fff90b930790671b25aa"; /* api.npoint.io/<to
 var FILE=(location.pathname.split("/").pop()||"");
 var MAP={"exam-01-circle-solid.html":"exam-01","exam-02-volume-ratio.html":"exam-02",
 "exam-03-ratio-speed.html":"exam-03","exam-04-comprehensive.html":"exam-04",
-"exam-05-remedial.html":"exam-05","exam-06-applied-stats.html":"exam-06"};
+"exam-05-remedial.html":"exam-05","exam-06-applied-stats.html":"exam-06","exam-07-mixed-mock.html":"exam-07"};
 var examId=MAP[FILE];
 if(!examId)return;
 var LKEY="niuniu-progress-v2:"+examId;

@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第 7 份：綜合模擬考（前 6 份混題）｜妞妞數學</title>
+<style>
+  :root{--ink:#1f2328;--muted:#5b636e;--line:#d4d9e0;--accent:#2f5d8a;--soft:#f4f7fa;--sol:#fbfaf3;--solline:#e3dcb8}
+  *{box-sizing:border-box}
+  body{margin:0;background:#eef1f4;color:var(--ink);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;line-height:1.75;font-size:16px}
+  .paper{max-width:860px;margin:24px auto;background:#fff;padding:36px 40px;border-radius:6px;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+  h1{font-size:24px;text-align:center;margin:0 0 4px}
+  .sub{text-align:center;color:var(--muted);font-size:14px;margin-bottom:18px}
+  .info{display:flex;flex-wrap:wrap;gap:10px 28px;border:1px solid var(--line);padding:10px 16px;border-radius:4px;font-size:15px}
+  .info span{white-space:nowrap}
+  .info b{display:inline-block;min-width:90px;border-bottom:1px solid var(--ink)}
+  .toolbar{display:flex;gap:8px;justify-content:flex-end;margin:14px 0 0}
+  .toolbar button{font:inherit;font-size:14px;padding:5px 12px;border:1px solid var(--line);background:var(--soft);border-radius:4px;cursor:pointer}
+  h2{font-size:18px;margin:30px 0 10px;padding:6px 10px;background:var(--soft);border-left:4px solid var(--accent)}
+  .q{margin:0 0 18px;padding-bottom:14px;border-bottom:1px dashed var(--line)}
+  .q:last-child{border-bottom:none}
+  .stem{display:flex;gap:6px}
+  .num{flex:0 0 auto;font-weight:600}
+  .paren{display:inline-block;min-width:44px;text-align:center;flex:0 0 auto}
+  .opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 20px;margin:4px 0 0 34px}
+  .blank{display:inline-block;min-width:80px;border-bottom:1px solid var(--ink);margin:0 4px}
+  .fig{text-align:center;margin:8px 0}
+  .fig svg{max-width:100%;height:auto}
+  .work{height:150px}.work.tall{height:200px}
+  details{margin-top:8px;background:var(--sol);border:1px solid var(--solline);border-radius:4px}
+  summary{cursor:pointer;padding:6px 12px;font-size:14px;color:#6b5d1e;font-weight:600}
+  .sol{padding:2px 16px 10px;font-size:15px}
+  .sol p{margin:6px 0}
+  .ans{font-weight:700;color:var(--accent)}
+  .eq{background:#fff;border:1px solid var(--solline);border-radius:3px;padding:4px 10px;margin:6px 0;display:block}
+  table.key{border-collapse:collapse;width:100%;font-size:14px}
+  table.key td,table.key th{border:1px solid var(--line);padding:4px 8px;text-align:left}
+  table.key th{background:var(--soft)}
+  .pts{color:var(--muted);font-size:14px;font-weight:400}
+  .pan{display:inline-block;border:1px solid var(--line);border-radius:4px;padding:2px 10px;margin:2px 4px;font-size:18px;letter-spacing:2px}
+  @media (max-width:600px){.paper{padding:20px 16px;margin:0}.opts{grid-template-columns:1fr}}
+  @media print{body{background:#fff}.paper{box-shadow:none;margin:0;max-width:none;padding:0}.toolbar{display:none}details:not([open]){display:none}.q{break-inside:avoid}}
+
+  textarea{width:100%;min-height:74px;font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:4px;margin-top:8px;resize:vertical}
+  .saved{color:var(--muted);font-size:13px}
+  @media print{textarea{border:none}}
+</style>
+</head>
+<body>
+<div class="paper">
+<h1>第 7 份：綜合模擬考</h1>
+<div class="sub">範圍：前 6 份混題 — 圓與立體、體積容積、比和比值、速率、基準量、工程、濃度、和差年齡、雞兔假設法、統計｜滿分 100 分｜建議時間 60 分鐘</div>
+<div class="info"><span>姓名：<b>妞妞</b></span><span>日期：<b></b></span><span>得分：<b></b></span></div>
+<div class="toolbar"><span class="saved" id="savedNote"></span>
+<button onclick="toggleAll(true)">展開全部詳解</button>
+<button onclick="toggleAll(false)">收合全部詳解</button>
+<button onclick="clearWork()">清除作答</button>
+<button onclick="window.print()">列印</button></div>
+<p style="background:#f4f7fa;border-left:4px solid #2f5d8a;padding:10px 14px">作答提醒：這是前 6 份的混題模擬考，觀念都學過，數字和情境換過。先自己寫完再點開詳解對答案，寫完按下方「交卷並儲存成績」填分數和錯題題號，成績會自動同步到儀表板。作答會自動儲存，關掉平板再打開還在。</p>
+<h2>一、選擇題 <span class="pts">每題 3 分，共 24 分</span></h2><div class="q">
+  <div class="stem"><span class="num">1.</span><span>半徑 12 公分、圓心角 90° 的扇形，面積是多少平方公分？（圓周率用 3.14）<br><svg width='150' height='150' viewBox='0 0 150 150'><path d='M30 120 L30 20 A100 100 0 0 1 130 120 Z' fill='#dcebf7' stroke='#2f5d8a' stroke-width='2'/><text x='8' y='75' font-size='13'>12</text><text x='38' y='112' font-size='13'>90°</text></svg></span></div><div class="opts"><span>(A) 94.2</span><span>(B) 113.04</span><span>(C) 150.72</span><span>(D) 452.16</span></div>
+  <textarea data-q="1" placeholder="在這裡寫算式和答案（會自動儲存，關掉平板再打開還在）"></textarea>
+  <details><summary>詳解與解答（點開）</summary><div class="sol"><p>扇形是整個圓的 90/360＝1/4。圓面積＝3.14×12×12＝452.16，扇形面積＝452.16÷4＝113.04 平方公分。</p><p>答：<span class="ans">(B)</span></p></div></details>
+</div><div class="q">
+  <div class="stem"><span class="num">2.</span><span>下列關於立體圖形的敘述，哪一個正確？</span></div><div class="opts"><span>(A) 圓柱有 2 個圓形底面和 1 個曲面</span><span>(B) 圓錐有 2 個頂點</span><span>(C) 正方體有 8 個面</span><span>(D) 球有 1 個平面</span></div>
+  <textarea data-q="2" placeholder="在這裡寫算式和答案（會自動儲存，關掉平板再打開還在）"></textarea>
+  <details><summary>詳解與解答（點開）</summary><div class="sol"><p>圓柱上下各一個圓形底面，側面是曲面。圓錐只有 1 個頂點，正方體 6 個面，球沒有平面。</p><p>答：<span class="ans">(A)</span></p></div></details>
+</div><div class="q">
+  <div class="stem"><span class="num">3.</span><span>45：75 化成最簡單整數比是多少？比值是多少？</span></div><div class="opts"><span>(A) 3：5，比值 0.6</span><span>(B) 5：3，比值 1.67</span><span>(C) 9：15，比值 0.6</span><span>(D) 3：5，比值 1.67</span></div>
+  <textarea data-q="3" placeholder="在這裡寫算式和答案（會自動儲存，關掉平板再打開還在）"></textarea>
+  <details><summary>詳解與解答（點開）</summary><div class="sol"><p>前後項同除以 15：45：75＝3：5。比值＝3÷5＝0.6。</p><p>答：<span class="ans">(A)</span></p></div></details>
+</div><div class="q">
+  <div class="stem"><span class="num">4.</span><span>汽車行駛 180 公里花了 2.5 小時，平均速率是多少公里／時？</span></div><div class="opts"><span>(A) 65</span><span>(B) 70</span><span>(C) 72</span><span>(D) 75</span></div>
+  <textarea data-q="4" placeholder="在這裡寫算式和答案（會自動儲存，關掉平板再打開還在）"></textarea>
+  <details><summary>詳解與解答（點開）</summary><div class="sol"><p>速率＝距離÷時間＝180÷2.5＝72 公里／時。</p><p>答：<span class="ans">(C)</span></p></div></details>
+</div><div class="q">
+  <div class="stem"><span class="num">5.</span><span>240 元是某個金額的 80%，這個金額是多少元？</span></div><div class="opts"><span>(A) 192 元</span><span>(B) 280 元</span><span>(C) 300 元</span><span>(D) 320 元</span></div>
+  <textarea data-q="5" placeholder="在這裡寫算式和答案（會自動儲存，關掉平板再打開還在）"></textarea>
+  <details><summary>詳解與解答（點開）</summary><div class="sol"><p>基準量＝比較量÷百分率＝240÷0.8＝300 元。</p><p>答：<span class="ans">(C)</span></p></div></details>
+</div><div class="q">
+  <div class="stem"><span class="num">6.</span><span>一件工程甲單獨做要 6 天，乙單獨做要 12 天，兩人合作幾天完成？</span></div><div class="opts"><span>(A) 3 天</span><span>(B) 4 天</span><span>(C) 5 天</span><span>(D) 9 天</span></div>
+  <textarea data-q="6" placeholder="在這裡寫算式和答案（會自動儲存，關掉平板再打開還在）"></textarea>
+  <details><summary>詳解與解答（點開）</summary><div class="sol"><p>每天完成 1/6＋1/12＝1/4，合作要 1÷1/4＝4 天。</p><p>答：<span class="ans">(B)</span></p></div></details>
+</div><div class="q">
+  <div class="stem"><span class="num">7.</span><span>某班 25 人數學成績分組：60～69 分 3 人、70～79 分 6 人、80～89 分 10 人、90～100 分 6 人。眾數在哪一組？中位數在哪一組？</span></div><div class="opts"><span>(A) 眾數 80～89，中位數 70～79</span><span>(B) 眾數 80～89，中位數 80～89</span><span>(C) 眾數 90～100，中位數 80～89</span><span>(D) 眾數 70～79，中位數 80～89</span></div>
+  <textarea data-q="7" placeholder="在這裡寫算式和答案（會自動儲存，關掉平板再打開還在）"></textarea>
+  <details><summary>詳解與解答（點開）</summary><div class="sol"><p>人數最多的是 80～89 分（10 人），眾數在這一組。中位數是第 13 人：前兩組累計 9 人，第 13 人落在 80～89 分組。</p><p>答：<span class="ans">(B)</span></p></div></details>
+</div><div class="q">
+  <div class="stem"><span class="num">8.</span><span>雞和兔共 28 隻，腳共 86 隻。兔有幾隻？</span></div><div class="opts"><span>(A) 12 隻</span><span>(B) 13 隻</span><span>(C) 15 隻</span><span>(D) 17 隻</span></div>
+  <textarea data-q="8" placeholder="在這裡寫算式和答案（會自動儲存，關掉平板再打開還在）"></textarea>
+  <details><summary>詳解與解答（點開）</summary><div class="sol"><p>假設全是雞：28×2＝56 隻腳，少 86－56＝30 隻。每換一隻兔多 2 隻腳，兔＝30÷2＝15 隻。</p><p>答：<span class="ans">(C)</span></p></div></details>
+</div><h2>二、填充題 <span class="pts">每格 3 分，共 30 分</span></h2><div class="q">
+  <div class="stem"><span class="num">9.</span><span>直徑 20 公分的圓，周長是（　　）公分。（圓周率用 3.14）</span></div>
+  <textarea data-q="9" placeholder="在這裡寫算式和答案（會自動儲存，關掉平板再打開還在）"></textarea>
+  <details><summary>詳解與解答（點開）</summary><div class="sol"><p>周長＝3.14×20＝62.8 公分。</p><p>答：<span class="ans">62.8</span></p></div></details>
+</div><div class="q">
+  <div class="stem"><span class="num">10.</span><span>長 8 公分、寬 5 公分、高 4 公分的長方體，體積是（　　）立方公分，表面積是（　　）平方公分。</span></div>
+  <textarea data-q="10" placeholder="在這裡寫算式和答案（會自動儲存，關掉平板再打開還在）"></textarea>
+  <details><summary>詳解與解答（點開）</summary><div class="sol"><p>體積＝8×5×4＝160 立方公分。表面積＝2×(8×5＋8×4＋5×4)＝2×92＝184 平方公分。</p><p>答：<span class="ans">160；184</span></p></div></details>
+</div><div class="q">
+  <div class="stem"><span class="num">11.</span><span>一個分數化成最簡分數是 4/7，分子加上 12、分母不變後化簡為 8/11。原分數是（　　）。</span></div>
+  <textarea data-q="11" placeholder="在這裡寫算式和答案（會自動儲存，關掉平板再打開還在）"></textarea>
+  <details><summary>詳解與解答（點開）</summary><div class="sol"><p>設原分數 4k/7k。(4k＋12)/7k＝8/11，交叉相乘 44k＋132＝56k，k＝11，原分數＝44/77。驗算 (44＋12)/77＝56/77＝8/11。</p><p>答：<span class="ans">44/77</span></p></div></details>
+</div><div class="q">
+  <div class="stem"><span class="num">12.</span><span>200 公克、濃度 15% 的食鹽水，裡面有食鹽（　　）公克。</span></div>
+  <textarea data-q="12" placeholder="在這裡寫算式和答案（會自動儲存，關掉平板再打開還在）"></textarea>
+  <details><summary>詳解與解答（點開）</summary><div class="sol"><p>200×15%＝30 公克。</p><p>答：<span class="ans">30</span></p></div></details>
+</div><div class="q">
+  <div class="stem"><span class="num">13.</span><span>比例尺 1：50000 的地圖上，兩地相距 6 公分，實際距離是（　　）公里。</span></div>
+  <textarea data-q="13" placeholder="在這裡寫算式和答案（會自動儲存，關掉平板再打開還在）"></textarea>
+  <details><summary>詳解與解答（點開）</summary><div class="sol"><p>實際＝6×50000＝300000 公分＝3 公里。</p><p>答：<span class="ans">3</span></p></div></details>
+</div><div class="q">
+  <div class="stem"><span class="num">14.</span><span>18 和 24 的最大公因數是（　　），最小公倍數是（　　）。</span></div>
+  <textarea data-q="14" placeholder="在這裡寫算式和答案（會自動儲存，關掉平板再打開還在）"></textarea>
+  <details><summary>詳解與解答（點開）</summary><div class="sol"><p>18＝2×3²，24＝2³×3。最大公因數＝2×3＝6，最小公倍數＝2³×3²＝72。</p><p>答：<span class="ans">6；72</span></p></div></details>
+</div><div class="q">
+  <div class="stem"><span class="num">15.</span><span>父子今年年齡和是 58 歲，相差 28 歲。兒子今年（　　）歲。</span></div>
+  <textarea data-q="15" placeholder="在這裡寫算式和答案（會自動儲存，關掉平板再打開還在）"></textarea>
+  <details><summary>詳解與解答（點開）</summary><div class="sol"><p>和差問題：兒子＝(58－28)÷2＝15 歲（父親 43 歲）。</p><p>答：<span class="ans">15</span></p></div></details>
+</div><div class="q">
+  <div class="stem"><span class="num">16.</span><span>船順流速率每小時 20 公里，逆流速率每小時 12 公里，水流速率是每小時（　　）公里。</span></div>
+  <textarea data-q="16" placeholder="在這裡寫算式和答案（會自動儲存，關掉平板再打開還在）"></textarea>
+  <details><summary>詳解與解答（點開）</summary><div class="sol"><p>水流速率＝(順流－逆流)÷2＝(20－12)÷2＝4 公里／時。</p><p>答：<span class="ans">4</span></p></div></details>
+</div><h2>三、應用題 <span class="pts">每題 6 分，共 36 分，需寫出算式</span></h2><div class="q">
+  <div class="stem"><span class="num">17.</span><span>甲、乙兩地相距 54 公里。哥哥從甲地步行往乙地，每小時走 5 公里；1 小時後弟弟從乙地騎車往甲地，每小時騎 9 公里。兩人相遇時，距離甲地幾公里？</span></div>
+  <textarea data-q="17" placeholder="在這裡寫算式和答案（會自動儲存，關掉平板再打開還在）"></textarea>
+  <details><summary>詳解與解答（點開）</summary><div class="sol"><p>弟弟出發時哥哥已走 5 公里，剩下 54－5＝49 公里。相向而行相對速率 5＋9＝14 公里／時，弟弟出發後 49÷14＝3.5 小時相遇。哥哥共走 4.5 小時，距離甲地 5×4.5＝22.5 公里。</p><p>答：<span class="ans">22.5 公里</span></p></div></details>
+</div><div class="q">
+  <div class="stem"><span class="num">18.</span><span>要用濃度 10% 和 30% 的食鹽水，調出濃度 22% 的食鹽水 400 公克，兩種各需要多少公克？</span></div>
+  <textarea data-q="18" placeholder="在這裡寫算式和答案（會自動儲存，關掉平板再打開還在）"></textarea>
+  <details><summary>詳解與解答（點開）</summary><div class="sol"><p>設 10% 的 x 公克，30% 的 (400－x) 公克。食鹽總量：0.1x＋0.3(400－x)＝400×22%＝88，解得 x＝160。10% 需要 160 公克，30% 需要 240 公克。</p><p>答：<span class="ans">10% 的 160 公克、30% 的 240 公克</span></p></div></details>
+</div><div class="q">
+  <div class="stem"><span class="num">19.</span><span>邊長 20 公分的正方形裡畫一個最大的圓，四個角落塗色。塗色面積是多少平方公分？（圓周率用 3.14）<br><svg width='160' height='160' viewBox='0 0 160 160'><rect x='10' y='10' width='140' height='140' fill='#f6d8a8' stroke='#2f5d8a' stroke-width='2'/><circle cx='80' cy='80' r='70' fill='#fff' stroke='#2f5d8a' stroke-width='2'/><text x='62' y='162' font-size='13'>20 公分</text></svg></span></div>
+  <textarea data-q="19" placeholder="在這裡寫算式和答案（會自動儲存，關掉平板再打開還在）"></textarea>
+  <details><summary>詳解與解答（點開）</summary><div class="sol"><p>正方形面積＝20×20＝400。圓半徑＝10，面積＝3.14×10×10＝314。塗色＝400－314＝86 平方公分。</p><p>答：<span class="ans">86 平方公分</span></p></div></details>
+</div><div class="q">
+  <div class="stem"><span class="num">20.</span><span>鋼筆和鉛筆共 32 盒、共 340 枝。鋼筆每盒 8 枝，鉛筆每盒 12 枝。鋼筆、鉛筆各有幾盒？</span></div>
+  <textarea data-q="20" placeholder="在這裡寫算式和答案（會自動儲存，關掉平板再打開還在）"></textarea>
+  <details><summary>詳解與解答（點開）</summary><div class="sol"><p>假設全是鋼筆：32×8＝256 枝，差 340－256＝84 枝。每換一盒鉛筆多 4 枝，鉛筆＝84÷4＝21 盒，鋼筆＝32－21＝11 盒。</p><p>答：<span class="ans">鋼筆 11 盒、鉛筆 21 盒</span></p></div></details>
+</div><div class="q">
+  <div class="stem"><span class="num">21.</span><span>一個長方體水槽，裡面長 60 公分、寬 40 公分、高 50 公分，水深 35 公分。(1) 水有幾公升？(2) 每分鐘放掉 4 公升，幾分鐘放完？</span></div>
+  <textarea data-q="21" placeholder="在這裡寫算式和答案（會自動儲存，關掉平板再打開還在）"></textarea>
+  <details><summary>詳解與解答（點開）</summary><div class="sol"><p>(1) 水的體積＝60×40×35＝84000 立方公分＝84 公升。(2) 84÷4＝21 分鐘。</p><p>答：<span class="ans">(1) 84 公升 (2) 21 分鐘</span></p></div></details>
+</div><div class="q">
+  <div class="stem"><span class="num">22.</span><span>一支時鐘每正確的 1 小時慢 6 分鐘。早上 9 時對準標準時間，當時鐘顯示下午 3 時 36 分時，正確時間是下午幾時幾分？</span></div>
+  <textarea data-q="22" placeholder="在這裡寫算式和答案（會自動儲存，關掉平板再打開還在）"></textarea>
+  <details><summary>詳解與解答（點開）</summary><div class="sol"><p>時鐘走 54 分，正確時間過 60 分，比是 54：60＝9：10。時鐘從 9:00 到 15:36 走了 6 小時 36 分＝6.6 小時，正確經過 6.6×10/9＝7 又 1/3 小時＝7 小時 20 分，正確時間是下午 4 時 20 分。</p><p>答：<span class="ans">下午 4 時 20 分</span></p></div></details>
+</div><h2>四、挑戰題 <span class="pts">每小題 5 分，共 10 分</span></h2><div class="q">
+  <div class="stem"><span class="num">23.</span><span>(1) 有一個四位數，在它的某位數字前面加上一個小數點，再和原來的四位數相加，得到的和是 5024.75。原來的四位數是多少？（5 分）</span></div>
+  <textarea data-q="23" placeholder="在這裡寫算式和答案（會自動儲存，關掉平板再打開還在）"></textarea>
+  <details><summary>詳解與解答（點開）</summary><div class="sol"><p>小數部分 .75 表示原數變成 1/100。設原數 x：x＋x÷100＝5024.75，x＝5024.75÷1.01＝4975。驗算 4975＋49.75＝5024.75。</p><p>答：<span class="ans">4975</span></p></div></details>
+</div><div class="q">
+  <div class="stem"><span class="num">24.</span><span>(2) 兩數相除商是 9，被除數、除數與商的和是 209。被除數是多少？（5 分）</span></div>
+  <textarea data-q="24" placeholder="在這裡寫算式和答案（會自動儲存，關掉平板再打開還在）"></textarea>
+  <details><summary>詳解與解答（點開）</summary><div class="sol"><p>被除數＋除數＝209－9＝200。被除數是除數的 9 倍，除數＝200÷(9＋1)＝20，被除數＝180。</p><p>答：<span class="ans">180</span></p></div></details>
+</div>
+<h2>答案總表 <span class="pts">全部寫完再展開對答案</span></h2>
+<details><summary>展開答案總表</summary><div class="sol">
+<table class="key"><tr><th>題號</th><th>答案</th></tr><tr><td>1</td><td>(B)</td></tr><tr><td>2</td><td>(A)</td></tr><tr><td>3</td><td>(A)</td></tr><tr><td>4</td><td>(C)</td></tr><tr><td>5</td><td>(C)</td></tr><tr><td>6</td><td>(B)</td></tr><tr><td>7</td><td>(B)</td></tr><tr><td>8</td><td>(C)</td></tr><tr><td>9</td><td>62.8</td></tr><tr><td>10</td><td>160；184</td></tr><tr><td>11</td><td>44/77</td></tr><tr><td>12</td><td>30</td></tr><tr><td>13</td><td>3</td></tr><tr><td>14</td><td>6；72</td></tr><tr><td>15</td><td>15</td></tr><tr><td>16</td><td>4</td></tr><tr><td>17</td><td>22.5 公里</td></tr><tr><td>18</td><td>10% 的 160 公克、30% 的 240 公克</td></tr><tr><td>19</td><td>86 平方公分</td></tr><tr><td>20</td><td>鋼筆 11 盒、鉛筆 21 盒</td></tr><tr><td>21</td><td>(1) 84 公升 (2) 21 分鐘</td></tr><tr><td>22</td><td>下午 4 時 20 分</td></tr><tr><td>23</td><td>4975</td></tr><tr><td>24</td><td>180</td></tr></table>
+<p>配分：選擇 24 分＋填充 30 分＋應用 36 分＋挑戰 10 分＝100 分</p>
+</div></details>
+</div>
+<script>
+function toggleAll(open){document.querySelectorAll('details').forEach(d=>d.open=open);}
+const KEY='niuniu-exam07-mixed-v1';
+const areas=[...document.querySelectorAll('textarea[data-q]')];
+try{const saved=JSON.parse(localStorage.getItem(KEY)||'{}');
+areas.forEach(a=>{if(saved[a.dataset.q])a.value=saved[a.dataset.q];});
+if(Object.keys(saved).length)document.getElementById('savedNote').textContent='已還原上次作答';}catch(e){}
+areas.forEach(a=>a.addEventListener('input',()=>{
+  const data={};areas.forEach(x=>data[x.dataset.q]=x.value);
+  localStorage.setItem(KEY,JSON.stringify(data));
+  document.getElementById('savedNote').textContent='作答已自動儲存';
+}));
+function clearWork(){if(confirm('確定要清除全部作答嗎？')){localStorage.removeItem(KEY);location.reload();}}
+</script>
+<script src="niuniu-sync.js"></script>
+</body>
+</html>
