@@ -71,14 +71,14 @@
    "title": "第 7 份：綜合模擬考（前 6 份混題）",
    "scope": "圓與立體・體積容積・比・速率・濃度・和差年齡・雞兔・統計混題，24 題",
    "url": "exam-07-mixed-mock.html",
-   "status": "pending",
-   "score": null,
-   "date": null,
+   "status": "submitted",
+   "score": 86,
+   "date": "2026-12-30",
    "wrongQuestions": [],
-   "comment": "New mixed mock exam (2026-12-27). 新的綜合模擬考。"
+   "comment": "Mixed mock exam: 86 — concepts from Exams 1–6 are holding up. 綜合模擬考 86 分，前 6 份的觀念都穩住了。"
   }
  ],
  "note": "分數由老師收到妞妞回報後更新；status: submitted=已交, pending=待完成, unknown=尚無回報紀錄",
  "student": "妞妞",
- "updatedAt": "2026-12-27"
+ "updatedAt": "2026-12-30"
 }
